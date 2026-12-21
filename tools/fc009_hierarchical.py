@@ -68,16 +68,26 @@ def validate_designations(data):
     plans = data.get("plans")
     if not isinstance(plans, dict):
         raise RuntimeError("FC009_INVALID_DESIGNATION_PLANS")
+    assigned_lines = set()
     for name, item in plans.items():
         if not name.startswith("plan/001-") or not isinstance(item, dict):
             raise RuntimeError("FC009_INVALID_DESIGNATION_ENTRY")
         sha = item.get("sha")
         domain = item.get("domain_gate")
+        lines = item.get("lines")
         if not isinstance(sha, str) or not SHA_RE.fullmatch(sha):
             raise RuntimeError("FC009_INVALID_DESIGNATION_SHA:" + name)
         if (not isinstance(domain, dict) or domain.get("status") != "PASS"
                 or not isinstance(domain.get("evidence"), str) or not domain["evidence"].strip()):
             raise RuntimeError("FC009_DOMAIN_GATE_NOT_PROVEN:" + name)
+        if (not isinstance(lines, list) or not lines
+                or any(line not in {"1", "2", "3", "4", "5", "6", "7"} for line in lines)
+                or len(set(lines)) != len(lines)):
+            raise RuntimeError("FC009_INVALID_LINE_ASSIGNMENT:" + name)
+        overlap = assigned_lines.intersection(lines)
+        if overlap:
+            raise RuntimeError("FC009_AMBIGUOUS_LINE_ASSIGNMENT:" + ",".join(sorted(overlap)))
+        assigned_lines.update(lines)
     return plans
 
 
@@ -147,7 +157,7 @@ def main():
     print(f"FC009_CERTIFIED_SHAS={len(success_shas)}")
 
     branches = list(pages(f"/repos/{SOURCE}/branches", source_token, 10))
-    plan_baselines = {}
+    plan_baselines = []
     for b in branches:
         name = b["name"]
         sha = b["commit"]["sha"]
@@ -170,26 +180,14 @@ def main():
         if not exact_gate_pass("PERF", sha, dest_token):
             print(f"FC009_SKIP_UNQUALIFIED plan={name} sha={sha} reason=PERF_NOT_PASS")
             continue
-        if name.startswith("plan/001-a") or name.startswith("plan/001-b"):
-            group = "A"
-        elif name.startswith("plan/001-c") or name.startswith("plan/001-d"):
-            group = "C"
-        else:
-            continue
         if sha in success_shas:
-            if group in plan_baselines:
-                previous = plan_baselines[group][0]
-                raise RuntimeError(
-                    f"FC009_AMBIGUOUS_PLAN_BASELINE group={group} plans={previous},{name}"
-                )
-            plan_baselines[group] = [(name, sha)]
+            plan_baselines.append((name, sha, designation["lines"]))
+
 
     notifications = []
-    for group, baselines in plan_baselines.items():
-        lines = PLAN_TO_LINES.get(group, [])
-        for plan_name, plan_sha in baselines:
-            print(f"FC009_BASELINE group={group} plan={plan_name} sha={plan_sha}")
-            line_list = ", ".join(f"line/{n}-*" for n in lines) if lines else "(none)"
+    for plan_name, plan_sha, lines in plan_baselines:
+            print(f"FC009_BASELINE plan={plan_name} sha={plan_sha}")
+            line_list = ", ".join(f"line/{n}-*" for n in lines)
             msg = (
                 f"FC009 BINDING ORDER: {plan_name} certified baseline {plan_sha}.\n"
                 f"LINE {line_list} MUST realign on its next turn.\n"
