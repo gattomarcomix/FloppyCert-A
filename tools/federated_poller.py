@@ -288,13 +288,13 @@ def main():
             if not is_aligned(source_token, sha, plan_sha):
                 print(f"ALIGNMENT_FAIL branch={name} sha={sha} required_plan={plan_sha} plan={plan_name}")
                 fail_body = (
-                    f"ALIGNMENT_FAIL\\n"
-                    f"branch: {name}\\n"
-                    f"sha: {sha}\\n"
-                    f"required_plan: {plan_name}\\n"
-                    f"required_plan_sha: {plan_sha}\\n"
+                    f"ALIGNMENT_FAIL\n"
+                    f"branch: {name}\n"
+                    f"sha: {sha}\n"
+                    f"required_plan: {plan_name}\n"
+                    f"required_plan_sha: {plan_sha}\n"
                     f"reason: LINE is not aligned to the explicitly designated PLAN baseline. "
-                    f"R3 certification is blocked until the LINE realigns.\\n"
+                    f"R3 certification is blocked until the LINE realigns.\n"
                     f"FCP v1.7 — hierarchical alignment is mandatory."
                 )
                 try:
