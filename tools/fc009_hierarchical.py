@@ -58,11 +58,83 @@ def pages(url, token, limit=5):
             break
 
 
+
+def validate_designations(data):
+    """Validate LINE-0's explicit, gate-qualified PLAN baseline registry."""
+    if data == {}:
+        return {}
+    if not isinstance(data, dict) or data.get("schema") != "fc009-designations/v1":
+        raise RuntimeError("FC009_INVALID_DESIGNATION_SCHEMA")
+    plans = data.get("plans")
+    if not isinstance(plans, dict):
+        raise RuntimeError("FC009_INVALID_DESIGNATION_PLANS")
+    for name, item in plans.items():
+        if not name.startswith("plan/001-") or not isinstance(item, dict):
+            raise RuntimeError("FC009_INVALID_DESIGNATION_ENTRY")
+        sha = item.get("sha")
+        domain = item.get("domain_gate")
+        if not isinstance(sha, str) or not SHA_RE.fullmatch(sha):
+            raise RuntimeError("FC009_INVALID_DESIGNATION_SHA:" + name)
+        if (not isinstance(domain, dict) or domain.get("status") != "PASS"
+                or not isinstance(domain.get("evidence"), str) or not domain["evidence"].strip()):
+            raise RuntimeError("FC009_DOMAIN_GATE_NOT_PROVEN:" + name)
+    return plans
+
+
+def gate_pass(runs, label, sha):
+    """Require exact-SHA, completed PASS receipts; missing/active/failing is not PASS."""
+    title = f"{label} SHA {sha}"
+    matched = [run for run in runs if run.get("display_title") == title]
+    return bool(matched) and all(
+        run.get("status") == "completed" and run.get("conclusion") == "success"
+        for run in matched
+    )
+
+
+def exact_gate_pass(label, sha, token):
+    runs = []
+    workflow = "floppyc-san-gate-experimental.yml" if label == "SAN" else "floppyc-perf-gate-experimental.yml"
+    for peer in FLEET:
+        runs.extend(pages(f"/repos/{peer}/actions/workflows/{workflow}/runs", token, 2))
+    return gate_pass(runs, label, sha)
+
+
+def publish_notifications(notifications, dest, token):
+    if not notifications:
+        print("FC009_STATUS=NO_QUALIFIED_BASELINE")
+        return False
+    if dest not in FLEET:
+        raise RuntimeError("FC009_BLOCKED_UNKNOWN_DESTINATION")
+    body = "\\n\\n".join(notifications)
+    body += "\\n\\n---\\nFCP v1.7 — hierarchical alignment is mandatory. This notice is a binding order. LINE owner realigns. No automatic merge."
+    try:
+        api("POST", f"/repos/{dest}/issues/1/comments", token, {"body": body})
+    except Exception as exc:
+        print(f"FC009_ISSUE_COMMENT_FAILED {type(exc).__name__}", file=sys.stderr)
+        raise RuntimeError("FC009_ISSUE_COMMENT_FAILED") from exc
+    print(f"FC009_ISSUE_COMMENT_POSTED repo={dest}")
+    print("FC009_STATUS=BINDING_ORDER_ISSUED")
+    return True
+
+
+def load_designations():
+    path = os.path.join(os.path.dirname(__file__), "fc009_designations.json")
+    with open(path, "r", encoding="utf-8") as handle:
+        return validate_designations(json.load(handle))
+
+
 def main():
     source_token = os.environ.get("FLOPPYC_REPO_TOKEN", "")
     dest_token = os.environ.get("GITHUB_TOKEN", "")
     if not source_token or not dest_token:
         raise RuntimeError("BLOCKED_AUTH")
+
+    designations = load_designations()
+    if not designations:
+        print("FC009_QUALIFIED_BASELINES=0")
+        print("FC009_NOTIFICATIONS=0")
+        print("FC009_STATUS=NO_QUALIFIED_BASELINE")
+        return
 
     success_shas = set()
     for peer in FLEET:
@@ -83,6 +155,21 @@ def main():
             continue
         if not SHA_RE.fullmatch(sha):
             continue
+        designation = designations.get(name)
+        if not designation or designation.get("sha") != sha:
+            continue
+        if not gate_pass(
+            [{"display_title": f"R3 SHA {sha}", "status": "completed", "conclusion": "success"}]
+            if sha in success_shas else [], "R3", sha
+        ):
+            print(f"FC009_SKIP_UNQUALIFIED plan={name} sha={sha} reason=R3_NOT_PASS")
+            continue
+        if not exact_gate_pass("SAN", sha, dest_token):
+            print(f"FC009_SKIP_UNQUALIFIED plan={name} sha={sha} reason=SAN_NOT_PASS")
+            continue
+        if not exact_gate_pass("PERF", sha, dest_token):
+            print(f"FC009_SKIP_UNQUALIFIED plan={name} sha={sha} reason=PERF_NOT_PASS")
+            continue
         if name.startswith("plan/001-a") or name.startswith("plan/001-b"):
             group = "A"
         elif name.startswith("plan/001-c") or name.startswith("plan/001-d"):
@@ -90,21 +177,12 @@ def main():
         else:
             continue
         if sha in success_shas:
-            # Additional qualification: no SAN/PERF FAIL on this SHA
-            # (Domain gates A021/B011 require per-PLAN logic; not enforced here yet)
-            san_fail = False
-            perf_fail = False
-            for peer in FLEET:
-                for run in pages(f"/repos/{peer}/actions/workflows/floppyc-san-gate-experimental.yml/runs", dest_token, 2):
-                    if run.get("display_title") == f"SAN SHA {sha}" and run.get("conclusion") == "failure":
-                        san_fail = True
-                for run in pages(f"/repos/{peer}/actions/workflows/floppyc-perf-gate-experimental.yml/runs", dest_token, 2):
-                    if run.get("display_title") == f"PERF SHA {sha}" and run.get("conclusion") == "failure":
-                        perf_fail = True
-            if san_fail or perf_fail:
-                print(f"FC009_SKIP_UNQUALIFIED plan={name} sha={sha} san_fail={san_fail} perf_fail={perf_fail}")
-                continue
-            plan_baselines.setdefault(group, []).append((name, sha))
+            if group in plan_baselines:
+                previous = plan_baselines[group][0]
+                raise RuntimeError(
+                    f"FC009_AMBIGUOUS_PLAN_BASELINE group={group} plans={previous},{name}"
+                )
+            plan_baselines[group] = [(name, sha)]
 
     notifications = []
     for group, baselines in plan_baselines.items():
@@ -120,17 +198,8 @@ def main():
             print(f"FC009_NOTIFY {msg.replace(chr(10), ' | ')}")
             notifications.append(msg)
 
-    if notifications and DEST in FLEET:
-        body = "\n\n".join(notifications)
-        body += "\n\n---\nFCP v1.9 — hierarchical alignment is mandatory. This notice is a binding order. LINE owner realigns. No automatic merge."
-        try:
-            api("POST", f"/repos/{DEST}/issues/1/comments", dest_token, {"body": body})
-            print(f"FC009_ISSUE_COMMENT_POSTED repo={DEST}")
-        except Exception as exc:
-            print(f"FC009_ISSUE_COMMENT_FAILED {type(exc).__name__}")
-
     print(f"FC009_NOTIFICATIONS={len(notifications)}")
-    print("FC009_STATUS=BINDING_ORDER_ISSUED")
+    publish_notifications(notifications, DEST, dest_token)
 
 
 if __name__ == "__main__":
