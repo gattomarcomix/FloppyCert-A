@@ -25,6 +25,7 @@ class FC009Tests(unittest.TestCase):
                 "plan/001-a-linear": {
                     "sha": SHA,
                     "domain_gate": {"status": "PASS", "evidence": "A021 run 123"},
+                    "lines": ["1", "2", "4"],
                 }
             },
         }
@@ -34,16 +35,45 @@ class FC009Tests(unittest.TestCase):
             "plans": {"plan/001-a-linear": {
                 "sha": "not-a-sha",
                 "domain_gate": {"status": "PASS", "evidence": "A021 run 123"},
+                "lines": ["1", "2", "4"],
             }},
         }
         with self.assertRaisesRegex(RuntimeError, "FC009_INVALID_DESIGNATION_SHA"):
             fc.validate_designations(invalid_sha)
         missing_domain = {
             "schema": "fc009-designations/v1",
-            "plans": {"plan/001-a-linear": {"sha": SHA}},
+            "plans": {"plan/001-a-linear": {"sha": SHA, "lines": ["1"]}},
         }
         with self.assertRaisesRegex(RuntimeError, "FC009_DOMAIN_GATE_NOT_PROVEN"):
             fc.validate_designations(missing_domain)
+
+    def test_line_assignment_must_be_explicit_and_non_overlapping(self):
+        missing = {
+            "schema": "fc009-designations/v1",
+            "plans": {"plan/001-a-linear": {
+                "sha": SHA,
+                "domain_gate": {"status": "PASS", "evidence": "A021 run 123"},
+            }},
+        }
+        with self.assertRaisesRegex(RuntimeError, "FC009_INVALID_LINE_ASSIGNMENT"):
+            fc.validate_designations(missing)
+        overlap = {
+            "schema": "fc009-designations/v1",
+            "plans": {
+                "plan/001-a-linear": {
+                    "sha": SHA,
+                    "domain_gate": {"status": "PASS", "evidence": "A021 run 123"},
+                    "lines": ["1", "2"],
+                },
+                "plan/001-b-jsonb100": {
+                    "sha": "b" * 40,
+                    "domain_gate": {"status": "PASS", "evidence": "B011 run 456"},
+                    "lines": ["2", "4"],
+                },
+            },
+        }
+        with self.assertRaisesRegex(RuntimeError, "FC009_AMBIGUOUS_LINE_ASSIGNMENT"):
+            fc.validate_designations(overlap)
 
     def test_exact_gate_requires_completed_pass_for_exact_sha(self):
         good = [{"display_title": "SAN SHA " + SHA,
