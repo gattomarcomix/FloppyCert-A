@@ -17,10 +17,11 @@ class FC009Tests(unittest.TestCase):
     def test_empty_registry_stops_before_discovery_or_notification(self):
         output = io.StringIO()
         env = {"FLOPPYC_REPO_TOKEN": "source", "GITHUB_TOKEN": "worker"}
-        with patch.dict("os.environ", env), patch.object(fc, "load_designations", return_value={}), \\
-                patch.object(fc, "pages") as pages, patch.object(fc, "api") as api, \\
-                contextlib.redirect_stdout(output):
-            fc.main()
+        with patch.dict("os.environ", env):
+            with patch.object(fc, "load_designations", return_value={}):
+                with patch.object(fc, "pages") as pages, patch.object(fc, "api") as api:
+                    with contextlib.redirect_stdout(output):
+                        fc.main()
         pages.assert_not_called()
         api.assert_not_called()
         self.assertIn("FC009_STATUS=NO_QUALIFIED_BASELINE", output.getvalue())
