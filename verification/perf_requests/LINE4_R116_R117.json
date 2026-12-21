@@ -1,0 +1,16 @@
+{
+  "schema": "paired-perf-request/v1",
+  "line": "LINE-4",
+  "branch": "line/4-linear",
+  "parent_sha": "0b2c2373291f5c803548df270f73a76e6bb7f32b",
+  "candidate_sha": "221ae70e4f798a3435436b6ae0a6dc246ae6c2d7",
+  "purpose": "R116-to-R117 paired canonical PERF",
+  "threshold_pct": 5,
+  "workloads": 9,
+  "modes": 4,
+  "warmups": 1,
+  "measured_runs": 5,
+  "tree_enabled": false,
+  "no_memo": true,
+  "fallback_disabled": true
+}
