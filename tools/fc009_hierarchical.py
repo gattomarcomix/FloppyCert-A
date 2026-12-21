@@ -18,7 +18,7 @@ DEST = os.getenv("FC_WORKER", HUB)
 
 PLAN_TO_LINES = {
     "A": ["1", "2", "4"],
-    "B": ["3", "5", "6"],
+    "B": [],
     "C": [],
 }
 
@@ -58,6 +58,35 @@ def pages(url, token, limit=5):
             break
 
 
+def qualified_baselines(branches, success_shas):
+    """Only explicit LINE-0 designations with exact-SHA full gate receipts bind.
+    Missing designation is not an alignment requirement.
+    """
+    from pathlib import Path
+    path = Path(__file__).with_name("fc009_designations.json")
+    if not path.exists():
+        return {}
+    records = json.loads(path.read_text(encoding="utf-8"))
+    tips = {b["name"]: b["commit"]["sha"] for b in branches}
+    result = {}
+    for plan, record in records.items():
+        if plan not in PLAN_TO_LINES or record.get("owner") != "LINE-0":
+            continue
+        name, sha = record.get("branch"), record.get("sha")
+        if not isinstance(name, str) or not name.startswith("plan/001-" + plan.lower() + "-"):
+            continue
+        if not isinstance(sha, str) or not SHA_RE.fullmatch(sha) or tips.get(name) != sha or sha not in success_shas:
+            continue
+        gates = record.get("gates", {})
+        if not all(gates.get(g, {}).get("status") == "PASS"
+                   and gates[g].get("sha") == sha
+                   and gates[g].get("evidence")
+                   for g in ("functional", "san", "perf")):
+            continue
+        result[plan] = [(name, sha)]
+    return result
+
+
 def main():
     source_token = os.environ.get("FLOPPYC_REPO_TOKEN", "")
     dest_token = os.environ.get("GITHUB_TOKEN", "")
@@ -75,22 +104,7 @@ def main():
     print(f"FC009_CERTIFIED_SHAS={len(success_shas)}")
 
     branches = list(pages(f"/repos/{SOURCE}/branches", source_token, 10))
-    plan_baselines = {}
-    for b in branches:
-        name = b["name"]
-        sha = b["commit"]["sha"]
-        if not name.startswith("plan/001-"):
-            continue
-        if not SHA_RE.fullmatch(sha):
-            continue
-        if name.startswith("plan/001-a") or name.startswith("plan/001-b"):
-            group = "A"
-        elif name.startswith("plan/001-c") or name.startswith("plan/001-d"):
-            group = "C"
-        else:
-            continue
-        if sha in success_shas:
-            plan_baselines.setdefault(group, []).append((name, sha))
+    plan_baselines = qualified_baselines(branches, success_shas)
 
     notifications = []
     for group, baselines in plan_baselines.items():
@@ -116,7 +130,7 @@ def main():
             print(f"FC009_ISSUE_COMMENT_FAILED {type(exc).__name__}")
 
     print(f"FC009_NOTIFICATIONS={len(notifications)}")
-    print("FC009_STATUS=BINDING_ORDER_ISSUED")
+    print("FC009_STATUS=" + ("BINDING_ORDER_ISSUED" if notifications else "NO_QUALIFIED_BASELINE"))
 
 
 if __name__ == "__main__":
