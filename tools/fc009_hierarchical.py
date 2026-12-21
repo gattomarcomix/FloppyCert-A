@@ -16,12 +16,6 @@ HUB = "gattomarcomix/FloppyCert"
 FLEET = [HUB] + [HUB + "-" + c for c in "ABC"]
 DEST = os.getenv("FC_WORKER", HUB)
 
-PLAN_TO_LINES = {
-    "A": ["1", "2", "4"],
-    "B": ["3", "5", "6"],
-    "C": [],
-}
-
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 RUN_RE_R3 = re.compile(r"^R3 SHA ([0-9a-f]{40})$")
 
