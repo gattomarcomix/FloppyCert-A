@@ -13,6 +13,7 @@ import urllib.parse
 import urllib.request
 
 from fc002_registry import registry
+from fc009_hierarchical import qualified_baselines
 
 SOURCE = "gattomarcomix/FloppyC"
 HUB = "gattomarcomix/FloppyCert"
@@ -136,7 +137,7 @@ def decision(runs, token):
 # Canonical LINE -> PLAN group mapping for alignment enforcement
 LINE_TO_GROUP = {
     "1": "A", "2": "A", "4": "A",
-    "3": "B", "5": "B", "6": "B",
+    # No inferred PLAN mapping for Group-B platform lines.
 }
 
 def line_group(name):
@@ -178,23 +179,6 @@ def main():
     ]
     branches.sort(key=lambda b: priority(b["name"]))
     print(f"FEDERATED_BRANCHES_FOUND={len(branches)}")
-    # Build map of certified PLAN baseline SHA per group (latest R3 success)
-    plan_baseline = {}
-    for b in branches:
-        n = b["name"]
-        s = b["commit"]["sha"]
-        if n.startswith("plan/001-a") or n.startswith("plan/001-b"):
-            g = "A"
-        elif n.startswith("plan/001-c") or n.startswith("plan/001-d"):
-            g = "C"
-        else:
-            continue
-        # Prefer the one that has R3 success (checked later; for now take tip)
-        plan_baseline[g] = s
-    print(f"PLAN_BASELINES={plan_baseline}")
-
-
-
     if DEST not in FLEET:
         raise RuntimeError("Unknown worker")
 
@@ -202,6 +186,7 @@ def main():
     history_san = {}
     history_perf = {}
     foreign = set()
+    success_shas = set()
     for peer in FLEET:
         if peer == DEST:
             continue
@@ -209,11 +194,15 @@ def main():
             match = RUN_RE_R3.fullmatch(item.get("display_title", ""))
             if match:
                 foreign.add(match.group(1))
+                if item.get('conclusion') == 'success':
+                    success_shas.add(match.group(1))
 
     for run in pages(f"/repos/{DEST}/actions/workflows/{WORKFLOW_R3}/runs", dest_token, 20):
         match = RUN_RE_R3.fullmatch(run.get("display_title", ""))
         if match:
             history_r3.setdefault(match.group(1), []).append(run)
+            if run.get('conclusion') == 'success':
+                success_shas.add(match.group(1))
 
     for run in pages(f"/repos/{DEST}/actions/workflows/{WORKFLOW_SAN}/runs", dest_token, 5):
         match = RUN_RE_SAN.fullmatch(run.get("display_title", ""))
@@ -224,6 +213,10 @@ def main():
         match = RUN_RE_PERF.fullmatch(run.get("display_title", ""))
         if match:
             history_perf.setdefault(match.group(1), []).append(run)
+
+    plan_baseline = {plan: entries[0][1] for plan, entries in
+                     qualified_baselines(branches, success_shas).items()}
+    print(f"PLAN_BASELINES={plan_baseline}")
 
     all_runs = [run for runs in history_r3.values() for run in runs]
     summary = registry(branches, all_runs)
