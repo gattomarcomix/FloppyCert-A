@@ -1,0 +1,115 @@
+name: A021 static contract verification on FloppyCert runner
+run-name: 'A021 SHA ${{ inputs.source_sha || github.event.head_commit.message }}'
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: 'Full 40-character FloppyC SHA for A021 contract test'
+        required: true
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - verification/a021/REQUEST.json
+permissions:
+  contents: write
+jobs:
+  a021-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout FloppyCert evidence repository
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Resolve exact A021 source SHA
+        env:
+          SOURCE_SHA_INPUT: ${{ inputs.source_sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "push" ]]; then
+            SOURCE_SHA="$(python3 -c 'import json; print(json.load(open("verification/a021/REQUEST.json"))["source_sha"])')"
+          else
+            SOURCE_SHA="$SOURCE_SHA_INPUT"
+          fi
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo BLOCKED_INVALID_A021_SHA; exit 1; }
+          echo "SOURCE_SHA=$SOURCE_SHA" >> "$GITHUB_ENV"
+      - name: Checkout exact private FloppyC source
+        uses: actions/checkout@v5
+        with:
+          repository: gattomarcomix/FloppyC
+          ref: ${{ env.SOURCE_SHA }}
+          token: ${{ secrets.FLOPPYC_REPO_TOKEN }}
+          path: work/floppyc
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify source identity and required contract files
+        shell: bash
+        run: |
+          set -euo pipefail
+          actual="$(git -C work/floppyc rev-parse HEAD)"
+          [[ "$actual" == "$SOURCE_SHA" ]] || { echo BLOCKED_A021_SHA_MISMATCH; exit 1; }
+          test -s work/floppyc/ir_accel_expr.c
+          test -s work/floppyc/verification/abi_ffi_a021/test_indexed_move_ledger_contract.py
+      - name: Run exact-SHA A021 static contract unittest
+        shell: bash
+        run: |
+          set +e
+          cd work/floppyc
+          python3 -m unittest discover -s verification/abi_ffi_a021 -p 'test_indexed_move_ledger_contract.py' -v > "$GITHUB_WORKSPACE/a021-test.log" 2>&1
+          rc=$?
+          echo "A021_RC=$rc" >> "$GITHUB_ENV"
+          cat "$GITHUB_WORKSPACE/a021-test.log"
+          exit 0
+      - name: Commit A021 evidence and SHA256 manifest
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git rebase origin/main
+          OUT="verification/a021/$SOURCE_SHA/run-$GITHUB_RUN_ID"
+          export OUT
+          mkdir -p "$OUT"
+          cp "$GITHUB_WORKSPACE/a021-test.log" "$OUT/" 2>/dev/null || true
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          out = Path(os.environ["OUT"])
+          rc = int(os.environ.get("A021_RC", "99"))
+          status = "PASS" if rc == 0 else ("FAIL" if rc == 1 else "BLOCKED")
+          gate = {
+              "schema": "a021-static-contract/v1",
+              "source_sha": os.environ["SOURCE_SHA"],
+              "test": "verification/abi_ffi_a021/test_indexed_move_ledger_contract.py",
+              "exit_code": rc, "status": status, "promotion": False,
+              "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
+              "workflow_run_url": "https://github.com/" + os.environ.get("GITHUB_REPOSITORY", "") + "/actions/runs/" + os.environ.get("GITHUB_RUN_ID", "")
+          }
+          (out / "GATE.json").write_text(json.dumps(gate, indent=2) + "\n", encoding="utf-8")
+          request = Path("verification/a021/REQUEST.json")
+          tracked = [p for p in out.rglob("*") if p.is_file()]
+          tracked += [Path(".github/workflows/a021-static-contract.yml")]
+          if request.exists(): tracked.append(request)
+          lines = [hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.as_posix() for p in tracked if p.exists()]
+          (out / "SHA256SUMS.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          (out / "REPORT.md").write_text(
+              "# A021 static contract result\n\n"
+              + "Source SHA: " + gate["source_sha"] + "\n"
+              + "Result: " + status + " (exit " + str(rc) + ")\n"
+              + "Scope: static source-contract unittest only; not R3, SAN, PERF or runtime certification.\n"
+              + "Workflow: " + gate["workflow_run_url"] + "\n",
+              encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          git commit -m "A021: record exact-SHA static contract result $SOURCE_SHA"
+          git push origin HEAD:main
+      - name: Enforce A021 result
+        if: always()
+        shell: bash
+        run: test "$A021_RC" = "0"
