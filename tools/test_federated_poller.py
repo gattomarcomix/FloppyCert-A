@@ -69,6 +69,23 @@ class PollerTest(unittest.TestCase):
         self.assertEqual([body["inputs"]["source_sha"] for _, body in posts[1:]],
                          [c * 40 for c in "bcd"])
 
+    def test_alignment_uses_only_explicit_designations(self):
+        self.assertIsNone(p.line_designation("line/1-core", {}))
+        designated = {
+            "plan/001-a-linear": {"sha": SHA, "lines": ["1", "2"]},
+            "plan/001-b-jsonb100": {"sha": "b" * 40, "lines": ["3", "4"]},
+        }
+        self.assertEqual(
+            p.line_designation("line/1-core", designated),
+            ("plan/001-a-linear", SHA),
+        )
+        self.assertEqual(
+            p.line_designation("line/4-runtime", designated),
+            ("plan/001-b-jsonb100", "b" * 40),
+        )
+        self.assertIsNone(p.line_designation("line/5-posix", designated))
+        self.assertIsNone(p.line_designation("plan/001-a-linear", designated))
+
     def test_routes(self):
         for name, suffix in [('line/1-core','-A'), ('line/3-runtime','-B'), ('plan/001-d-certification','-C'), ('ci/group-b-platform-native','-B'), ('line/0-main','')]:
             self.assertEqual(p.owner(name), p.HUB + suffix)
