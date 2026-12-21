@@ -25,6 +25,8 @@ MANUAL_ONLY = {
     "floppyc-scale-synthetic.yml",
     "independent-evidence-consumer.yml",
     "runner-diagnostic.yml",
+    "floppyc-perf-gate-experimental.yml",
+    "floppyc-san-gate-experimental.yml",
 }
 R3 = "floppyc-private-pilot.yml"
 EXPECTED = SCHEDULED | PUSH_ALLOWED | MANUAL_ONLY | {R3}
