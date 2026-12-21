@@ -2,8 +2,9 @@
   "schema": "a021-static-contract-request/v1",
   "source_repository": "gattomarcomix/FloppyC",
   "source_branch": "plan/001-a-linear",
-  "source_sha": "617e2587da13a585c5eadb1ff287437a7eb441ca",
+  "source_sha": "c0da54095d0aebe7d0e24a0aa5129fc093f0d452",
   "test": "verification/abi_ffi_a021/test_indexed_move_ledger_contract.py",
-  "purpose": "Execute exact-SHA A021 static contract on FloppyCert-hosted runner after private FloppyC runner failed before provisioning",
-  "scope": "static source-contract unittest only"
+  "purpose": "Execute exact-SHA A021 static contract unittest after PLAN 001.A test-harness correction",
+  "scope": "static source-contract unittest only",
+  "requested_from": "PLAN-001.A"
 }
