@@ -1,0 +1,280 @@
+{
+  "status": "FAIL",
+  "threshold_pct": 5.0,
+  "cells": [
+    {
+      "case": "classic.collatz",
+      "mode": "linear_no_accel",
+      "parent_ms": 124.40830199997777,
+      "candidate_ms": 115.40229400003454,
+      "delta_pct": -7.239073160844869
+    },
+    {
+      "case": "classic.collatz",
+      "mode": "linear_accel",
+      "parent_ms": 115.75985799998989,
+      "candidate_ms": 118.48673200000803,
+      "delta_pct": 2.35563004925108
+    },
+    {
+      "case": "classic.collatz",
+      "mode": "bytecode_no_accel",
+      "parent_ms": 158.0397689999984,
+      "candidate_ms": 157.75803899998664,
+      "delta_pct": -0.17826525677328173
+    },
+    {
+      "case": "classic.collatz",
+      "mode": "bytecode_accel",
+      "parent_ms": 158.25802499998076,
+      "candidate_ms": 162.74125500001446,
+      "delta_pct": 2.8328610824217253
+    },
+    {
+      "case": "classic.crc",
+      "mode": "linear_no_accel",
+      "parent_ms": 14.600978000004261,
+      "candidate_ms": 15.092240000001311,
+      "delta_pct": 3.364582838196913
+    },
+    {
+      "case": "classic.crc",
+      "mode": "linear_accel",
+      "parent_ms": 13.276980999989973,
+      "candidate_ms": 11.793259999990369,
+      "delta_pct": -11.175138384251099
+    },
+    {
+      "case": "classic.crc",
+      "mode": "bytecode_no_accel",
+      "parent_ms": 33.30465700000218,
+      "candidate_ms": 30.037953000032758,
+      "delta_pct": -9.808550197557082
+    },
+    {
+      "case": "classic.crc",
+      "mode": "bytecode_accel",
+      "parent_ms": 29.265044999988277,
+      "candidate_ms": 28.77674000001207,
+      "delta_pct": -1.6685605642376546
+    },
+    {
+      "case": "classic.fib_rec",
+      "mode": "linear_no_accel",
+      "parent_ms": 43.02263499999981,
+      "candidate_ms": 46.93203300001869,
+      "delta_pct": 9.086839985553882
+    },
+    {
+      "case": "classic.fib_rec",
+      "mode": "linear_accel",
+      "parent_ms": 4.0258759999858285,
+      "candidate_ms": 3.270651999969232,
+      "delta_pct": -18.759246435291477
+    },
+    {
+      "case": "classic.fib_rec",
+      "mode": "bytecode_no_accel",
+      "parent_ms": 207.18021799999065,
+      "candidate_ms": 201.1837580000133,
+      "delta_pct": -2.8943207309385124
+    },
+    {
+      "case": "classic.fib_rec",
+      "mode": "bytecode_accel",
+      "parent_ms": 4.4287660000179585,
+      "candidate_ms": 3.557360999991488,
+      "delta_pct": -19.676022621717586
+    },
+    {
+      "case": "classic.fib_rec_count",
+      "mode": "linear_no_accel",
+      "parent_ms": 50.14176800000314,
+      "candidate_ms": 50.275086999988616,
+      "delta_pct": 0.2658841227646148
+    },
+    {
+      "case": "classic.fib_rec_count",
+      "mode": "linear_accel",
+      "parent_ms": 51.70186399999466,
+      "candidate_ms": 50.2838160000465,
+      "delta_pct": -2.742740571110365
+    },
+    {
+      "case": "classic.fib_rec_count",
+      "mode": "bytecode_no_accel",
+      "parent_ms": 224.27562999999395,
+      "candidate_ms": 220.48829299995987,
+      "delta_pct": -1.688697519224085
+    },
+    {
+      "case": "classic.fib_rec_count",
+      "mode": "bytecode_accel",
+      "parent_ms": 220.3407589999813,
+      "candidate_ms": 227.6664149999874,
+      "delta_pct": 3.3246940027136525
+    },
+    {
+      "case": "classic.isort",
+      "mode": "linear_no_accel",
+      "parent_ms": 67.13917399997626,
+      "candidate_ms": 63.68811700002652,
+      "delta_pct": -5.140154092379752
+    },
+    {
+      "case": "classic.isort",
+      "mode": "linear_accel",
+      "parent_ms": 63.19425199998818,
+      "candidate_ms": 67.82722999997759,
+      "delta_pct": 7.33132817204684
+    },
+    {
+      "case": "classic.isort",
+      "mode": "bytecode_no_accel",
+      "parent_ms": 202.12294300000622,
+      "candidate_ms": 204.67795399997613,
+      "delta_pct": 1.26408757068703
+    },
+    {
+      "case": "classic.isort",
+      "mode": "bytecode_accel",
+      "parent_ms": 210.4578100000083,
+      "candidate_ms": 202.966387999993,
+      "delta_pct": -3.559583747457505
+    },
+    {
+      "case": "classic.matmul",
+      "mode": "linear_no_accel",
+      "parent_ms": 95.5299489999959,
+      "candidate_ms": 96.78906800002096,
+      "delta_pct": 1.3180358758750308
+    },
+    {
+      "case": "classic.matmul",
+      "mode": "linear_accel",
+      "parent_ms": 94.80740300000434,
+      "candidate_ms": 96.89472899998464,
+      "delta_pct": 2.2016487467547217
+    },
+    {
+      "case": "classic.matmul",
+      "mode": "bytecode_no_accel",
+      "parent_ms": 225.28969599997595,
+      "candidate_ms": 225.98891500001628,
+      "delta_pct": 0.3103643941356308
+    },
+    {
+      "case": "classic.matmul",
+      "mode": "bytecode_accel",
+      "parent_ms": 224.82836800000428,
+      "candidate_ms": 225.62113800000816,
+      "delta_pct": 0.352611197179472
+    },
+    {
+      "case": "classic.sieve",
+      "mode": "linear_no_accel",
+      "parent_ms": 219.4035660000111,
+      "candidate_ms": 225.90202899999667,
+      "delta_pct": 2.961876654267893
+    },
+    {
+      "case": "classic.sieve",
+      "mode": "linear_accel",
+      "parent_ms": 193.46044100001336,
+      "candidate_ms": 184.16427700003624,
+      "delta_pct": -4.805201493351544
+    },
+    {
+      "case": "classic.sieve",
+      "mode": "bytecode_no_accel",
+      "parent_ms": 577.1416350000038,
+      "candidate_ms": 574.7611010000355,
+      "delta_pct": -0.4124696358058238
+    },
+    {
+      "case": "classic.sieve",
+      "mode": "bytecode_accel",
+      "parent_ms": 573.0506339999977,
+      "candidate_ms": 579.382986999974,
+      "delta_pct": 1.1050250404183988
+    },
+    {
+      "case": "classic.structs",
+      "mode": "linear_no_accel",
+      "parent_ms": 140.73117300000604,
+      "candidate_ms": 143.09466800000337,
+      "delta_pct": 1.6794395652463063
+    },
+    {
+      "case": "classic.structs",
+      "mode": "linear_accel",
+      "parent_ms": 137.50365699999634,
+      "candidate_ms": 137.64649099999815,
+      "delta_pct": 0.10387650999116065
+    },
+    {
+      "case": "classic.structs",
+      "mode": "bytecode_no_accel",
+      "parent_ms": 235.04930000001423,
+      "candidate_ms": 233.67372500001693,
+      "delta_pct": -0.5852282904042746
+    },
+    {
+      "case": "classic.structs",
+      "mode": "bytecode_accel",
+      "parent_ms": 236.61509400000114,
+      "candidate_ms": 242.28264300001,
+      "delta_pct": 2.3952609718164677
+    },
+    {
+      "case": "classic.tri",
+      "mode": "linear_no_accel",
+      "parent_ms": 83.72638099999108,
+      "candidate_ms": 86.93691400003445,
+      "delta_pct": 3.8345536516665057
+    },
+    {
+      "case": "classic.tri",
+      "mode": "linear_accel",
+      "parent_ms": 3.5772989999998117,
+      "candidate_ms": 3.462237999997342,
+      "delta_pct": -3.2164211043716486
+    },
+    {
+      "case": "classic.tri",
+      "mode": "bytecode_no_accel",
+      "parent_ms": 366.3986100000045,
+      "candidate_ms": 366.37811600002124,
+      "delta_pct": -0.005593361826146916
+    },
+    {
+      "case": "classic.tri",
+      "mode": "bytecode_accel",
+      "parent_ms": 3.594091000024946,
+      "candidate_ms": 3.5535800000161544,
+      "delta_pct": -1.1271556565626863
+    }
+  ],
+  "regressions_over_threshold": [
+    {
+      "case": "classic.fib_rec",
+      "mode": "linear_no_accel",
+      "parent_ms": 43.02263499999981,
+      "candidate_ms": 46.93203300001869,
+      "delta_pct": 9.086839985553882
+    },
+    {
+      "case": "classic.isort",
+      "mode": "linear_accel",
+      "parent_ms": 63.19425199998818,
+      "candidate_ms": 67.82722999997759,
+      "delta_pct": 7.33132817204684
+    }
+  ],
+  "schema_version": 1,
+  "parent_sha": "a3032f29599c0f7bddfe8cc293474e890d7851f5",
+  "candidate_sha": "7f451d1e7c40e16f8fbdb58bc4c7f553b71a267c",
+  "parent_results_sha256": "859316e037f8dade1bfd17b2a331439261858f17ee69053543b63a7977a66597",
+  "candidate_results_sha256": "7c0226ec3f36c99d71c56bc5d31858af7fa9d62215ce052132392cf8743d19da",
+  "manifest_sha256": "cae95572f2fb641145a08e9157867e66fbde3ee371b327d1f346d50cfeabbd22"
+}
