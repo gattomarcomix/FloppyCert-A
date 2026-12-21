@@ -2,9 +2,9 @@
   "schema": "a021-static-contract-request/v1",
   "source_repository": "gattomarcomix/FloppyC",
   "source_branch": "plan/001-a-linear",
-  "source_sha": "c0da54095d0aebe7d0e24a0aa5129fc093f0d452",
+  "source_sha": "d45e1142d3766a8030d152f0f34899834365a7b4",
   "test": "verification/abi_ffi_a021/test_indexed_move_ledger_contract.py",
-  "purpose": "Execute exact-SHA A021 static contract unittest after PLAN 001.A test-harness correction",
+  "purpose": "Execute exact-SHA A021 static contract unittest after assertion-order correction",
   "scope": "static source-contract unittest only",
   "requested_from": "PLAN-001.A"
 }
