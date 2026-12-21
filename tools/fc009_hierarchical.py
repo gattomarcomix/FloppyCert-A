@@ -105,8 +105,8 @@ def publish_notifications(notifications, dest, token):
         return False
     if dest not in FLEET:
         raise RuntimeError("FC009_BLOCKED_UNKNOWN_DESTINATION")
-    body = "\\n\\n".join(notifications)
-    body += "\\n\\n---\\nFCP v1.7 — hierarchical alignment is mandatory. This notice is a binding order. LINE owner realigns. No automatic merge."
+    body = "\n\n".join(notifications)
+    body += "\n\n---\nFCP v1.7 — hierarchical alignment is mandatory. This notice is a binding order. LINE owner realigns. No automatic merge."
     try:
         api("POST", f"/repos/{dest}/issues/1/comments", token, {"body": body})
     except Exception as exc:
