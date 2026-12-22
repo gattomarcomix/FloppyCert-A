@@ -13,14 +13,14 @@ set=all gate=perf runs=5 cases=9
 
 case                   Linear_no  Linear_acc  Bytecode_no  Bytecode_acc    python       gcc  status
 ---------------------------------------------------------------------------------------------------
-classic.collatz           0.081     0.078     0.117     0.116     0.072     0.001      OK
-classic.crc               0.010     0.010     0.021     0.019     0.017    0.69ms      OK
-classic.fib_rec           0.033     0.004     0.164     0.003     0.018    0.65ms      OK
-classic.fib_rec_count     0.037     0.036     0.178     0.177     0.024    0.67ms      OK
-classic.isort             0.040     0.051     0.133     0.129     0.054    0.70ms      OK
-classic.matmul            0.061     0.061     0.148     0.155     0.046    0.62ms      OK
-classic.sieve             0.144     0.124     0.378     0.377     0.097     0.001      OK
-classic.structs           0.088     0.088     0.167     0.168     0.044    0.77ms      OK
-classic.tri               0.060     0.003     0.296     0.003     0.026    0.55ms      OK
+classic.collatz           0.058     0.063     0.089     0.095     0.061     0.001      OK
+classic.crc               0.011     0.009     0.017     0.017     0.015    0.66ms      OK
+classic.fib_rec           0.027     0.003     0.134     0.003     0.015    0.67ms      OK
+classic.fib_rec_count     0.029     0.030     0.147     0.146     0.019    0.66ms      OK
+classic.isort             0.031     0.036     0.095     0.099     0.044    0.67ms      OK
+classic.matmul            0.044     0.047     0.107     0.110     0.037    0.56ms      OK
+classic.sieve             0.112     0.083     0.259     0.256     0.069     0.001      OK
+classic.structs           0.067     0.068     0.111     0.112     0.035    0.70ms      OK
+classic.tri               0.046     0.003     0.236     0.003     0.020    0.50ms      OK
 ---------------------------------------------------------------------------------------------------
 OK=9  FAIL/DIFF/MISSING=0  total=9
