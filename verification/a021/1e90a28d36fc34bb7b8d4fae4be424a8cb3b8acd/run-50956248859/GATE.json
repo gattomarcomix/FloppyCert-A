@@ -1,0 +1,10 @@
+{
+  "schema": "a021-static-contract/v1",
+  "source_sha": "1e90a28d36fc34bb7b8d4fae4be424a8cb3b8acd",
+  "test": "verification/abi_ffi_a021/test_indexed_move_ledger_contract.py",
+  "exit_code": 0,
+  "status": "PASS",
+  "promotion": false,
+  "workflow_run_id": "50956248859",
+  "workflow_run_url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/50956248859"
+}
