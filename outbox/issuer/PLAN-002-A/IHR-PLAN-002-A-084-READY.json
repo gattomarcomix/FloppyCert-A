@@ -1,0 +1,19 @@
+{
+  "event": "RECONCILIATION_READY",
+  "id": "IHR-PLAN-002-A-084",
+  "issuer": "PLAN-002-A",
+  "recipients": [
+    "LINE-0"
+  ],
+  "source_commit": "ccac7e0de56486cfc61777ed943c532486259e30",
+  "files": [
+    {
+      "path": "tests/1697_vm_recursive_pinned_slot_guard.py",
+      "sha256": "a9c6287e9a2885579e29530d25231adc823a02e72fffe5aacc0f8e955d53a877"
+    }
+  ],
+  "status": "RECONCILED",
+  "baseline_promoted": false,
+  "certification": "PENDING",
+  "timestamp": "2026-12-23T19:52:00Z"
+}
