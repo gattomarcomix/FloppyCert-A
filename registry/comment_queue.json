@@ -656,6 +656,10 @@
     "8003218246": {
       "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: 038f642e5aa68d5fe4f979e4d617b6d0f756f56e\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
       "archived_at": "2026-12-23T18:02:08Z"
+    },
+    "8003405287": {
+      "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: 038f642e5aa68d5fe4f979e4d617b6d0f756f56e\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
+      "archived_at": "2026-12-23T18:08:10Z"
     }
   },
   "consumed_ids": [
@@ -822,6 +826,7 @@
     "8002838577",
     "8002868569",
     "8002912790",
-    "8003218246"
+    "8003218246",
+    "8003405287"
   ]
 }
