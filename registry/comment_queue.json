@@ -684,6 +684,10 @@
     "8003916816": {
       "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: 70674c83adae10f49a03841335e198946aca63fc\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
       "archived_at": "2026-12-23T18:24:43Z"
+    },
+    "8004624703": {
+      "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: 6671d8d091242ccbbfacdd8f59cb90cf63210b8b\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
+      "archived_at": "2026-12-23T18:47:19Z"
     }
   },
   "consumed_ids": [
@@ -857,6 +861,7 @@
     "8003511481",
     "8003695187",
     "8003730089",
-    "8003916816"
+    "8003916816",
+    "8004624703"
   ]
 }
