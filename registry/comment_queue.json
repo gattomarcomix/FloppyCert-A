@@ -700,6 +700,10 @@
     "8004806346": {
       "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: 6671d8d091242ccbbfacdd8f59cb90cf63210b8b\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
       "archived_at": "2026-12-23T18:52:43Z"
+    },
+    "8004838911": {
+      "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: 6671d8d091242ccbbfacdd8f59cb90cf63210b8b\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
+      "archived_at": "2026-12-23T18:53:39Z"
     }
   },
   "consumed_ids": [
@@ -877,6 +881,7 @@
     "8004624703",
     "8004663262",
     "8004689428",
-    "8004806346"
+    "8004806346",
+    "8004838911"
   ]
 }
