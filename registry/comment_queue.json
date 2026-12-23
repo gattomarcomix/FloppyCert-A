@@ -668,6 +668,10 @@
     "8003480530": {
       "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: 038f642e5aa68d5fe4f979e4d617b6d0f756f56e\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
       "archived_at": "2026-12-23T18:10:36Z"
+    },
+    "8003511481": {
+      "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: 70674c83adae10f49a03841335e198946aca63fc\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
+      "archived_at": "2026-12-23T18:11:36Z"
     }
   },
   "consumed_ids": [
@@ -837,6 +841,7 @@
     "8003218246",
     "8003405287",
     "8003446558",
-    "8003480530"
+    "8003480530",
+    "8003511481"
   ]
 }
