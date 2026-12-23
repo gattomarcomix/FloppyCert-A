@@ -660,6 +660,10 @@
     "8003405287": {
       "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: 038f642e5aa68d5fe4f979e4d617b6d0f756f56e\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
       "archived_at": "2026-12-23T18:08:10Z"
+    },
+    "8003446558": {
+      "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: 038f642e5aa68d5fe4f979e4d617b6d0f756f56e\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
+      "archived_at": "2026-12-23T18:09:30Z"
     }
   },
   "consumed_ids": [
@@ -827,6 +831,7 @@
     "8002868569",
     "8002912790",
     "8003218246",
-    "8003405287"
+    "8003405287",
+    "8003446558"
   ]
 }
