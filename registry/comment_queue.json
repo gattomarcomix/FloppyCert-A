@@ -732,6 +732,10 @@
     "8006708485": {
       "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: b2a37c89518bea516a352b63cf60d38d641684c2\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
       "archived_at": "2026-12-23T19:55:01Z"
+    },
+    "8007568849": {
+      "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: b2a37c89518bea516a352b63cf60d38d641684c2\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
+      "archived_at": "2026-12-23T20:24:06Z"
     }
   },
   "consumed_ids": [
@@ -917,6 +921,7 @@
     "8006450119",
     "8006481919",
     "8006507832",
-    "8006708485"
+    "8006708485",
+    "8007568849"
   ]
 }
