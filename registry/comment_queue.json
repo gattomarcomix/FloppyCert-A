@@ -744,6 +744,10 @@
     "8012161620": {
       "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: b2a37c89518bea516a352b63cf60d38d641684c2\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
       "archived_at": "2026-12-23T22:59:31Z"
+    },
+    "8012257715": {
+      "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: b2a37c89518bea516a352b63cf60d38d641684c2\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
+      "archived_at": "2026-12-23T23:02:54Z"
     }
   },
   "consumed_ids": [
@@ -932,6 +936,7 @@
     "8006708485",
     "8007568849",
     "8008211266",
-    "8012161620"
+    "8012161620",
+    "8012257715"
   ]
 }
