@@ -704,6 +704,10 @@
     "8004838911": {
       "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: 6671d8d091242ccbbfacdd8f59cb90cf63210b8b\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
       "archived_at": "2026-12-23T18:53:39Z"
+    },
+    "8005345542": {
+      "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: 65374ede80c2fd79b7431cd0ac7cf7a9bf2404ca\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
+      "archived_at": "2026-12-23T19:09:43Z"
     }
   },
   "consumed_ids": [
@@ -882,6 +886,7 @@
     "8004663262",
     "8004689428",
     "8004806346",
-    "8004838911"
+    "8004838911",
+    "8005345542"
   ]
 }
