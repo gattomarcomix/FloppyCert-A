@@ -712,6 +712,10 @@
     "8005383716": {
       "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: 65374ede80c2fd79b7431cd0ac7cf7a9bf2404ca\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
       "archived_at": "2026-12-23T19:10:59Z"
+    },
+    "8005442522": {
+      "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: 65374ede80c2fd79b7431cd0ac7cf7a9bf2404ca\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
+      "archived_at": "2026-12-23T19:12:56Z"
     }
   },
   "consumed_ids": [
@@ -892,6 +896,7 @@
     "8004806346",
     "8004838911",
     "8005345542",
-    "8005383716"
+    "8005383716",
+    "8005442522"
   ]
 }
