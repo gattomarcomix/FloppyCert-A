@@ -720,6 +720,10 @@
     "8006450119": {
       "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: b2a37c89518bea516a352b63cf60d38d641684c2\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
       "archived_at": "2026-12-23T19:46:14Z"
+    },
+    "8006481919": {
+      "body_preview": "ALIGNMENT_FAIL\nbranch: line/1-core\nsha: b2a37c89518bea516a352b63cf60d38d641684c2\nrequired_plan_sha: 3df856c5\ngroup: A\nre",
+      "archived_at": "2026-12-23T19:47:17Z"
     }
   },
   "consumed_ids": [
@@ -902,6 +906,7 @@
     "8005345542",
     "8005383716",
     "8005442522",
-    "8006450119"
+    "8006450119",
+    "8006481919"
   ]
 }
