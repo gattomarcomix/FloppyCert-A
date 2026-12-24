@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FC011 worker v4. Early persist, re-examine unconfirmed, precise run match."""
+"""FC011: CAS queue and evidence reconciliation."""
 import json
 import os
 import sys
@@ -8,6 +8,7 @@ import urllib.request
 import urllib.error
 
 REGISTRY = "registry/fc011_requests.json"
+RECEIPTS = "registry/fc011_receipts"
 
 def api(method, path, token, payload=None):
     url = "https://api.github.com" + path
@@ -22,122 +23,199 @@ def api(method, path, token, payload=None):
         with urllib.request.urlopen(req, timeout=60) as resp:
             body = resp.read()
             if resp.status == 204 or not body:
-                return {}
+                return {"_status": resp.status}
             return json.loads(body.decode())
     except urllib.error.HTTPError as e:
-        if e.code == 204:
-            return {}
-        raise
+        body = e.read().decode() if e.fp else ""
+        return {"_error": True, "_status": e.code, "_body": body}
 
-def persist(data, token, repo):
-    body = {"message": "chore: FC011 update", "content": __import__("base64").b64encode((json.dumps(data, indent=2)+"\n").encode()).decode()}
-    try:
-        existing = api("GET", f"/repos/{repo}/contents/{REGISTRY}", token)
-        if existing and "sha" in existing:
-            body["sha"] = existing["sha"]
-    except Exception:
-        pass
-    api("PUT", f"/repos/{repo}/contents/{REGISTRY}", token, body)
 
-def find_recent_run(token, repo, workflow, sha, after_ts):
-    """Return run_id of a run for this SHA created after after_ts, or None."""
-    runs = api("GET", f"/repos/{repo}/actions/workflows/{workflow}/runs?per_page=20", token)
-    for r in runs.get("workflow_runs", []):
-        if sha not in (r.get("display_title") or ""):
+import base64
+import re
+from collections import Counter
+
+GATES = {"R3": "floppyc-private-pilot.yml", "SAN": "floppyc-san-gate-experimental.yml",
+         "PERF": "floppyc-perf-gate-experimental.yml"}
+DEV = "fc011-devtest.yml"
+SOURCE = "gattomarcomix/FloppyC"
+
+
+def checked(response):
+    if response.get("_error"):
+        raise RuntimeError("API status %s" % response.get("_status"))
+    return response
+
+
+def remote(path):
+    item = api("GET", root + "/contents/" + path + "?ref=main", token)
+    if item.get("_status") == 404:
+        return None, None
+    checked(item)
+    return json.loads(base64.b64decode(item["content"])), item["sha"]
+
+
+def write(path, data, version):
+    head = checked(api("GET", root + "/branches/main", token))
+    if head["name"] != "main" or head["commit"]["sha"] != os.environ["GITHUB_SHA"]:
+        # Receipt and queue commits advance HEAD. Only allow identical worker code.
+        if head["name"] != "main":
+            raise RuntimeError("BG001")
+        for file in ("tools/fc011_remote_exec.py", ".github/workflows/fc011-devtest.yml"):
+            item = checked(api("GET", root + "/contents/" + file + "?ref=" + head["commit"]["sha"], token))
+            with open(file, "rb") as f:
+                if base64.b64decode(item["content"]) != f.read():
+                    raise RuntimeError("stale worker")
+    body = dict(branch="main", message="FC011 " + path,
+                content=base64.b64encode((json.dumps(data, indent=2)+"\n").encode()).decode())
+    if version:
+        body["sha"] = version
+    result = checked(api("PUT", root + "/contents/" + path, token, body))
+    if remote(path) != (data, result["content"]["sha"]):
+        raise RuntimeError("readback conflict")
+    return result["content"]["sha"]
+
+
+def publish(receipt):
+    path = RECEIPTS + "/" + receipt["request_id"] + ".json"
+    old, version = remote(path)
+    if old is None:
+        write(path, receipt, None)
+    elif old != receipt:
+        raise RuntimeError("receipt conflict")
+
+
+def runs(wf, titles, since):
+    found = {}
+    for page in range(1, 11):
+        url = root + "/actions/workflows/%s/runs?branch=main&per_page=100&page=%d" % (wf, page)
+        rows = checked(api("GET", url, token))["workflow_runs"]
+        for row in rows:
+            if (row["display_title"] in titles and row["created_at"] >= since
+                    and row["event"] in ("workflow_dispatch", "repository_dispatch")
+                    and row["head_branch"] == "main"):
+                found[row["id"]] = row
+        if len(rows) < 100 or rows[-1]["created_at"] < since:
+            return list(found.values())
+    raise RuntimeError("incomplete run history")
+
+
+def evidence(r):
+    sha, rid = r["sha"], r["id"]
+    dev = r["service"] == "DEV_TEST"
+    result = []
+    for gate in (["DEV_TEST"] if dev else r["gates"]):
+        titles = ["DEV_TEST %s SHA %s" % (rid, sha)] if dev else [gate + " SHA " + sha]
+        if gate == "PERF":
+            titles.append("Paired PERF request " + sha)
+        matches = runs(DEV if dev else GATES[gate], titles, r["dispatched_at"])
+        if len(matches) > 1:
+            raise RuntimeError("ambiguous run")
+        if not matches:
             continue
-        created = r.get("created_at", "")
-        if created >= after_ts:
-            return r["id"]
-    return None
+        row = matches[0]
+        if dev:
+            path = ".github/workflows/" + DEV
+            item = checked(api("GET", root + "/contents/" + path + "?ref=" + row["head_sha"], token))
+            with open(path, "rb") as f:
+                if base64.b64decode(item["content"]) != f.read():
+                    raise RuntimeError("unverified DEV_TEST revision")
+        result.append(dict(gate=gate, run_id=row["id"], url=row["html_url"],
+                           attempt=row["run_attempt"], status=row["status"],
+                           conclusion=row["conclusion"], revision=row["head_sha"]))
+    return result
 
-def main():
-    if len(sys.argv) < 2 or sys.argv[1] != "process":
-        print("FC011_FAIL: only process is supported", file=sys.stderr)
-        return 2
-    token = os.environ.get("GITHUB_TOKEN", "").strip()
-    if not token:
-        print("FC011_FAIL: GITHUB_TOKEN required", file=sys.stderr)
-        return 2
-    repo = os.getenv("GITHUB_REPOSITORY", "gattomarcomix/FloppyCert-C")
-    try:
-        with open(REGISTRY, encoding="utf-8") as f:
-            data = json.load(f)
-    except Exception as exc:
-        print(f"FC011_FAIL: cannot read registry: {exc}", file=sys.stderr)
-        return 2
 
-    requests = data.get("requests") or []
-    changed = False
+def reconcile(r):
+    rows = evidence(r)
+    if not rows:
+        r["classification"] = "DISPATCHED_UNCONFIRMED"
+        return
+    r.update(state="RUNNING", run_id=rows[0]["run_id"], evidence=rows, classification="AWAITING_RESULTS")
+    if len(rows) != (1 if r["service"] == "DEV_TEST" else len(r["gates"])):
+        return
+    if any(x["status"] != "completed" or not x["conclusion"] for x in rows):
+        return
+    outcomes = {x["conclusion"] for x in rows}
+    state = ("PASS" if outcomes == {"success"} else "FAIL" if "failure" in outcomes
+             else "CANCELLED" if "cancelled" in outcomes else "INFRA_FAIL")
+    receipt = {k: r[k] for k in ("service", "sha", "requester", "run_id", "evidence")}
+    receipt.update(request_id=r["id"], state=state, test=r.get("test"), branch=r.get("branch"))
+    publish(receipt)
+    r.update(state=state, classification="RECEIPT_VERIFIED")
 
-    # 1. Re-examine DISPATCHED_UNCONFIRMED
-    for r in requests:
-        if r.get("state") != "DISPATCHED_UNCONFIRMED":
+
+def dispatch(r):
+    if r["service"] == "CERT":
+        return api("POST", root + "/issues/1/comments", os.environ["FC008_OWNER_TOKEN"],
+                   {"body": "/fc008 poll"})
+    return api("POST", root + "/actions/workflows/" + DEV + "/dispatches", token,
+               {"ref": "main", "inputs": {"request_id": r["id"], "source_sha": r["sha"],
+                                          "test": r.get("test", "")}})
+
+
+def process():
+    data, version = remote(REGISTRY)
+    queue = data["requests"]
+    ids = Counter(r["id"] for r in queue)
+    if any(n != 1 or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,99}", i)
+           for i, n in ids.items()):
+        raise RuntimeError("duplicate or invalid id")
+    for r in queue:
+        if r["state"] not in ("PENDING", "RUNNING", "DISPATCHED_UNCONFIRMED", "SUSPENDED"):
             continue
-        sha = r.get("sha")
-        after = r.get("dispatched_at", "")
-        wf = r.get("dispatch_workflow", "floppyc-private-pilot.yml")
-        if not sha or not after:
-            continue
-        run_id = find_recent_run(token, repo, wf, sha, after)
-        if run_id:
-            r["state"] = "RUNNING"
-            r["run_id"] = run_id
-            print(f"FC011_CONFIRMED id={r.get('id')} run_id={run_id}")
-            changed = True
+        before = dict(r)
+        cert = r["service"] == "CERT"
+        sha = r.get("sha", "")
+        if not re.fullmatch("[0-9a-f]{40}", sha or ""):
+            r["hold_reason"] = "missing_or_invalid_sha"
+        elif r.get("request_id", r["id"]) != r["id"] or not r.get("requester"):
+            r["hold_reason"] = "invalid_identity"
+        elif cert and (not isinstance(r.get("gates"), list) or set(r["gates"]) != set(GATES)
+                       or len(r["gates"]) != 3 or sum(x.get("sha") == sha and x["service"] == "CERT"
+                                                       for x in queue) != 1):
+            r["hold_reason"] = "missing_gates_or_ambiguous_cert"
+        elif not cert and (r["service"] != "DEV_TEST" or r.get("test", "") not in ("", "smoke", "build")):
+            r["hold_reason"] = "unsupported_test"
+        elif r.get("dispatched_at"):
+            r.pop("hold_reason", None)
+            reconcile(r)
+        elif r.get("run_id") or r["state"] in ("RUNNING", "DISPATCHED_UNCONFIRMED"):
+            r["hold_reason"] = "missing_dispatch_time"
+        elif not r.get("branch") or r.get("repository") != SOURCE:
+            r["hold_reason"] = "missing_source_manifest"
+        elif cert and not os.getenv("FC008_OWNER_TOKEN"):
+            r["hold_reason"] = "owner_token_required"
         else:
-            print(f"FC011_STILL_UNCONFIRMED id={r.get('id')}")
+            branch = urllib.parse.quote(r["branch"], safe="")
+            src = checked(api("GET", "/repos/"+SOURCE+"/branches/"+branch, os.environ["FLOPPYC_REPO_TOKEN"]))
+            if src["name"] != r["branch"] or src["commit"]["sha"] != sha:
+                r["hold_reason"] = "source_head_mismatch"
+            else:
+                r.pop("hold_reason", None)
+                r.update(state="PENDING", classification="DISPATCHED_UNCONFIRMED",
+                         dispatched_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+                version = write(REGISTRY, data, version)
+                response = dispatch(r)
+                status = response.get("_status", 0)
+                if status in (400, 401, 403, 404, 422):
+                    r.pop("dispatched_at")
+                    r.update(classification="REJECTED", last_error=status)
+                elif cert and response.get("body") == "/fc008 poll":
+                    r["comment_id"] = response["id"]
+                elif not cert and status == 204:
+                    r["classification"] = "DISPATCH_ACCEPTED"
+                else:
+                    continue
+        if before != r:
+            version = write(REGISTRY, data, version)
 
-    # 2. Process never-dispatched PENDING
-    for r in requests:
-        if r.get("state") != "PENDING" or r.get("dispatched_at"):
-            continue
-        sha = r.get("sha")
-        if not sha:
-            print(f"FC011_HOLD id={r.get('id')} reason=missing_sha")
-            r["hold_reason"] = "missing_sha"
-            changed = True
-            continue
-        wf = "floppyc-private-pilot.yml"
-        # Stamp and persist BEFORE dispatch
-        r["dispatched_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-        r["dispatch_workflow"] = wf
-        r["state"] = "DISPATCHED_UNCONFIRMED"
-        persist(data, token, repo)  # early persist
-        print(f"FC011_STAMPED id={r.get('id')} sha={sha}")
-        try:
-            api("POST", f"/repos/{repo}/actions/workflows/{wf}/dispatches", token, {
-                "ref": "main",
-                "inputs": {"source_sha": sha}
-            })
-        except Exception as exc:
-            print(f"FC011_DISPATCH_ERROR id={r.get('id')} error={exc}")
-            r["last_error"] = str(exc)
-            persist(data, token, repo)
-            continue
-        # Observe
-        run_id = None
-        for _ in range(8):
-            time.sleep(4)
-            run_id = find_recent_run(token, repo, wf, sha, r["dispatched_at"])
-            if run_id:
-                break
-        if run_id:
-            r["state"] = "RUNNING"
-            r["run_id"] = run_id
-            print(f"FC011_DISPATCHED id={r.get('id')} run_id={run_id}")
-        else:
-            print(f"FC011_UNCONFIRMED id={r.get('id')}")
-        persist(data, token, repo)
-        changed = True
-
-    if changed:
-        persist(data, token, repo)
-    print("FC011_PROCESS_DONE")
-    return 0
 
 if __name__ == "__main__":
-    try:
-        sys.exit(main())
-    except Exception as exc:
-        print(f"FC011_FAIL: {exc}", file=sys.stderr)
-        sys.exit(1)
+    import urllib.parse
+    repo = os.environ["GITHUB_REPOSITORY"]
+    if (sys.argv[1:] != ["process"] or os.environ["GITHUB_REF"] != "refs/heads/main"
+            or repo != "gattomarcomix/FloppyCert-A"):
+        sys.exit("BG001")
+    root = "/repos/" + repo
+    token = os.environ["GITHUB_TOKEN"]
+    process()
