@@ -1521,8 +1521,8 @@
       "sha": "38c389bf98d249778f477225927972f1fafdd8e9",
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
-      "state": "PENDING",
-      "classification": "DISPATCH_ACCEPTED",
+      "state": "RUNNING",
+      "classification": "AWAITING_RESULTS",
       "supersedes": [
         "LINE2-2601-GUARD-SHORT-BODY-df3eb7f8-R10"
       ],
@@ -1543,7 +1543,21 @@
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "n=19 exact stdout oracle (6765) OFF/ON. Inspect guard compile admission record (param/op/constant/return/precommit); verify scalar miss attempts fall and OFF VM dispatch reduction."
       },
-      "dispatched_at": "2026-12-25T05:41:07Z"
+      "dispatched_at": "2026-12-25T05:41:07Z",
+      "worker_workflow_sha": "953c1b7a0f12e00606463575f2aa166bc45edff6",
+      "run_id": 51733666987,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51733666987,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51733666987",
+          "attempt": 1,
+          "status": "in_progress",
+          "conclusion": null,
+          "revision": "54f42118cf207cdfbea01c4cd744f1ec14e9cace",
+          "worker_workflow_sha": "953c1b7a0f12e00606463575f2aa166bc45edff6"
+        }
+      ]
     },
     {
       "id": "GROUPA-BO137-4D8624DF",
