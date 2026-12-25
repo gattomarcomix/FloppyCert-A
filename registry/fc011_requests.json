@@ -1003,7 +1003,7 @@
         "result.json"
       ],
       "notes": "Corrected owner candidate after confirmed checker marker IR_STATIC_AGGREGATE_ARRAY; retry of prior checker applicability FAIL at SHA 2d7a08ad, not a duplicate gate on the old SHA.",
-      "classification": "DISPATCHED_UNCONFIRMED",
+      "classification": "DISPATCH_ACCEPTED",
       "dispatched_at": "2026-12-25T04:27:14Z"
     }
   ],
