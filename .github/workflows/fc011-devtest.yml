@@ -31,6 +31,8 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - name: Validate FC011 worker contract
+        run: python3 -m unittest discover -s tools -p 'test_fc011_*.py' -v
       - id: request
         name: Validate authorized FC011 request and resolve selector
         env:
@@ -144,7 +146,7 @@ jobs:
               > "$RUNNER_TEMP/suite-$accel.log" 2>&1
             rc=$?
             set -e
-            echo "ACCEL_$accel_RC=$rc" >> "$RUNNER_TEMP/suite-status.txt"
+            echo "ACCEL_${accel}_RC=$rc" >> "$RUNNER_TEMP/suite-status.txt"
             [ "$rc" -eq 0 ] || rc_all=1
           done
           python3 - <<'PY'
