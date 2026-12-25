@@ -48,7 +48,7 @@ jobs:
           rid, sha, test = os.environ["RID"], os.environ["SHA"], os.environ["TEST"]
           allowed = {"", "smoke", "build", "1770_vm_cfg_proof_reuse",
                      "2358_vm_mono_wide_fibonacci", "2387_expr_relational",
-                     "2522_ini_get_bytecopy_source", "2601_vm_recursive_profile", "abi_ffi_b009_repeat_gate", "fc013_aggregate_cells"}
+                     "2522_ini_get_bytecopy_source", "2601_vm_recursive_profile", "abi_ffi_b009_repeat_gate", "fc013_aggregate_cells", "app110_linear_member_extent"}
           if test not in allowed:
               raise SystemExit("unsupported_test_selector")
           doc = json.loads(Path("registry/fc011_requests.json").read_text())
@@ -103,6 +103,13 @@ jobs:
               expected_count = (r.get("execution") or {}).get("expected_test_count")
               if not isinstance(expected_count, int) or expected_count < 1:
                   raise SystemExit("missing_or_invalid_expected_test_count")
+          if test == "app110_linear_member_extent":
+              ex = r.get("execution") or {}
+              expected_count = ex.get("expected_test_count")
+              if (not isinstance(expected_count, int) or expected_count != 3
+                  or ex.get("command") != "python3 -m unittest -v verification/abi_ffi_b005/test_app110_linear_member_extent.py"
+                  or ex.get("timeout_seconds") != 60 or ex.get("tests") != [test]):
+                  raise SystemExit("invalid_APP110_execution_contract")
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               if expected_count is not None:
                   out.write("expected_test_count=%d\n" % expected_count)
@@ -218,7 +225,7 @@ jobs:
           if failed: raise SystemExit(1)
           PY
       - name: Execute authorized numbered regression and persist sanitized evidence
-        if: inputs.test != '' && inputs.test != 'smoke' && inputs.test != 'build' && inputs.test != '2601_vm_recursive_profile' && inputs.test != 'abi_ffi_b009_repeat_gate' && inputs.test != 'fc013_aggregate_cells'
+        if: inputs.test != '' && inputs.test != 'smoke' && inputs.test != 'build' && inputs.test != '2601_vm_recursive_profile' && inputs.test != 'abi_ffi_b009_repeat_gate' && inputs.test != 'fc013_aggregate_cells' && inputs.test != 'app110_linear_member_extent'
         working-directory: candidate
         env:
           MODE: ${{ steps.request.outputs.mode }}
@@ -314,6 +321,17 @@ jobs:
           timeout 60 python3 -m unittest discover -s tools/tests -p test_aggregate_fc013_cells.py -v 2>&1 | tee "$RUNNER_TEMP/suite-fc013.log"
           grep -Eq "^Ran $EXPECTED_COUNT tests? in " "$RUNNER_TEMP/suite-fc013.log"
           grep -Fxq OK "$RUNNER_TEMP/suite-fc013.log"
+      - name: Execute APP110 Linear member extent tests
+        if: inputs.test == 'app110_linear_member_extent'
+        working-directory: candidate
+        env:
+          EXPECTED_COUNT: ${{ steps.request.outputs.expected_test_count }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_COUNT" =~ ^[1-9][0-9]*$ ]]
+          timeout 60 python3 -m unittest -v verification/abi_ffi_b005/test_app110_linear_member_extent.py 2>&1 | tee "$RUNNER_TEMP/app110.log"
+          grep -Eq "^Ran $EXPECTED_COUNT tests? in " "$RUNNER_TEMP/app110.log"
+          grep -Fxq OK "$RUNNER_TEMP/app110.log"
       - name: Stage build and sanitized evidence
         if: always()
         run: |
