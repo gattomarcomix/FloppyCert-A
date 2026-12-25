@@ -1688,6 +1688,62 @@
       },
       "notes": "BO-137 corrective candidate; tree identical to adb639aca5dd7a60649852456ff8ab2019f57ffb. Existing FC011 DEV_TEST PASS on adb639ac and original PACK retained; no promotion.",
       "hold_reason": "owner_token_required"
+    },
+    {
+      "id": "LINE2-BO138-2358-0f18d98e",
+      "request_id": "LINE2-BO138-2358-0f18d98e",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "0f18d98ea17c6fdf6cdc9833add28626b9d1fd47",
+      "service": "DEV_TEST",
+      "test": "2358_vm_mono_wide_fibonacci",
+      "state": "PENDING",
+      "classification": "DISPATCH_REQUIRED",
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2358_vm_mono_wide_fibonacci"
+        ],
+        "expected": "Original oracle unchanged; both modes within 60 seconds"
+      }
+    },
+    {
+      "id": "LINE2-BO138-2387-0f18d98e",
+      "request_id": "LINE2-BO138-2387-0f18d98e",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "0f18d98ea17c6fdf6cdc9833add28626b9d1fd47",
+      "service": "DEV_TEST",
+      "test": "2387_expr_relational",
+      "state": "PENDING",
+      "classification": "DISPATCH_REQUIRED",
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2387_expr_relational"
+        ],
+        "expected": "Original oracle unchanged; both modes within 60 seconds"
+      }
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
