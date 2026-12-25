@@ -954,7 +954,42 @@
       "notes": "Diagnostic-only request, distinct from and not substituting for original 2358/2387 SAN request LINE2-SAN-2358-2387-83b5a905 (run 51720040519). Exact candidate source commit. Profile compile flag is opt-in only for this selector.",
       "classification": "DISPATCH_ACCEPTED",
       "dispatched_at": "2026-12-25T04:21:05Z"
+    },
+    {
+      "id": "PLAN001A-1770-5271d871-R1",
+      "request_id": "PLAN001A-1770-5271d871-R1",
+      "requester": "PLAN-001.A",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "plan/001-a-linear",
+      "sha": "5271d8714ca7d6da81bd3a178d3e66c99c8497a1",
+      "service": "DEV_TEST",
+      "test": "1770_vm_cfg_proof_reuse",
+      "state": "PENDING",
+      "created_at": "2026-12-25T05:25:00Z",
+      "execution": {
+        "executor": "LINEAR",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "1770_vm_cfg_proof_reuse"
+        ],
+        "static_checker": "tests/1770_linear_initmap_allocation_fail_closed.py",
+        "required_marker": "IR_K_DECL_STATIC && In->B == IR_STATIC_AGGREGATE_ARRAY",
+        "required_coverage": "all eight allocation sites, executable-C scan, positive and negative controls",
+        "expected": "static checker PASS and LINEAR runtime OFF/ON PASS; preserve separate results"
+      },
+      "artifacts": [
+        "build.log",
+        "static-check.log",
+        "suite-0.log",
+        "suite-1.log",
+        "result.json"
+      ],
+      "notes": "Corrected owner candidate after confirmed checker marker IR_STATIC_AGGREGATE_ARRAY; retry of prior checker applicability FAIL at SHA 2d7a08ad, not a duplicate gate on the old SHA."
     }
   ],
-  "updated_at": "2026-12-25T05:20:00Z"
+  "updated_at": "2026-12-25T05:25:00Z"
 }
