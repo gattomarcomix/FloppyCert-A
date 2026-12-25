@@ -1401,8 +1401,8 @@
       "sha": "ac75738d4cc9055e7956321dbe39b5a9b33d3063",
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
-      "state": "PENDING",
-      "classification": "DISPATCH_ACCEPTED",
+      "state": "RUNNING",
+      "classification": "AWAITING_RESULTS",
       "supersedes": [
         "LINE2-2601-INNER-PROFILE-039b6ee4-R8-RETRY"
       ],
@@ -1423,7 +1423,21 @@
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "n=19 exact stdout oracle (6765) on OFF/ON. Verify relational early guard completes base cases, precommit miss skips scalar interpreter on pure recurrence branch, OFF VM dispatch count drops; preserve debug/step/transaction gates and sanitizer stderr."
       },
-      "dispatched_at": "2026-12-25T05:31:07Z"
+      "dispatched_at": "2026-12-25T05:31:07Z",
+      "worker_workflow_sha": "953c1b7a0f12e00606463575f2aa166bc45edff6",
+      "run_id": 51732410303,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51732410303,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51732410303",
+          "attempt": 1,
+          "status": "in_progress",
+          "conclusion": null,
+          "revision": "20fe8ac75b3603950ec291d59ea8f2b3d38075dc",
+          "worker_workflow_sha": "953c1b7a0f12e00606463575f2aa166bc45edff6"
+        }
+      ]
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
