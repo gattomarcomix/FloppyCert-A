@@ -978,7 +978,7 @@
       "sha": "5271d8714ca7d6da81bd3a178d3e66c99c8497a1",
       "service": "DEV_TEST",
       "test": "1770_vm_cfg_proof_reuse",
-      "state": "PENDING",
+      "state": "PASS",
       "created_at": "2026-12-25T05:25:00Z",
       "execution": {
         "executor": "LINEAR",
@@ -1003,8 +1003,22 @@
         "result.json"
       ],
       "notes": "Corrected owner candidate after confirmed checker marker IR_STATIC_AGGREGATE_ARRAY; retry of prior checker applicability FAIL at SHA 2d7a08ad, not a duplicate gate on the old SHA.",
-      "classification": "DISPATCH_ACCEPTED",
-      "dispatched_at": "2026-12-25T04:27:14Z"
+      "classification": "RECEIPT_VERIFIED",
+      "dispatched_at": "2026-12-25T04:27:14Z",
+      "worker_workflow_sha": "f20b41e2f94618666f431e7870c185d744fc92f3",
+      "run_id": 51724454003,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51724454003,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51724454003",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "revision": "64f38a69d3dea25c3d7b87149c476024d273223b",
+          "worker_workflow_sha": "f20b41e2f94618666f431e7870c185d744fc92f3"
+        }
+      ]
     }
   ],
   "updated_at": "2026-12-25T05:25:00Z"
