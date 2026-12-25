@@ -1402,7 +1402,7 @@
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
       "state": "PENDING",
-      "classification": "DISPATCHED_UNCONFIRMED",
+      "classification": "DISPATCH_ACCEPTED",
       "supersedes": [
         "LINE2-2601-INNER-PROFILE-039b6ee4-R8-RETRY"
       ],
