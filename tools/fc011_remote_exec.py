@@ -191,6 +191,19 @@ def dispatch(r):
                                           "test": r.get("test", "")}})
 
 
+def existing_cert_runs(request):
+    """Conservative local-history check; never infer certification from a title."""
+    found = {}
+    for gate in request["gates"]:
+        titles = [gate + " SHA " + request["sha"]]
+        if gate == "PERF":
+            titles.append("Paired PERF request " + request["sha"])
+        matches = runs(GATES[gate], titles, "1970-01-01T00:00:00Z")
+        if matches:
+            found[gate] = [row["id"] for row in matches]
+    return found
+
+
 def valid_cert_manifest(request):
     try:
         certification_keys(request)
@@ -237,6 +250,13 @@ def process():
             if src["name"] != r["branch"] or src["commit"]["sha"] != sha:
                 r["hold_reason"] = "source_head_mismatch"
             else:
+                if cert and CERT_DISPATCH_MODE == "direct_gates":
+                    existing = existing_cert_runs(r)
+                    if existing:
+                        r.update(hold_reason="existing_cert_runs_require_acquisition", existing_gate_runs=existing)
+                        if before != r:
+                            version = write(REGISTRY, data, version)
+                        continue
                 r.pop("hold_reason", None)
                 r.update(state="PENDING", classification="DISPATCHED_UNCONFIRMED",
                          dispatched_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
