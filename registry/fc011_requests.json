@@ -138,7 +138,9 @@
         ],
         "sanitizers": [],
         "expected": "INI guest API available with WITH_INIH=1; output matches canonical .expect"
-      }
+      },
+      "classification": "DISPATCHED_UNCONFIRMED",
+      "dispatched_at": "2026-12-25T02:25:16Z"
     }
   ],
   "updated_at": "2026-12-25T03:30:00Z"
