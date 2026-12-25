@@ -1357,7 +1357,7 @@
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
       "state": "PENDING",
-      "classification": "DISPATCH_REQUIRED",
+      "classification": "DISPATCHED_UNCONFIRMED",
       "retry_of": "LINE2-2601-INNER-PROFILE-039b6ee4-R7",
       "execution": {
         "executor": "BYTECODE",
@@ -1375,7 +1375,8 @@
         ],
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "Retry after R7 dispatch was accepted but no workflow run appeared in Actions history. n=19 exact stdout oracle on OFF/ON. Measure early/late carrier routes and all available profile paths; preserve sanitizer stderr."
-      }
+      },
+      "dispatched_at": "2026-12-25T05:19:50Z"
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
