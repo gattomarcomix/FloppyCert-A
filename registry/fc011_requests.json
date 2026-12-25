@@ -830,8 +830,8 @@
       "sha": "83b5a905751f40eadcdf9a976239e6898a2ca3d4",
       "service": "DEV_TEST",
       "test": "2358_vm_mono_wide_fibonacci",
-      "state": "RUNNING",
-      "classification": "AWAITING_RESULTS",
+      "state": "FAIL",
+      "classification": "RECEIPT_VERIFIED",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
@@ -858,8 +858,8 @@
           "run_id": 51720040519,
           "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51720040519",
           "attempt": 1,
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "failure",
           "revision": "518572103228e5a5358ce2f18434fb0c5de9c831",
           "worker_workflow_sha": "b1c85f1b2d64bc9656188e7c63f6e288a259bfe9"
         }
