@@ -1728,7 +1728,7 @@
       "service": "DEV_TEST",
       "test": "2387_expr_relational",
       "state": "PENDING",
-      "classification": "DISPATCH_REQUIRED",
+      "classification": "DISPATCHED_UNCONFIRMED",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
@@ -1744,7 +1744,8 @@
           "2387_expr_relational"
         ],
         "expected": "Original oracle unchanged; both modes within 60 seconds"
-      }
+      },
+      "dispatched_at": "2026-12-25T06:25:19Z"
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
