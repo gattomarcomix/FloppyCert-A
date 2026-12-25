@@ -1438,6 +1438,38 @@
           "worker_workflow_sha": "953c1b7a0f12e00606463575f2aa166bc45edff6"
         }
       ]
+    },
+    {
+      "id": "LINE2-2601-GUARD-SHORT-BODY-df3eb7f8-R10",
+      "request_id": "LINE2-2601-GUARD-SHORT-BODY-df3eb7f8-R10",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "df3eb7f8e2c07ecea496a4500b53c544a4390a22",
+      "service": "DEV_TEST",
+      "test": "2601_vm_recursive_profile",
+      "state": "PENDING",
+      "classification": "DISPATCH_REQUIRED",
+      "supersedes": [
+        "LINE2-2601-GUARD-CORRECTIVE-ac75738d-R9"
+      ],
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2601_vm_recursive_profile"
+        ],
+        "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
+        "expected": "n=19 exact stdout oracle (6765) OFF/ON. Inspect perf106-r23-guard-compile admission record; verify early guard compiles for short function body and scalar miss attempts fall; verify OFF VM dispatch reduction."
+      }
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
