@@ -1,0 +1,22 @@
+{
+  "service": "DEV_TEST",
+  "sha": "5271d8714ca7d6da81bd3a178d3e66c99c8497a1",
+  "requester": "PLAN-001.A",
+  "run_id": 51724454003,
+  "evidence": [
+    {
+      "gate": "DEV_TEST",
+      "run_id": 51724454003,
+      "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51724454003",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "revision": "64f38a69d3dea25c3d7b87149c476024d273223b",
+      "worker_workflow_sha": "f20b41e2f94618666f431e7870c185d744fc92f3"
+    }
+  ],
+  "request_id": "PLAN001A-1770-5271d871-R1",
+  "state": "PASS",
+  "test": "1770_vm_cfg_proof_reuse",
+  "branch": "plan/001-a-linear"
+}
