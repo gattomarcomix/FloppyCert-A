@@ -709,6 +709,34 @@
           "worker_workflow_sha": "b1c85f1b2d64bc9656188e7c63f6e288a259bfe9"
         }
       ]
+    },
+    {
+      "id": "LINE2-SAN-8b4ce202",
+      "request_id": "LINE2-SAN-8b4ce202",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "8b4ce20229536364daa95ba9ebe4d5a5e60c06bc",
+      "service": "DEV_TEST",
+      "test": "2358_vm_mono_wide_fibonacci",
+      "state": "PENDING",
+      "classification": "DISPATCH_REQUIRED",
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2358_vm_mono_wide_fibonacci",
+          "2387_expr_relational"
+        ]
+      }
     }
   ],
   "updated_at": "2026-12-25T04:45:00Z"
