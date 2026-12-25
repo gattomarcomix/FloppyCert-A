@@ -3196,6 +3196,10 @@
       "conclusion": null,
       "created_at": "2026-12-25T21:22:21Z",
       "body": "BUILD_FAIL\nowner: gattomarcomix/FloppyCert-A\nsha: 422bd3d9c1bd842dd2716c83f46304d99ecab2c3\napplicability: RECEIVED\naffected_lines: line/0-bo143-selective-pick-20261225\nreason: code-following applicability check\npromotion: BLOCKED\nFCP \u2014 blocks follow the code, not the hierarchy."
+    },
+    "8071997098": {
+      "type": "FC008",
+      "created_at": "2026-12-25T17:13:29Z"
     }
   },
   "consumed_ids": [
@@ -3812,6 +3816,7 @@
     "8071643295",
     "8071647256",
     "8071967189",
+    "8071997098",
     "8074076919",
     "8074109580",
     "8074112067",
@@ -3843,7 +3848,7 @@
     "8076727605",
     "8076729788"
   ],
-  "updated_at": "2026-12-25T21:40:46Z",
+  "updated_at": "2026-12-25T21:42:16Z",
   "receipts": {
     "8012603529": {
       "type": "DUPLICATE_ORDER",
