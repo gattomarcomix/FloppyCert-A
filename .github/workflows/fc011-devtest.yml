@@ -117,7 +117,6 @@ jobs:
         working-directory: candidate
         env:
           SAN: ${{ steps.request.outputs.san }}
-          PROFILE: ${{ steps.request.outputs.test_id }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$SHA"
@@ -128,9 +127,9 @@ jobs:
             gcc_opt="-O2"
             cc="gcc"
           fi
-          profile_args=()
+          profile_args=(BABYC_PERF106_R18_PROFILE=0)
           if [ "$TEST" = "2601_vm_recursive_profile" ]; then
-            profile_args+=(BABYC_PERF106_R18_PROFILE=1)
+            profile_args[0]=BABYC_PERF106_R18_PROFILE=1
           fi
           make clean WITH_SQLITE=0 WITH_INIH=1 CC="$cc" GCC_OPT="$gcc_opt" "${profile_args[@]}" > "$RUNNER_TEMP/build.log" 2>&1
           make -j2 all WITH_SQLITE=0 WITH_INIH=1 CC="$cc" GCC_OPT="$gcc_opt" "${profile_args[@]}" >> "$RUNNER_TEMP/build.log" 2>&1
