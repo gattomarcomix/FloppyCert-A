@@ -1044,7 +1044,8 @@
         "result.json",
         "build.log",
         "san.log"
-      ]
+      ],
+      "hold_reason": "missing_gates_or_ambiguous_cert"
     },
     {
       "id": "LINE1-CERT-6ec04af0",
