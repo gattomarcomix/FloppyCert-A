@@ -1081,7 +1081,8 @@
         "R3",
         "SAN",
         "PERF"
-      ]
+      ],
+      "hold_reason": "owner_token_required"
     },
     {
       "id": "LINE1-FC013-REGRESSION-6ec04af0",
