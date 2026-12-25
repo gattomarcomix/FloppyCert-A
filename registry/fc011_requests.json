@@ -1511,6 +1511,38 @@
       },
       "notes": "BO-137; Group A owner PLAN-002.A, LINE-4 requester only; no source branch writes. PACK e90b919b.",
       "hold_reason": "missing_gates_or_ambiguous_cert"
+    },
+    {
+      "id": "LINE2-2601-GUARD-SHORT-BODY-38c389bf-R11",
+      "request_id": "LINE2-2601-GUARD-SHORT-BODY-38c389bf-R11",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "38c389bf98d249778f477225927972f1fafdd8e9",
+      "service": "DEV_TEST",
+      "test": "2601_vm_recursive_profile",
+      "state": "PENDING",
+      "classification": "DISPATCH_REQUIRED",
+      "supersedes": [
+        "LINE2-2601-GUARD-SHORT-BODY-df3eb7f8-R10"
+      ],
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2601_vm_recursive_profile"
+        ],
+        "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
+        "expected": "n=19 exact stdout oracle (6765) OFF/ON. Inspect guard compile admission record (param/op/constant/return/precommit); verify scalar miss attempts fall and OFF VM dispatch reduction."
+      }
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
