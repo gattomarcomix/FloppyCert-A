@@ -769,7 +769,8 @@
         ],
         "expected": "Execute PYTHONPATH=verification/abi_ffi_b009 python3 -m unittest discover -s verification/abi_ffi_b009 -p test_repeats.py; require all eight tests PASS, including boolean OFF/ON rejection. If selector unsupported report infrastructure failure, not PASS."
       },
-      "hold_reason": "source_head_mismatch"
+      "classification": "DISPATCHED_UNCONFIRMED",
+      "dispatched_at": "2026-12-25T07:43:51Z"
     },
     {
       "id": "GROUPA-1770-DEVTEST-ADB639AC",
