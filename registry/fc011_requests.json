@@ -912,7 +912,47 @@
           "worker_workflow_sha": "b1c85f1b2d64bc9656188e7c63f6e288a259bfe9"
         }
       ]
+    },
+    {
+      "id": "LINE2-2601-PROFILE-83b5a905-R1",
+      "request_id": "LINE2-2601-PROFILE-83b5a905-R1",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "83b5a905751f40eadcdf9a976239e6898a2ca3d4",
+      "service": "DEV_TEST",
+      "test": "2601_vm_recursive_profile",
+      "state": "PENDING",
+      "created_at": "2026-12-25T05:20:00Z",
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2601_vm_recursive_profile"
+        ],
+        "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1",
+        "expected": "For both acceleration states, exact stdout byte-match with tests/2601_vm_recursive_profile.expect; returncode 0; preserve raw stderr profiling independently from residual sanitizer diagnostics; at least one PERF106-R22 profile record per run."
+      },
+      "artifacts": [
+        "build.log",
+        "stdout-0.bin",
+        "stdout-1.bin",
+        "profile-0.stderr.raw",
+        "profile-1.stderr.raw",
+        "stderr-0.nonprofile.raw",
+        "stderr-1.nonprofile.raw",
+        "profile-result.json"
+      ],
+      "notes": "Diagnostic-only request, distinct from and not substituting for original 2358/2387 SAN request LINE2-SAN-2358-2387-83b5a905 (run 51720040519). Exact candidate source commit. Profile compile flag is opt-in only for this selector."
     }
   ],
-  "updated_at": "2026-12-25T03:55:00Z"
+  "updated_at": "2026-12-25T05:20:00Z"
 }
