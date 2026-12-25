@@ -63,12 +63,16 @@ jobs:
           mode, accels, san, timeout, test_id, static = "LINEAR", ["1"], False, 60, "", False
           if test in ("2358_vm_mono_wide_fibonacci", "2387_expr_relational"):
               ex = r.get("execution") or {}
+              tests = ex.get("tests")
+              allowed_tests = {"2358_vm_mono_wide_fibonacci", "2387_expr_relational"}
               if (ex.get("executor") != "BYTECODE" or ex.get("accel") != ["0", "1"]
                   or ex.get("sanitizers") is None
                   or not {"ASan", "UBSan"}.issubset(set(ex.get("sanitizers", [])))
-                  or ex.get("timeout_seconds") != 60 or ex.get("tests") != [test]):
+                  or ex.get("timeout_seconds") != 60 or not isinstance(tests, list)
+                  or not tests or test not in tests or not set(tests).issubset(allowed_tests)):
                   raise SystemExit("invalid_line2_san_execution_contract")
-              mode, accels, san, timeout, test_id = "BYTECODE", ["0", "1"], True, 60, test.split("_", 1)[0]
+              mode, accels, san, timeout = "BYTECODE", ["0", "1"], True, 60
+              test_id = ",".join(item.split("_", 1)[0] for item in tests)
           elif test == "1770_vm_cfg_proof_reuse":
               ex = r.get("execution") or {}
               if (ex.get("executor") != "LINEAR" or ex.get("accel") != ["0", "1"]
