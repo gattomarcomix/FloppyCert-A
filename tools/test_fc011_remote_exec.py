@@ -12,6 +12,15 @@ class FC011Test(unittest.TestCase):
         self.assertIn('"F0_REACHABLE_RECIPE_CENSUS"', SRC)
         self.assertIn("unsupported_test", SRC)
 
+
+    def test_targeted_dev_test_selectors_are_explicitly_allowlisted(self):
+        for selector in ("1770_vm_cfg_proof_reuse",
+                         "2358_vm_mono_wide_fibonacci",
+                         "2387_expr_relational"):
+            self.assertIn(repr(selector), SRC)
+        self.assertIn("DEV_TEST_SELECTORS", SRC)
+        self.assertIn("unsupported_test", SRC)
+
     def test_missing_sha_is_a_hold(self):
         self.assertIn('missing_or_invalid_sha', SRC)
         self.assertRegex(SRC, r'not re\.fullmatch\("\[0-9a-f\]\{40\}"')
