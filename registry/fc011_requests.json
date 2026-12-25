@@ -1045,7 +1045,11 @@
         "build.log",
         "san.log"
       ],
-      "hold_reason": "missing_gates_or_ambiguous_cert"
+      "gates": [
+        "R3",
+        "SAN",
+        "PERF"
+      ]
     },
     {
       "id": "LINE1-CERT-6ec04af0",
@@ -1072,7 +1076,11 @@
         "build.log",
         "san.log"
       ],
-      "hold_reason": "missing_gates_or_ambiguous_cert"
+      "gates": [
+        "R3",
+        "SAN",
+        "PERF"
+      ]
     },
     {
       "id": "LINE1-FC013-REGRESSION-6ec04af0",
@@ -1632,6 +1640,23 @@
           "worker_workflow_sha": "953c1b7a0f12e00606463575f2aa166bc45edff6"
         }
       ]
+    },
+    {
+      "id": "LINE1-CERT-732f6009",
+      "request_id": "LINE1-CERT-732f6009",
+      "requester": "LINE-1",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/1-core",
+      "sha": "732f6009d65e9c84207e19d01cd410bea9deecc0",
+      "service": "CERT",
+      "gates": [
+        "R3",
+        "SAN",
+        "PERF"
+      ],
+      "state": "PENDING",
+      "classification": "USE_FC008",
+      "created_at": "2026-12-25T06:16:00Z"
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
