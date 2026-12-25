@@ -158,7 +158,7 @@ jobs:
           source = root / "tests/2601_vm_recursive_profile.c"
           expected = source.with_suffix(".expect").read_bytes()
           profile_re = re.compile(
-              rb'\[(?:perf106-r22|perf106-r23-vm|perf106-r23-light|perf106-r23-recursive|perf106-r23-scalar)\][^\r\n]*'
+              rb'\[(?:perf106-r22|perf106-r23-vm|perf106-r23-light|perf106-r23-recursive|perf106-r23-scalar|perf106-r23-expr)\][^\r\n]*'
           )
           rows = []
           failed = False
