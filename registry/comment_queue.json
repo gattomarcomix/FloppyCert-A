@@ -2390,6 +2390,36 @@
       "conclusion": null,
       "created_at": "2026-12-25T08:51:43Z",
       "body": "BUILD_FAIL\nowner: gattomarcomix/FloppyCert-A\nsha: 422bd3d9c1bd842dd2716c83f46304d99ecab2c3\napplicability: RECEIVED\naffected_lines: line/0-bo143-selective-pick-20261225\nreason: code-following applicability check\npromotion: BLOCKED\nFCP \u2014 blocks follow the code, not the hierarchy."
+    },
+    "8061540274": {
+      "type": "PERF_FAIL",
+      "gate": null,
+      "branch": null,
+      "sha": "0b5bf6e89830fca9d298e945bc4448b4f3a78107",
+      "run_id": null,
+      "conclusion": null,
+      "created_at": "2026-12-25T08:53:20Z",
+      "body": "PERF_FAIL\nowner: gattomarcomix/FloppyCert-A\nsha: 0b5bf6e89830fca9d298e945bc4448b4f3a78107\napplicability: RECEIVED\naffected_lines: line/0-bo143-selective-pick-20261225\nreason: code-following applicability check\npromotion: BLOCKED\nFCP \u2014 blocks follow the code, not the hierarchy."
+    },
+    "8061585031": {
+      "type": "PERF_FAIL",
+      "gate": null,
+      "branch": null,
+      "sha": "221ae70e4f798a3435436b6ae0a6dc246ae6c2d7",
+      "run_id": null,
+      "conclusion": null,
+      "created_at": "2026-12-25T08:55:27Z",
+      "body": "PERF_FAIL\nowner: gattomarcomix/FloppyCert-A\nsha: 221ae70e4f798a3435436b6ae0a6dc246ae6c2d7\napplicability: RECEIVED\naffected_lines: line/4-linear\nreason: code-following applicability check\npromotion: BLOCKED\nFCP \u2014 blocks follow the code, not the hierarchy."
+    },
+    "8061587031": {
+      "type": "BUILD_FAIL",
+      "gate": null,
+      "branch": null,
+      "sha": "422bd3d9c1bd842dd2716c83f46304d99ecab2c3",
+      "run_id": null,
+      "conclusion": null,
+      "created_at": "2026-12-25T08:55:33Z",
+      "body": "BUILD_FAIL\nowner: gattomarcomix/FloppyCert-A\nsha: 422bd3d9c1bd842dd2716c83f46304d99ecab2c3\napplicability: RECEIVED\naffected_lines: line/0-bo143-selective-pick-20261225\nreason: code-following applicability check\npromotion: BLOCKED\nFCP \u2014 blocks follow the code, not the hierarchy."
     }
   },
   "consumed_ids": [
@@ -2946,9 +2976,12 @@
     "8060934921",
     "8061444799",
     "8061501235",
-    "8061505399"
+    "8061505399",
+    "8061540274",
+    "8061585031",
+    "8061587031"
   ],
-  "updated_at": "2026-12-25T08:51:48Z",
+  "updated_at": "2026-12-25T08:55:34Z",
   "receipts": {
     "8012603529": {
       "type": "DUPLICATE_ORDER",
