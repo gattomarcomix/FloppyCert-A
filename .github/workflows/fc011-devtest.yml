@@ -47,7 +47,8 @@ jobs:
           from pathlib import Path
           rid, sha, test = os.environ["RID"], os.environ["SHA"], os.environ["TEST"]
           allowed = {"", "smoke", "build", "1770_vm_cfg_proof_reuse",
-                     "2358_vm_mono_wide_fibonacci", "2387_expr_relational",\n                     "2522_ini_get_bytecopy_source"}
+                     "2358_vm_mono_wide_fibonacci", "2387_expr_relational",
+                     "2522_ini_get_bytecopy_source"}
           if test not in allowed:
               raise SystemExit("unsupported_test_selector")
           doc = json.loads(Path("registry/fc011_requests.json").read_text())
