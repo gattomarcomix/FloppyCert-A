@@ -1693,7 +1693,7 @@
       "state": "PENDING",
       "classification": "USE_FC008",
       "created_at": "2026-12-25T06:16:00Z",
-      "hold_reason": "owner_poll_required"
+      "hold_reason": "source_head_mismatch"
     },
     {
       "id": "GROUPA-1770-00E88AE9-R3-SAN-PERF",
