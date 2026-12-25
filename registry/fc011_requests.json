@@ -1543,6 +1543,32 @@
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "n=19 exact stdout oracle (6765) OFF/ON. Inspect guard compile admission record (param/op/constant/return/precommit); verify scalar miss attempts fall and OFF VM dispatch reduction."
       }
+    },
+    {
+      "id": "GROUPA-BO137-4D8624DF",
+      "request_id": "GROUPA-BO137-4D8624DF",
+      "requester": "PLAN-002.A",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "ci/group-a-core-executors",
+      "sha": "4d8624df91272d70e3ba5a2cf1681cd02efca6d6",
+      "service": "CERT",
+      "test": "R3_SAN_PERF",
+      "gates": [
+        "R3",
+        "SAN",
+        "PERF"
+      ],
+      "state": "PENDING",
+      "created_at": "2026-12-25T05:39:00Z",
+      "execution": {
+        "gates": [
+          "R3",
+          "SAN",
+          "PERF"
+        ],
+        "timeout_seconds": 60,
+        "expected": "Canonical exact SHA R3 SAN PERF; preserve all gates and 1770 checker."
+      }
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
