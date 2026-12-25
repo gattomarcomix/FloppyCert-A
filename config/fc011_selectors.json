@@ -8,8 +8,9 @@
     "2387_expr_relational",
     "2522_ini_get_bytecopy_source",
     "2601_vm_recursive_profile",
-    "abi_ffi_b009_repeat_gate"
+    "abi_ffi_b009_repeat_gate",
+    "fc013_aggregate_cells"
   ],
   "cert_dispatch_mode": "owner_poll",
-  "dev_source_policy": "branch_head"
+  "dev_source_policy": "historical_commit"
 }
