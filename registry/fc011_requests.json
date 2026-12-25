@@ -1660,6 +1660,33 @@
       "classification": "USE_FC008",
       "created_at": "2026-12-25T06:16:00Z",
       "hold_reason": "owner_token_required"
+    },
+    {
+      "id": "GROUPA-1770-00E88AE9-R3-SAN-PERF",
+      "request_id": "GROUPA-1770-00E88AE9-R3-SAN-PERF",
+      "requester": "PLAN-002.A",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "ci/group-a-core-executors",
+      "sha": "00e88ae9e31fd9e0ed91700859f0270ba83f3568",
+      "service": "CERT",
+      "test": "R3_SAN_PERF",
+      "gates": [
+        "R3",
+        "SAN",
+        "PERF"
+      ],
+      "state": "PENDING",
+      "created_at": "2026-12-25T06:42:00Z",
+      "execution": {
+        "gates": [
+          "R3",
+          "SAN",
+          "PERF"
+        ],
+        "timeout_seconds": 60,
+        "expected": "Exact SHA after reverting four imap allocation deltas; complete R3/SAN/PERF, no threshold change; confirm 8 fail-closed allocation guards and 1770 oracle."
+      },
+      "notes": "BO-137 corrective candidate; tree identical to adb639aca5dd7a60649852456ff8ab2019f57ffb. Existing FC011 DEV_TEST PASS on adb639ac and original PACK retained; no promotion."
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
