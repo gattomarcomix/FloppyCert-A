@@ -1214,6 +1214,35 @@
         "expected": "n=19 exact stdout oracle on OFF/ON. OFF: R23 VM inner profile records every yield and terminal exit, with checked-dispatch census. ON: R23 scalar executor exclusive/inclusive activation timing and recursion depth. Capture all R22/R23 records and preserve sanitizer stderr separately. Diagnostic only."
       },
       "dispatched_at": "2026-12-25T05:04:44Z"
+    },
+    {
+      "id": "LINE2-2601-INNER-PROFILE-ec8c0136-R5",
+      "request_id": "LINE2-2601-INNER-PROFILE-ec8c0136-R5",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "ec8c01365424e09bff90f44a38d2b35eaaa2064f",
+      "service": "DEV_TEST",
+      "test": "2601_vm_recursive_profile",
+      "state": "PENDING",
+      "classification": "DISPATCH_REQUIRED",
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2601_vm_recursive_profile"
+        ],
+        "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
+        "expected": "n=19 exact stdout oracle on OFF/ON. OFF: VM inner setup/dispatch attribution on both yield and terminal exits. ON: actual IrAccelExprTryRunProfiled self/inclusive timing and recursion depth; capture scalar fallback records too. Preserve sanitizer stderr separately."
+      }
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
