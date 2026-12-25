@@ -1504,23 +1504,24 @@
       "branch": "ci/group-a-core-executors",
       "sha": "adb639aca5dd7a60649852456ff8ab2019f57ffb",
       "service": "CERT",
-      "test": "R3_SAN",
+      "test": "R3_SAN_PERF",
       "gates": [
         "R3",
-        "SAN"
+        "SAN",
+        "PERF"
       ],
       "state": "PENDING",
       "created_at": "2026-12-25T05:36:00Z",
       "execution": {
         "gates": [
           "R3",
-          "SAN"
+          "SAN",
+          "PERF"
         ],
         "timeout_seconds": 60,
-        "expected": "Canonical R3 and SAN full applicable coverage, exact SHA; no DEV_TEST repeat."
+        "expected": "Canonical exact SHA R3/SAN/PERF, full applicable coverage, unchanged thresholds; no DEV_TEST repeat."
       },
-      "notes": "BO-137; Group A owner PLAN-002.A, LINE-4 requester only; no source branch writes. PACK e90b919b.",
-      "hold_reason": "missing_gates_or_ambiguous_cert"
+      "notes": "BO-137; Group A owner PLAN-002.A, LINE-4 requester only; no source branch writes. PACK e90b919b. BO-140 adds PERF; historical request ID retained."
     },
     {
       "id": "LINE2-2601-GUARD-SHORT-BODY-38c389bf-R11",
