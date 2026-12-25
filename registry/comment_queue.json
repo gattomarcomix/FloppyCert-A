@@ -2620,6 +2620,30 @@
       "conclusion": null,
       "created_at": "2026-12-25T14:38:55Z",
       "body": "BUILD_FAIL\nowner: gattomarcomix/FloppyCert-A\nsha: 422bd3d9c1bd842dd2716c83f46304d99ecab2c3\napplicability: RECEIVED\naffected_lines: line/0-bo143-selective-pick-20261225\nreason: code-following applicability check\npromotion: BLOCKED\nFCP \u2014 blocks follow the code, not the hierarchy."
+    },
+    "8068845218": {
+      "type": "FC008",
+      "created_at": "2026-12-25T14:35:21Z"
+    },
+    "8068938014": {
+      "type": "WORKFLOW_FAIL",
+      "gate": "PERF",
+      "branch": "ci/group-a-core-executors",
+      "sha": "0ba1296d6a5f460de2bf09f10dbbfedbd13e8692",
+      "run_id": "51798848002",
+      "conclusion": "failure",
+      "created_at": "2026-12-25T14:40:05Z",
+      "body": "WORKFLOW_FAIL\ngate: PERF\nbranch: ci/group-a-core-executors\nsha: 0ba1296d6a5f460de2bf09f10dbbfedbd13e8692\nrun_id: 51798848002\nrun_attempt: 1\nconclusion: failure\nsteps_available: 18\nlogs_available: False\napi_error: none\nsource_failure: WORKFLOW_FAIL\npromotion: BLOCKED\naction_owner: gattomarcomix/FloppyCert-A\nBINDING: certification request ended without a clean success. Investigate before further pro"
+    },
+    "8068953697": {
+      "type": "PERF_FAIL",
+      "gate": null,
+      "branch": null,
+      "sha": "0b5bf6e89830fca9d298e945bc4448b4f3a78107",
+      "run_id": null,
+      "conclusion": null,
+      "created_at": "2026-12-25T14:40:53Z",
+      "body": "PERF_FAIL\nowner: gattomarcomix/FloppyCert-A\nsha: 0b5bf6e89830fca9d298e945bc4448b4f3a78107\napplicability: RECEIVED\naffected_lines: line/0-bo143-selective-pick-20261225\nreason: code-following applicability check\npromotion: BLOCKED\nFCP \u2014 blocks follow the code, not the hierarchy."
     }
   },
   "consumed_ids": [
@@ -3200,11 +3224,14 @@
     "8068621243",
     "8068624146",
     "8068839809",
+    "8068845218",
     "8068879745",
     "8068913987",
-    "8068915802"
+    "8068915802",
+    "8068938014",
+    "8068953697"
   ],
-  "updated_at": "2026-12-25T14:39:00Z",
+  "updated_at": "2026-12-25T14:42:00Z",
   "receipts": {
     "8012603529": {
       "type": "DUPLICATE_ORDER",
