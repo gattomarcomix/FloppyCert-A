@@ -2300,6 +2300,20 @@
       "conclusion": null,
       "created_at": "2026-12-25T07:48:26Z",
       "body": "PERF_FAIL\nowner: gattomarcomix/FloppyCert-A\nsha: 221ae70e4f798a3435436b6ae0a6dc246ae6c2d7\napplicability: RECEIVED\naffected_lines: line/4-linear\nreason: code-following applicability check\npromotion: BLOCKED\nFCP \u2014 blocks follow the code, not the hierarchy."
+    },
+    "8060016474": {
+      "type": "FC008",
+      "created_at": "2026-12-25T07:42:11Z"
+    },
+    "8060233897": {
+      "type": "PERF_FAIL",
+      "gate": null,
+      "branch": null,
+      "sha": "221ae70e4f798a3435436b6ae0a6dc246ae6c2d7",
+      "run_id": null,
+      "conclusion": null,
+      "created_at": "2026-12-25T07:52:12Z",
+      "body": "PERF_FAIL\nowner: gattomarcomix/FloppyCert-A\nsha: 221ae70e4f798a3435436b6ae0a6dc246ae6c2d7\napplicability: RECEIVED\naffected_lines: line/4-linear\nreason: code-following applicability check\npromotion: BLOCKED\nFCP \u2014 blocks follow the code, not the hierarchy."
     }
   },
   "consumed_ids": [
@@ -2843,10 +2857,12 @@
     "8059564537",
     "8059651465",
     "8059960816",
+    "8060016474",
     "8060045686",
-    "8060152354"
+    "8060152354",
+    "8060233897"
   ],
-  "updated_at": "2026-12-25T07:48:38Z",
+  "updated_at": "2026-12-25T07:52:20Z",
   "receipts": {
     "8012603529": {
       "type": "DUPLICATE_ORDER",
