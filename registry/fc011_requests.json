@@ -1049,7 +1049,8 @@
         "R3",
         "SAN",
         "PERF"
-      ]
+      ],
+      "hold_reason": "owner_token_required"
     },
     {
       "id": "LINE1-CERT-6ec04af0",
