@@ -1509,7 +1509,8 @@
         "timeout_seconds": 60,
         "expected": "Canonical R3 and SAN full applicable coverage, exact SHA; no DEV_TEST repeat."
       },
-      "notes": "BO-137; Group A owner PLAN-002.A, LINE-4 requester only; no source branch writes. PACK e90b919b."
+      "notes": "BO-137; Group A owner PLAN-002.A, LINE-4 requester only; no source branch writes. PACK e90b919b.",
+      "hold_reason": "missing_gates_or_ambiguous_cert"
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
