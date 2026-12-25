@@ -1107,7 +1107,7 @@
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
       "state": "PENDING",
-      "classification": "DISPATCH_REQUIRED",
+      "classification": "DISPATCHED_UNCONFIRMED",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
@@ -1124,7 +1124,8 @@
         ],
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "n=19, exact stdout byte-match with unchanged .expect for both acceleration states; OFF emits strict VM inner setup/loop/dispatch attribution, ON emits actual LIGHT carrier/recursive attribution; preserve raw profile lines separately from sanitizer diagnostics."
-      }
+      },
+      "dispatched_at": "2026-12-25T04:53:29Z"
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
