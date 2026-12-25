@@ -1097,7 +1097,7 @@
         "SAN",
         "PERF"
       ],
-      "hold_reason": "source_head_mismatch"
+      "hold_reason": "owner_poll_required"
     },
     {
       "id": "LINE1-FC013-REGRESSION-6ec04af0",
