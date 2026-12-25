@@ -11,5 +11,127 @@
     "abi_ffi_b009_repeat_gate",
     "fc013_aggregate_cells"
   ],
-  "dev_source_policy": "branch_head"
+  "dev_source_policy": "branch_head",
+  "selector_catalog": {
+    "": {
+      "lifecycle": "stable",
+      "owner": "FC011",
+      "purpose": "Default smoke execution",
+      "contract": {
+        "workflow": ".github/workflows/fc011-devtest.yml",
+        "selector": "",
+        "source_identity": "exact_sha",
+        "scope": "declared_selector_only"
+      },
+      "status": "active"
+    },
+    "smoke": {
+      "lifecycle": "stable",
+      "owner": "FC011",
+      "purpose": "Smoke execution",
+      "contract": {
+        "workflow": ".github/workflows/fc011-devtest.yml",
+        "selector": "smoke",
+        "source_identity": "exact_sha",
+        "scope": "declared_selector_only"
+      },
+      "status": "active"
+    },
+    "build": {
+      "lifecycle": "stable",
+      "owner": "FC011",
+      "purpose": "Build only",
+      "contract": {
+        "workflow": ".github/workflows/fc011-devtest.yml",
+        "selector": "build",
+        "source_identity": "exact_sha",
+        "scope": "declared_selector_only"
+      },
+      "status": "active"
+    },
+    "1770_vm_cfg_proof_reuse": {
+      "lifecycle": "temporary",
+      "owner": "LINE 4",
+      "purpose": "1770 CFG proof reuse regression",
+      "contract": {
+        "workflow": ".github/workflows/fc011-devtest.yml",
+        "selector": "1770_vm_cfg_proof_reuse",
+        "source_identity": "exact_sha",
+        "scope": "declared_selector_only"
+      },
+      "status": "active"
+    },
+    "2358_vm_mono_wide_fibonacci": {
+      "lifecycle": "temporary",
+      "owner": "LINE 2",
+      "purpose": "2358 recursive regression",
+      "contract": {
+        "workflow": ".github/workflows/fc011-devtest.yml",
+        "selector": "2358_vm_mono_wide_fibonacci",
+        "source_identity": "exact_sha",
+        "scope": "declared_selector_only"
+      },
+      "status": "active"
+    },
+    "2387_expr_relational": {
+      "lifecycle": "temporary",
+      "owner": "LINE 2",
+      "purpose": "2387 relational regression",
+      "contract": {
+        "workflow": ".github/workflows/fc011-devtest.yml",
+        "selector": "2387_expr_relational",
+        "source_identity": "exact_sha",
+        "scope": "declared_selector_only"
+      },
+      "status": "active"
+    },
+    "2522_ini_get_bytecopy_source": {
+      "lifecycle": "temporary",
+      "owner": "LINE 2",
+      "purpose": "2522 bytecopy regression",
+      "contract": {
+        "workflow": ".github/workflows/fc011-devtest.yml",
+        "selector": "2522_ini_get_bytecopy_source",
+        "source_identity": "exact_sha",
+        "scope": "declared_selector_only"
+      },
+      "status": "active"
+    },
+    "2601_vm_recursive_profile": {
+      "lifecycle": "temporary",
+      "owner": "LINE 2",
+      "purpose": "2601 recursive profiling",
+      "contract": {
+        "workflow": ".github/workflows/fc011-devtest.yml",
+        "selector": "2601_vm_recursive_profile",
+        "source_identity": "exact_sha",
+        "scope": "declared_selector_only"
+      },
+      "status": "active"
+    },
+    "abi_ffi_b009_repeat_gate": {
+      "lifecycle": "temporary",
+      "owner": "PLAN 001.B",
+      "purpose": "B009 repeat gate",
+      "contract": {
+        "workflow": ".github/workflows/fc011-devtest.yml",
+        "selector": "abi_ffi_b009_repeat_gate",
+        "source_identity": "exact_sha",
+        "scope": "declared_selector_only"
+      },
+      "status": "active"
+    },
+    "fc013_aggregate_cells": {
+      "lifecycle": "temporary",
+      "owner": "LINE 0",
+      "purpose": "FC013 aggregate cell diagnostics",
+      "contract": {
+        "workflow": ".github/workflows/fc011-devtest.yml",
+        "selector": "fc013_aggregate_cells",
+        "source_identity": "exact_sha",
+        "scope": "declared_selector_only"
+      },
+      "status": "active"
+    }
+  }
 }
