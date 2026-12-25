@@ -874,8 +874,8 @@
       "sha": "2d7a08ad9487b4ff14fbf7b1cea8978eb705357a",
       "service": "DEV_TEST",
       "test": "1770_vm_cfg_proof_reuse",
-      "state": "PENDING",
-      "classification": "DISPATCH_ACCEPTED",
+      "state": "FAIL",
+      "classification": "RECEIPT_VERIFIED",
       "created_at": "2026-12-25T03:55:00Z",
       "execution": {
         "executor": "LINEAR",
@@ -897,7 +897,21 @@
       ],
       "intake_source": "FloppyChat commit f9d7755b428b6faa3706dbb8ee66adfd9aace686; inbox/LINE-0/20261225T033500Z-PLAN001A-1770-FC011-INTAKE.json",
       "notes": "Exact PLAN001A owner intake. Branch HEAD verified as 2d7a08ad9487b4ff14fbf7b1cea8978eb705357a. No gate transfer from LINE4.",
-      "dispatched_at": "2026-12-25T03:54:15Z"
+      "dispatched_at": "2026-12-25T03:54:15Z",
+      "worker_workflow_sha": "b1c85f1b2d64bc9656188e7c63f6e288a259bfe9",
+      "run_id": 51720349527,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51720349527,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51720349527",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "failure",
+          "revision": "d51df49354567842131ae270b93802e6ed6cfa34",
+          "worker_workflow_sha": "b1c85f1b2d64bc9656188e7c63f6e288a259bfe9"
+        }
+      ]
     }
   ],
   "updated_at": "2026-12-25T03:55:00Z"
