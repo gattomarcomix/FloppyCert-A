@@ -1596,7 +1596,7 @@
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
       "state": "PENDING",
-      "classification": "DISPATCH_REQUIRED",
+      "classification": "DISPATCHED_UNCONFIRMED",
       "supersedes": [
         "LINE2-2601-GUARD-SHORT-BODY-38c389bf-R11"
       ],
@@ -1616,7 +1616,8 @@
         ],
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "n=19 exact stdout oracle (6765) OFF/ON. Inspect guard-plan and guard-compile diagnostics; verify scalar misses skip after pure recurrence proof and OFF VM dispatch reduction."
-      }
+      },
+      "dispatched_at": "2026-12-25T05:47:03Z"
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
