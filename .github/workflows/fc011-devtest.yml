@@ -47,7 +47,7 @@ jobs:
           from pathlib import Path
           rid, sha, test = os.environ["RID"], os.environ["SHA"], os.environ["TEST"]
           allowed = {"", "smoke", "build", "1770_vm_cfg_proof_reuse",
-                     "2358_vm_mono_wide_fibonacci", "2387_expr_relational"}
+                     "2358_vm_mono_wide_fibonacci", "2387_expr_relational",\n                     "2522_ini_get_bytecopy_source"}
           if test not in allowed:
               raise SystemExit("unsupported_test_selector")
           doc = json.loads(Path("registry/fc011_requests.json").read_text())
@@ -74,6 +74,13 @@ jobs:
                   or ex.get("timeout_seconds") != 60 or ex.get("tests") != [test]):
                   raise SystemExit("invalid_1770_execution_contract")
               mode, accels, san, timeout, test_id, static = "LINEAR", ["0", "1"], False, 60, "1770", True
+          elif test == "2522_ini_get_bytecopy_source":
+              ex = r.get("execution") or {}
+              if (ex.get("executor") != "LINEAR" or ex.get("accel") != ["0", "1"]
+                  or ex.get("timeout_seconds") != 60 or ex.get("tests") != [test]
+                  or ex.get("sanitizers") not in (None, [])):
+                  raise SystemExit("invalid_2522_ini_execution_contract")
+              mode, accels, san, timeout, test_id = "LINEAR", ["0", "1"], False, 60, "2522"
           elif test in ("", "smoke", "build"):
               if r.get("execution"):
                   raise SystemExit("legacy_selector_must_not_override_execution")
