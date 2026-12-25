@@ -546,7 +546,7 @@
       "service": "DEV_TEST",
       "test": "2358_vm_mono_wide_fibonacci",
       "state": "PENDING",
-      "classification": "DISPATCH_REQUIRED",
+      "classification": "DISPATCHED_UNCONFIRMED",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
@@ -566,7 +566,8 @@
       "artifacts": [
         "result.json",
         "cases.jsonl"
-      ]
+      ],
+      "dispatched_at": "2026-12-25T02:41:35Z"
     }
   ],
   "updated_at": "2026-12-25T04:00:00Z"
