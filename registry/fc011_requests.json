@@ -593,7 +593,37 @@
         ],
         "expected": "run static checker and runtime test in both accel states; preserve both results even if one fails"
       }
+    },
+    {
+      "id": "LINE2-SAN-d4dbb193-20261225T0445-R2",
+      "request_id": "LINE2-SAN-d4dbb193-20261225T0445-R2",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "d4dbb193e0a833198471f15780fed2d6c0e4aa94",
+      "service": "DEV_TEST",
+      "test": "2358_vm_mono_wide_fibonacci",
+      "state": "PENDING",
+      "created_at": "2026-12-25T04:45:00Z",
+      "retry_of": "LINE2-SAN-d4dbb193",
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2358_vm_mono_wide_fibonacci",
+          "2387_expr_relational"
+        ],
+        "expected": "run both selected SAN regressions under both acceleration states, preserving per-case result and timeout at 60s"
+      }
     }
   ],
-  "updated_at": "2026-12-25T04:30:00Z"
+  "updated_at": "2026-12-25T04:45:00Z"
 }
