@@ -1686,7 +1686,8 @@
         "timeout_seconds": 60,
         "expected": "Exact SHA after reverting four imap allocation deltas; complete R3/SAN/PERF, no threshold change; confirm 8 fail-closed allocation guards and 1770 oracle."
       },
-      "notes": "BO-137 corrective candidate; tree identical to adb639aca5dd7a60649852456ff8ab2019f57ffb. Existing FC011 DEV_TEST PASS on adb639ac and original PACK retained; no promotion."
+      "notes": "BO-137 corrective candidate; tree identical to adb639aca5dd7a60649852456ff8ab2019f57ffb. Existing FC011 DEV_TEST PASS on adb639ac and original PACK retained; no promotion.",
+      "hold_reason": "owner_token_required"
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
