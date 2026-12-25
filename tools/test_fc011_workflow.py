@@ -25,6 +25,12 @@ class FC011WorkflowTests(unittest.TestCase):
         self.assertIn('static_returncode', SOURCE)
         self.assertIn('for accel in ${ACCELS//,/ }; do', SOURCE)
 
+    def test_2601_profile_captures_both_vm_and_accelerated_recursive_paths(self):
+        self.assertIn("BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1", SOURCE)
+        self.assertIn("perf106-r23-vm", SOURCE)
+        self.assertIn("perf106-r23-light", SOURCE)
+        self.assertIn("perf106-r23-recursive", SOURCE)
+
 
 if __name__ == "__main__":
     unittest.main()
