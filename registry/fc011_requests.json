@@ -1150,8 +1150,8 @@
       "sha": "469cdadc54361b580a546326360f9e6698993571",
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
-      "state": "PENDING",
-      "classification": "DISPATCH_ACCEPTED",
+      "state": "FAIL",
+      "classification": "RECEIPT_VERIFIED",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
@@ -1169,7 +1169,21 @@
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "n=19, exact stdout byte-match on OFF/ON. OFF: VM setup/dispatch-loop timing with per-checked-entry opcode census; ON: actual recursive LIGHT carrier body/control timing. Capture all PERF106 R22/R23 records; preserve sanitizer stderr separately. Diagnostic only; original SAN gate remains separate."
       },
-      "dispatched_at": "2026-12-25T04:58:53Z"
+      "dispatched_at": "2026-12-25T04:58:53Z",
+      "worker_workflow_sha": "88395f2b0b8e6835cfd1b40a2a444805bc9caa42",
+      "run_id": 51728320437,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51728320437,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51728320437",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "failure",
+          "revision": "ad29d3ed1732fe2d6414047c5fe5d7db96efcfde",
+          "worker_workflow_sha": "88395f2b0b8e6835cfd1b40a2a444805bc9caa42"
+        }
+      ]
     },
     {
       "id": "LINE2-2601-INNER-PROFILE-ce8bd8af-R4",
