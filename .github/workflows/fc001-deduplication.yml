@@ -16,6 +16,7 @@ on:
       - tools/fc009_hierarchical.py
       - tools/test_fc009_hierarchical.py
       - tools/fc005_workflow_policy.py
+      - config/fc005_node_profiles.json
       - '.github/workflows/**'
   workflow_dispatch:
 permissions:
