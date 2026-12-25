@@ -864,7 +864,40 @@
           "worker_workflow_sha": "b1c85f1b2d64bc9656188e7c63f6e288a259bfe9"
         }
       ]
+    },
+    {
+      "id": "PLAN001A-1770-2d7a08ad",
+      "request_id": "PLAN001A-1770-2d7a08ad",
+      "requester": "PLAN-001.A",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "plan/001-a-linear",
+      "sha": "2d7a08ad9487b4ff14fbf7b1cea8978eb705357a",
+      "service": "DEV_TEST",
+      "test": "1770_vm_cfg_proof_reuse",
+      "state": "PENDING",
+      "classification": "INTAKE_REGISTERED",
+      "created_at": "2026-12-25T03:55:00Z",
+      "execution": {
+        "executor": "LINEAR",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "1770_vm_cfg_proof_reuse"
+        ],
+        "expected": "static init-map checker including negative controls and runtime OFF/ON, both results preserved"
+      },
+      "artifacts": [
+        "build.log",
+        "suite.log",
+        "cases.jsonl",
+        "result.json"
+      ],
+      "intake_source": "FloppyChat commit f9d7755b428b6faa3706dbb8ee66adfd9aace686; inbox/LINE-0/20261225T033500Z-PLAN001A-1770-FC011-INTAKE.json",
+      "notes": "Exact PLAN001A owner intake. Branch HEAD verified as 2d7a08ad9487b4ff14fbf7b1cea8978eb705357a. No gate transfer from LINE4."
     }
   ],
-  "updated_at": "2026-12-25T04:49:00Z"
+  "updated_at": "2026-12-25T03:55:00Z"
 }
