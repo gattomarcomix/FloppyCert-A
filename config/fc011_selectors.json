@@ -9,5 +9,6 @@
     "2522_ini_get_bytecopy_source",
     "2601_vm_recursive_profile",
     "abi_ffi_b009_repeat_gate"
-  ]
+  ],
+  "cert_dispatch_mode": "owner_poll"
 }
