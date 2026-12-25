@@ -1283,7 +1283,7 @@
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
       "state": "PENDING",
-      "classification": "DISPATCH_REQUIRED",
+      "classification": "DISPATCHED_UNCONFIRMED",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
@@ -1300,7 +1300,8 @@
         ],
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "n=19 exact stdout oracle on OFF/ON. OFF: VM inner setup/dispatch attribution on both yield and terminal exits. ON: actual IrAccelExprTryRunProfiled attribution, including first-call output, self/inclusive time, recurrence iteration count and depth. Preserve sanitizer stderr separately."
-      }
+      },
+      "dispatched_at": "2026-12-25T05:09:06Z"
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
