@@ -1106,7 +1106,8 @@
         "result.json",
         "test.log"
       ],
-      "hold_reason": "unsupported_test"
+      "classification": "DISPATCHED_UNCONFIRMED",
+      "dispatched_at": "2026-12-25T07:43:58Z"
     },
     {
       "id": "LINE2-2601-INNER-PROFILE-398c0deb-R2",
