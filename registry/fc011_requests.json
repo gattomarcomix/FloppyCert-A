@@ -817,7 +817,7 @@
       "service": "DEV_TEST",
       "test": "2358_vm_mono_wide_fibonacci",
       "state": "PENDING",
-      "classification": "DISPATCH_REQUIRED",
+      "classification": "DISPATCHED_UNCONFIRMED",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
@@ -834,7 +834,8 @@
           "2387_expr_relational"
         ],
         "expected": "all four combinations terminate and match existing expected outputs"
-      }
+      },
+      "dispatched_at": "2026-12-25T03:51:40Z"
     }
   ],
   "updated_at": "2026-12-25T04:49:00Z"
