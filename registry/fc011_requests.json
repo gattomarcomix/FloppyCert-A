@@ -1195,7 +1195,7 @@
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
       "state": "PENDING",
-      "classification": "DISPATCH_REQUIRED",
+      "classification": "DISPATCHED_UNCONFIRMED",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
@@ -1212,7 +1212,8 @@
         ],
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "n=19 exact stdout oracle on OFF/ON. OFF: R23 VM inner profile records every yield and terminal exit, with checked-dispatch census. ON: R23 scalar executor exclusive/inclusive activation timing and recursion depth. Capture all R22/R23 records and preserve sanitizer stderr separately. Diagnostic only."
-      }
+      },
+      "dispatched_at": "2026-12-25T05:04:44Z"
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
