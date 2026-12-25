@@ -692,7 +692,9 @@
           "1770_vm_cfg_proof_reuse"
         ],
         "expected": "run static init-map fail-closed checker (all eight allocation sites and negative controls) and runtime regression under accel OFF and ON; preserve both results"
-      }
+      },
+      "classification": "DISPATCHED_UNCONFIRMED",
+      "dispatched_at": "2026-12-25T02:50:40Z"
     }
   ],
   "updated_at": "2026-12-25T04:45:00Z"
