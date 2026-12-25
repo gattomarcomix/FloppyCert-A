@@ -1,0 +1,22 @@
+{
+  "service": "DEV_TEST",
+  "sha": "6ec04af0d8bc36ba826ad1d4af4515469da56516",
+  "requester": "LINE-1",
+  "run_id": 51749567268,
+  "evidence": [
+    {
+      "gate": "DEV_TEST",
+      "run_id": 51749567268,
+      "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51749567268",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "revision": "b1c12f56f74692735a752c9c155c9a8b9d2ca3e0",
+      "worker_workflow_sha": "23445e041be4c700e83443ef22ac585fb17c4381"
+    }
+  ],
+  "request_id": "LINE1-FC013-REGRESSION-6ec04af0",
+  "state": "PASS",
+  "test": "fc013_aggregate_cells",
+  "branch": "line/1-core"
+}
