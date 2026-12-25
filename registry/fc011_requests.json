@@ -720,7 +720,7 @@
       "service": "DEV_TEST",
       "test": "2358_vm_mono_wide_fibonacci",
       "state": "PENDING",
-      "classification": "DISPATCH_REQUIRED",
+      "classification": "DISPATCHED_UNCONFIRMED",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
@@ -736,7 +736,8 @@
           "2358_vm_mono_wide_fibonacci",
           "2387_expr_relational"
         ]
-      }
+      },
+      "dispatched_at": "2026-12-25T03:05:38Z"
     }
   ],
   "updated_at": "2026-12-25T04:45:00Z"
