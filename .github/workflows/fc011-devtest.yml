@@ -48,7 +48,7 @@ jobs:
           rid, sha, test = os.environ["RID"], os.environ["SHA"], os.environ["TEST"]
           allowed = {"", "smoke", "build", "1770_vm_cfg_proof_reuse",
                      "2358_vm_mono_wide_fibonacci", "2387_expr_relational",
-                     "2522_ini_get_bytecopy_source", "2601_vm_recursive_profile"}
+                     "2522_ini_get_bytecopy_source", "2601_vm_recursive_profile", "abi_ffi_b009_repeat_gate"}
           if test not in allowed:
               raise SystemExit("unsupported_test_selector")
           doc = json.loads(Path("registry/fc011_requests.json").read_text())
@@ -211,7 +211,7 @@ jobs:
           if failed: raise SystemExit(1)
           PY
       - name: Execute authorized numbered regression and persist sanitized evidence
-        if: inputs.test != '' && inputs.test != 'smoke' && inputs.test != 'build' && inputs.test != '2601_vm_recursive_profile'
+        if: inputs.test != '' && inputs.test != 'smoke' && inputs.test != 'build' && inputs.test != '2601_vm_recursive_profile' && inputs.test != 'abi_ffi_b009_repeat_gate'
         working-directory: candidate
         env:
           MODE: ${{ steps.request.outputs.mode }}
@@ -285,6 +285,14 @@ jobs:
           (root/"result.json").write_text(json.dumps(result,indent=2)+"\n")
           PY
           test "$rc_all" -eq 0
+      - name: Execute authorized repeat gate
+        if: inputs.test == 'abi_ffi_b009_repeat_gate'
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          PYTHONPATH=verification/abi_ffi_b009 timeout 60 python3 -m unittest discover -s verification/abi_ffi_b009 -p test_repeats.py -v 2>&1 | tee "$RUNNER_TEMP/suite-repeat.log"
+          grep -Eq '^Ran 8 tests? in ' "$RUNNER_TEMP/suite-repeat.log"
+          grep -Fxq OK "$RUNNER_TEMP/suite-repeat.log"
       - name: Stage build and sanitized evidence
         if: always()
         run: |
