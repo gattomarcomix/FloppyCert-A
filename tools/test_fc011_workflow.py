@@ -31,6 +31,7 @@ class FC011WorkflowTests(unittest.TestCase):
         self.assertIn("perf106-r23-light", SOURCE)
         self.assertIn("perf106-r23-recursive", SOURCE)
         self.assertIn("perf106-r23-scalar", SOURCE)
+        self.assertIn("perf106-r23-expr", SOURCE)
 
 
 if __name__ == "__main__":
