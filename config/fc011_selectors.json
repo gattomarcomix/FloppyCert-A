@@ -12,5 +12,5 @@
     "fc013_aggregate_cells"
   ],
   "cert_dispatch_mode": "owner_poll",
-  "dev_source_policy": "historical_commit"
+  "dev_source_policy": "branch_head"
 }
