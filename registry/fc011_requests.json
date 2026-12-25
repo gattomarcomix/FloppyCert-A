@@ -1126,6 +1126,35 @@
         "expected": "n=19, exact stdout byte-match with unchanged .expect for both acceleration states; OFF emits strict VM inner setup/loop/dispatch attribution, ON emits actual LIGHT carrier/recursive attribution; preserve raw profile lines separately from sanitizer diagnostics."
       },
       "dispatched_at": "2026-12-25T04:53:29Z"
+    },
+    {
+      "id": "LINE2-2601-INNER-PROFILE-469cdadc-R3",
+      "request_id": "LINE2-2601-INNER-PROFILE-469cdadc-R3",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "469cdadc54361b580a546326360f9e6698993571",
+      "service": "DEV_TEST",
+      "test": "2601_vm_recursive_profile",
+      "state": "PENDING",
+      "classification": "DISPATCH_REQUIRED",
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2601_vm_recursive_profile"
+        ],
+        "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
+        "expected": "n=19, exact stdout byte-match on OFF/ON. OFF: VM setup/dispatch-loop timing with per-checked-entry opcode census; ON: actual recursive LIGHT carrier body/control timing. Capture all PERF106 R22/R23 records; preserve sanitizer stderr separately. Diagnostic only; original SAN gate remains separate."
+      }
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
