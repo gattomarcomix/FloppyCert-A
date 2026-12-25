@@ -1728,7 +1728,7 @@
       "service": "DEV_TEST",
       "test": "2387_expr_relational",
       "state": "PENDING",
-      "classification": "DISPATCHED_UNCONFIRMED",
+      "classification": "DISPATCH_ACCEPTED",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
