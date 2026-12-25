@@ -391,7 +391,7 @@
         ],
         "expected": "termination and output match; elapsed time and diagnostic trace"
       },
-      "classification": "DISPATCHED_UNCONFIRMED",
+      "classification": "DISPATCH_ACCEPTED",
       "dispatched_at": "2026-12-25T02:38:19Z"
     },
     {
