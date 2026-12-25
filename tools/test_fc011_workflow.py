@@ -17,7 +17,7 @@ class FC011WorkflowTests(unittest.TestCase):
         self.assertIn('not set(tests).issubset(allowed_tests)', SOURCE)
         self.assertIn('",".join(item.split("_", 1)[0] for item in tests)', SOURCE)
         self.assertIn('--timeout "$TIMEOUT_SECONDS"', SOURCE)
-        self.assertIn('["BYTECODE"], ["0", "1"], True, 60', SOURCE)
+        self.assertIn('mode, accels, san, timeout = "BYTECODE", ["0", "1"], True, 60', SOURCE)
 
     def test_1770_runtime_runs_even_if_static_checker_fails(self):
         self.assertIn('static_rc=0', SOURCE)
