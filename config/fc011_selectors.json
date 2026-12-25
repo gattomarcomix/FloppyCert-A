@@ -11,6 +11,6 @@
     "abi_ffi_b009_repeat_gate",
     "fc013_aggregate_cells"
   ],
-  "cert_dispatch_mode": "owner_poll",
+  "cert_dispatch_mode": "direct_gates",
   "dev_source_policy": "branch_head"
 }
