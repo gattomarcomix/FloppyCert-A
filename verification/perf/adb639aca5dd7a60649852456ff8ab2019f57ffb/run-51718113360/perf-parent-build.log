@@ -1,0 +1,458 @@
+make: Entering directory '/home/runner/work/FloppyCert-A/FloppyCert-A/work/parent'
+rm -f picoc.o diagnostic.o table.o lex.o parse.o ir_exec.o ir_frame.o ir_ops.o ir_mem.o ir_call.o ir_fast.o ir_accel_expr.o ir_eval.o ir_stmt.o ir_shadow.o ir_token_loop.o ir_compile.o ir_verify.o ir_fncode.o ir_lin_light.o ir_lin_exec.o ir_lin_ptr.o ir_lin_compile.o ir_lin_emit.o ir_lower.o ir_storage.o ir_vm.o ir_vm_verify.o ir_vm_admission.o ir_vm_decl_positions.o ir_vm_decl_scratch.o ir_vm_control.o ir_vm_fp.o ir_vm_program.o ir_vm_profile.o ir_vm_diagnostics.o ir_vm_global_range.o ir_vm_memory.o ir_vm_journal.o ir_vm_encode.o ir_vm_frame.o ir_vm_execute.o ir_vm_exec_core.o expression.o heap.o type.o variable.o clibrary.o platform.o include.o debug.o types.o platform/platform_unix.o platform/library_unix.o platform/guest_thread.o platform/guest_lib.o platform/guest_callback.o cstdlib/stdio.o cstdlib/math.o cstdlib/string.o cstdlib/stdlib.o cstdlib/time.o posix/posix_time.o posix/posix_dlfcn.o posix/posix_unistd.o posix/posix_serial.o posix/posix_semaphore.o posix/posix_termios.o posix/posix_fd.o posix/posix_dirent.o posix/posix_pthread.o posix/posix_stat.o posix/posix_misc.o posix/posix_more.o posix/posix_cover.o posix/posix_types.o posix/posix_wait.o posix/posix_pwd.o posix/posix_signal.o cstdlib/errno.o cstdlib/ctype.o cstdlib/stdbool.o cstdlib/unistd.o cstdlib/stdint.o cstdlib/printf_format.o cstdlib/mini_printf.o cstdlib_ext/stdarg.o cstdlib_ext/ctype_ext.o cstdlib_ext/limits.o cstdlib_ext/assert.o cstdlib_ext/win.o winapi/src/wsecurity.o winapi/src/wsecurity_sidapi.o winapi/src/wsecurity_sddl.o winapi/src/wsecurity_token.o winapi/src/wsecurity_account.o winapi/src/wsecurity_file.o winapi/src/wsecurity_aclapi.o winapi/src/werror.o winapi/src/wfile_handles.o winapi/src/wfiles.o winapi/src/wfiles_private.o winapi/src/wmsgbox.o winapi/src/wperf.o winapi/src/wprivate.o winapi/src/wprocess.o winapi/src/wshmem.o winapi/src/wstats.o winapi/src/wstring.o winapi/src/wthreads.o winapi/src/wtime.o winapi/src/wdisplay.o winapi/src/wserial.o winapi/src/wregistry.o third_party/sqlite/sqlite.o picoc.d diagnostic.d table.d lex.d parse.d ir_exec.d ir_frame.d ir_ops.d ir_mem.d ir_call.d ir_fast.d ir_accel_expr.d ir_eval.d ir_stmt.d ir_shadow.d ir_token_loop.d ir_compile.d ir_verify.d ir_fncode.d ir_lin_light.d ir_lin_exec.d ir_lin_ptr.d ir_lin_compile.d ir_lin_emit.d ir_lower.d ir_storage.d ir_vm.d ir_vm_verify.d ir_vm_admission.d ir_vm_decl_positions.d ir_vm_decl_scratch.d ir_vm_control.d ir_vm_fp.d ir_vm_program.d ir_vm_profile.d ir_vm_diagnostics.d ir_vm_global_range.d ir_vm_memory.d ir_vm_journal.d ir_vm_encode.d ir_vm_frame.d ir_vm_execute.d ir_vm_exec_core.d expression.d heap.d type.d variable.d clibrary.d platform.d include.d debug.d types.d platform/platform_unix.d platform/library_unix.d platform/guest_thread.d platform/guest_lib.d platform/guest_callback.d cstdlib/stdio.d cstdlib/math.d cstdlib/string.d cstdlib/stdlib.d cstdlib/time.d posix/posix_time.d posix/posix_dlfcn.d posix/posix_unistd.d posix/posix_serial.d posix/posix_semaphore.d posix/posix_termios.d posix/posix_fd.d posix/posix_dirent.d posix/posix_pthread.d posix/posix_stat.d posix/posix_misc.d posix/posix_more.d posix/posix_cover.d posix/posix_types.d posix/posix_wait.d posix/posix_pwd.d posix/posix_signal.d cstdlib/errno.d cstdlib/ctype.d cstdlib/stdbool.d cstdlib/unistd.d cstdlib/stdint.d cstdlib/printf_format.d cstdlib/mini_printf.d cstdlib_ext/stdarg.d cstdlib_ext/ctype_ext.d cstdlib_ext/limits.d cstdlib_ext/assert.d cstdlib_ext/win.d winapi/src/wsecurity.d winapi/src/wsecurity_sidapi.d winapi/src/wsecurity_sddl.d winapi/src/wsecurity_token.d winapi/src/wsecurity_account.d winapi/src/wsecurity_file.d winapi/src/wsecurity_aclapi.d winapi/src/werror.d winapi/src/wfile_handles.d winapi/src/wfiles.d winapi/src/wfiles_private.d winapi/src/wmsgbox.d winapi/src/wperf.d winapi/src/wprivate.d winapi/src/wprocess.d winapi/src/wshmem.d winapi/src/wstats.d winapi/src/wstring.d winapi/src/wthreads.d winapi/src/wtime.d winapi/src/wdisplay.d winapi/src/wserial.d winapi/src/wregistry.d third_party/sqlite/sqlite.d babyc .babyc_executor_*.stamp .babyc_sqlite_*.stamp .babyc_pptrap_*.stamp .babyc_deep_*.stamp .babyc_inih_*.stamp .babyc_post_size_*.stamp .babyc_native_meter_*.stamp .babyc_decl_representation_*.stamp
+make: Leaving directory '/home/runner/work/FloppyCert-A/FloppyCert-A/work/parent'
+make: Entering directory '/home/runner/work/FloppyCert-A/FloppyCert-A/work/parent'
+gcc -std=gnu17 -Wall -O2 -fstack-usage -MMD -MP -DENABLE_WTHREADS=1 -DENABLE_WSHMEM=1 -Iwinapi/include -DUNIX_HOST -DWITH_CSTDLIB_EXT -DVER=\"babyc\" -Wno-incompatible-pointer-types -Wno-pointer-sign -Wno-unused-function -Wno-unused-variable -Wno-unused-but-set-variable -I. -Ithird_party/sqlite -DBABYC_ENABLE_TOKEN=0 -DBABYC_ENABLE_TREE=0 -ffunction-sections -fdata-sections -DWITH_INIH   -c -o ir_lin_exec.o ir_lin_exec.c
+gcc -std=gnu17 -Wall -O2 -fstack-usage -MMD -MP -DENABLE_WTHREADS=1 -DENABLE_WSHMEM=1 -Iwinapi/include -DUNIX_HOST -DWITH_CSTDLIB_EXT -DVER=\"babyc\" -Wno-incompatible-pointer-types -Wno-pointer-sign -Wno-unused-function -Wno-unused-variable -Wno-unused-but-set-variable -I. -Ithird_party/sqlite -DBABYC_ENABLE_TOKEN=0 -DBABYC_ENABLE_TREE=0 -ffunction-sections -fdata-sections -DWITH_INIH   -c -o ir_lin_ptr.o ir_lin_ptr.c
+ir_lin_exec.c: In function ‘IrLinExecuteLoadIndexCells’:
+ir_lin_exec.c:5747:13: error: invalid storage class for function ‘IrLinExecuteLoadIndex’
+ 5747 | static void IrLinExecuteLoadIndex(const IrLinExecContext *Ctx,
+      |             ^~~~~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:5755:20: error: invalid storage class for function ‘IrLinExecuteVaArg’
+ 5755 | static inline void IrLinExecuteVaArg(const IrLinExecContext *Ctx,
+      |                    ^~~~~~~~~~~~~~~~~
+ir_lin_exec.c:5793:12: error: invalid storage class for function ‘CompiledTypedRetDeferredDecl’
+ 5793 | static int CompiledTypedRetDeferredDecl(Picoc *pc, const IrLinInst *in, IrCallFrame *f,
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:5812:13: error: invalid storage class for function ‘IrLinExecuteKernel’
+ 5812 | static void IrLinExecuteKernel(const IrLinExecContext *Ctx,
+      |             ^~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:6868:20: error: invalid storage class for function ‘IrLinExecuteAddRegLocal’
+ 6868 | static inline void IrLinExecuteAddRegLocal(const IrLinExecContext *Ctx,
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:6901:20: error: invalid storage class for function ‘IrLinExecuteAddLocal’
+ 6901 | static inline void IrLinExecuteAddLocal(const IrLinExecContext *Ctx,
+      |                    ^~~~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:7013:13: error: invalid storage class for function ‘IrLinExecuteDebugLine’
+ 7013 | static void IrLinExecuteDebugLine(const IrLinExecContext *Ctx, IrCompileCtx *Compile,
+      |             ^~~~~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:7412:18: error: invalid storage class for function ‘LinFullTaggedImmediate’
+ 7412 | static long long LinFullTaggedImmediate(struct Picoc_Struct *ExecOwner,
+      |                  ^~~~~~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:7450:20: error: invalid storage class for function ‘LinFullCheckLocalRead’
+ 7450 | static inline void LinFullCheckLocalRead(struct ParseState *Parser,IrCallFrame *ExecFrame,
+      |                    ^~~~~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:7480:19: error: invalid storage class for function ‘Lin845RunCanonicalLocalRegion’
+ 7480 | static inline int Lin845RunCanonicalLocalRegion(const IrLinInst *Code,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:7554:19: error: invalid storage class for function ‘Lin846IntegerBase’
+ 7554 | static inline int Lin846IntegerBase(enum BaseType b)
+      |                   ^~~~~~~~~~~~~~~~~
+ir_lin_exec.c:7567:25: error: invalid storage class for function ‘Lin846NarrowInteger’
+ 7567 | static inline long long Lin846NarrowInteger(long long v, enum BaseType b)
+      |                         ^~~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:7582:25: error: invalid storage class for function ‘Lin846ReadCanonicalOperand’
+ 7582 | static inline long long Lin846ReadCanonicalOperand(const IrLinInst *op,
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:7601:19: error: invalid storage class for function ‘Lin846RunCanonicalEffectRegion’
+ 7601 | static inline int Lin846RunCanonicalEffectRegion(const IrLinInst *Code,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:7759:54: error: invalid storage class for function ‘IrLinPrepareFullCallGraph’
+ 7759 | static BABYC_WIDE_NOINLINE enum IrLinCallGraphResult IrLinPrepareFullCallGraph(
+      |                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:7855:12: error: invalid storage class for function ‘IrExecLinLocalsRegsBody’
+ 7855 | static int IrExecLinLocalsRegsBody(struct ParseState *Parser, struct Picoc_Struct *ExecOwner,
+      |            ^~~~~~~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:9723:36: error: invalid storage class for function ‘IrLinAllocateSourceRoot’
+ 9723 | static struct IrSourceRootStorage *IrLinAllocateSourceRoot(struct ParseState *parser,
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:9743:12: error: invalid storage class for function ‘IrLinDriveSourceRoot’
+ 9743 | static int IrLinDriveSourceRoot(struct IrSourceRootStorage *storage,
+      |            ^~~~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:9798:12: error: invalid storage class for function ‘IrLinResumeSourceRoot’
+ 9798 | static int IrLinResumeSourceRoot(struct IrSourceRootStorage *storage)
+      |            ^~~~~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:9880:12: error: invalid storage class for function ‘IrLinRunSourceRoot’
+ 9880 | static int IrLinRunSourceRoot(struct ParseState *Parser,Picoc *Owner,
+      |            ^~~~~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame1’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9932:1: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9932 | BABYC_LIN_FRAME(1)  BABYC_LIN_FRAME(2)  BABYC_LIN_FRAME(3)  BABYC_LIN_FRAME(4)
+      | ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame2’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9932:21: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9932 | BABYC_LIN_FRAME(1)  BABYC_LIN_FRAME(2)  BABYC_LIN_FRAME(3)  BABYC_LIN_FRAME(4)
+      |                     ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame3’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9932:41: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9932 | BABYC_LIN_FRAME(1)  BABYC_LIN_FRAME(2)  BABYC_LIN_FRAME(3)  BABYC_LIN_FRAME(4)
+      |                                         ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame4’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9932:61: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9932 | BABYC_LIN_FRAME(1)  BABYC_LIN_FRAME(2)  BABYC_LIN_FRAME(3)  BABYC_LIN_FRAME(4)
+      |                                                             ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame5’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9933:1: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9933 | BABYC_LIN_FRAME(5)  BABYC_LIN_FRAME(6)  BABYC_LIN_FRAME(7)  BABYC_LIN_FRAME(8)
+      | ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame6’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9933:21: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9933 | BABYC_LIN_FRAME(5)  BABYC_LIN_FRAME(6)  BABYC_LIN_FRAME(7)  BABYC_LIN_FRAME(8)
+      |                     ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame7’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9933:41: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9933 | BABYC_LIN_FRAME(5)  BABYC_LIN_FRAME(6)  BABYC_LIN_FRAME(7)  BABYC_LIN_FRAME(8)
+      |                                         ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame8’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9933:61: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9933 | BABYC_LIN_FRAME(5)  BABYC_LIN_FRAME(6)  BABYC_LIN_FRAME(7)  BABYC_LIN_FRAME(8)
+      |                                                             ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame9’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9934:1: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9934 | BABYC_LIN_FRAME(9)  BABYC_LIN_FRAME(10) BABYC_LIN_FRAME(11) BABYC_LIN_FRAME(12)
+      | ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame10’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9934:21: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9934 | BABYC_LIN_FRAME(9)  BABYC_LIN_FRAME(10) BABYC_LIN_FRAME(11) BABYC_LIN_FRAME(12)
+      |                     ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame11’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9934:41: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9934 | BABYC_LIN_FRAME(9)  BABYC_LIN_FRAME(10) BABYC_LIN_FRAME(11) BABYC_LIN_FRAME(12)
+      |                                         ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame12’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9934:61: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9934 | BABYC_LIN_FRAME(9)  BABYC_LIN_FRAME(10) BABYC_LIN_FRAME(11) BABYC_LIN_FRAME(12)
+      |                                                             ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame13’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9935:1: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9935 | BABYC_LIN_FRAME(13) BABYC_LIN_FRAME(14) BABYC_LIN_FRAME(15) BABYC_LIN_FRAME(16)
+      | ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame14’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9935:21: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9935 | BABYC_LIN_FRAME(13) BABYC_LIN_FRAME(14) BABYC_LIN_FRAME(15) BABYC_LIN_FRAME(16)
+      |                     ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame15’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9935:41: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9935 | BABYC_LIN_FRAME(13) BABYC_LIN_FRAME(14) BABYC_LIN_FRAME(15) BABYC_LIN_FRAME(16)
+      |                                         ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame16’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9935:61: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9935 | BABYC_LIN_FRAME(13) BABYC_LIN_FRAME(14) BABYC_LIN_FRAME(15) BABYC_LIN_FRAME(16)
+      |                                                             ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame17’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9936:1: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9936 | BABYC_LIN_FRAME(17) BABYC_LIN_FRAME(18) BABYC_LIN_FRAME(19) BABYC_LIN_FRAME(20)
+      | ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame18’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9936:21: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9936 | BABYC_LIN_FRAME(17) BABYC_LIN_FRAME(18) BABYC_LIN_FRAME(19) BABYC_LIN_FRAME(20)
+      |                     ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame19’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9936:41: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9936 | BABYC_LIN_FRAME(17) BABYC_LIN_FRAME(18) BABYC_LIN_FRAME(19) BABYC_LIN_FRAME(20)
+      |                                         ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame20’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9936:61: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9936 | BABYC_LIN_FRAME(17) BABYC_LIN_FRAME(18) BABYC_LIN_FRAME(19) BABYC_LIN_FRAME(20)
+      |                                                             ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame21’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9937:1: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9937 | BABYC_LIN_FRAME(21) BABYC_LIN_FRAME(22) BABYC_LIN_FRAME(23) BABYC_LIN_FRAME(24)
+      | ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame22’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9937:21: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9937 | BABYC_LIN_FRAME(21) BABYC_LIN_FRAME(22) BABYC_LIN_FRAME(23) BABYC_LIN_FRAME(24)
+      |                     ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame23’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9937:41: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9937 | BABYC_LIN_FRAME(21) BABYC_LIN_FRAME(22) BABYC_LIN_FRAME(23) BABYC_LIN_FRAME(24)
+      |                                         ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame24’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9937:61: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9937 | BABYC_LIN_FRAME(21) BABYC_LIN_FRAME(22) BABYC_LIN_FRAME(23) BABYC_LIN_FRAME(24)
+      |                                                             ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame25’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9938:1: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9938 | BABYC_LIN_FRAME(25) BABYC_LIN_FRAME(26) BABYC_LIN_FRAME(27) BABYC_LIN_FRAME(28)
+      | ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame26’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9938:21: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9938 | BABYC_LIN_FRAME(25) BABYC_LIN_FRAME(26) BABYC_LIN_FRAME(27) BABYC_LIN_FRAME(28)
+      |                     ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame27’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9938:41: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9938 | BABYC_LIN_FRAME(25) BABYC_LIN_FRAME(26) BABYC_LIN_FRAME(27) BABYC_LIN_FRAME(28)
+      |                                         ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame28’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9938:61: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9938 | BABYC_LIN_FRAME(25) BABYC_LIN_FRAME(26) BABYC_LIN_FRAME(27) BABYC_LIN_FRAME(28)
+      |                                                             ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame29’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9939:1: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9939 | BABYC_LIN_FRAME(29) BABYC_LIN_FRAME(30) BABYC_LIN_FRAME(31) BABYC_LIN_FRAME(32)
+      | ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame30’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9939:21: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9939 | BABYC_LIN_FRAME(29) BABYC_LIN_FRAME(30) BABYC_LIN_FRAME(31) BABYC_LIN_FRAME(32)
+      |                     ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame31’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9939:41: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9939 | BABYC_LIN_FRAME(29) BABYC_LIN_FRAME(30) BABYC_LIN_FRAME(31) BABYC_LIN_FRAME(32)
+      |                                         ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame32’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9939:61: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9939 | BABYC_LIN_FRAME(29) BABYC_LIN_FRAME(30) BABYC_LIN_FRAME(31) BABYC_LIN_FRAME(32)
+      |                                                             ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame33’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9940:1: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9940 | BABYC_LIN_FRAME(33) BABYC_LIN_FRAME(34) BABYC_LIN_FRAME(35) BABYC_LIN_FRAME(36)
+      | ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame34’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9940:21: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9940 | BABYC_LIN_FRAME(33) BABYC_LIN_FRAME(34) BABYC_LIN_FRAME(35) BABYC_LIN_FRAME(36)
+      |                     ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame35’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9940:41: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9940 | BABYC_LIN_FRAME(33) BABYC_LIN_FRAME(34) BABYC_LIN_FRAME(35) BABYC_LIN_FRAME(36)
+      |                                         ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame36’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9940:61: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9940 | BABYC_LIN_FRAME(33) BABYC_LIN_FRAME(34) BABYC_LIN_FRAME(35) BABYC_LIN_FRAME(36)
+      |                                                             ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame37’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9941:1: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9941 | BABYC_LIN_FRAME(37) BABYC_LIN_FRAME(38) BABYC_LIN_FRAME(39) BABYC_LIN_FRAME(40)
+      | ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame38’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9941:21: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9941 | BABYC_LIN_FRAME(37) BABYC_LIN_FRAME(38) BABYC_LIN_FRAME(39) BABYC_LIN_FRAME(40)
+      |                     ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame39’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9941:41: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9941 | BABYC_LIN_FRAME(37) BABYC_LIN_FRAME(38) BABYC_LIN_FRAME(39) BABYC_LIN_FRAME(40)
+      |                                         ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame40’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9941:61: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9941 | BABYC_LIN_FRAME(37) BABYC_LIN_FRAME(38) BABYC_LIN_FRAME(39) BABYC_LIN_FRAME(40)
+      |                                                             ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame41’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9942:1: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9942 | BABYC_LIN_FRAME(41) BABYC_LIN_FRAME(42) BABYC_LIN_FRAME(43) BABYC_LIN_FRAME(44)
+      | ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame42’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9942:21: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9942 | BABYC_LIN_FRAME(41) BABYC_LIN_FRAME(42) BABYC_LIN_FRAME(43) BABYC_LIN_FRAME(44)
+      |                     ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame43’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9942:41: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9942 | BABYC_LIN_FRAME(41) BABYC_LIN_FRAME(42) BABYC_LIN_FRAME(43) BABYC_LIN_FRAME(44)
+      |                                         ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame44’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9942:61: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9942 | BABYC_LIN_FRAME(41) BABYC_LIN_FRAME(42) BABYC_LIN_FRAME(43) BABYC_LIN_FRAME(44)
+      |                                                             ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame45’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9943:1: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9943 | BABYC_LIN_FRAME(45) BABYC_LIN_FRAME(46) BABYC_LIN_FRAME(47) BABYC_LIN_FRAME(48)
+      | ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame46’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9943:21: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9943 | BABYC_LIN_FRAME(45) BABYC_LIN_FRAME(46) BABYC_LIN_FRAME(47) BABYC_LIN_FRAME(48)
+      |                     ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame47’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9943:41: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9943 | BABYC_LIN_FRAME(45) BABYC_LIN_FRAME(46) BABYC_LIN_FRAME(47) BABYC_LIN_FRAME(48)
+      |                                         ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame48’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9943:61: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9943 | BABYC_LIN_FRAME(45) BABYC_LIN_FRAME(46) BABYC_LIN_FRAME(47) BABYC_LIN_FRAME(48)
+      |                                                             ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame49’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9944:1: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9944 | BABYC_LIN_FRAME(49) BABYC_LIN_FRAME(50) BABYC_LIN_FRAME(51) BABYC_LIN_FRAME(52)
+      | ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame50’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9944:21: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9944 | BABYC_LIN_FRAME(49) BABYC_LIN_FRAME(50) BABYC_LIN_FRAME(51) BABYC_LIN_FRAME(52)
+      |                     ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame51’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9944:41: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9944 | BABYC_LIN_FRAME(49) BABYC_LIN_FRAME(50) BABYC_LIN_FRAME(51) BABYC_LIN_FRAME(52)
+      |                                         ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame52’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9944:61: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9944 | BABYC_LIN_FRAME(49) BABYC_LIN_FRAME(50) BABYC_LIN_FRAME(51) BABYC_LIN_FRAME(52)
+      |                                                             ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame53’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9945:1: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9945 | BABYC_LIN_FRAME(53) BABYC_LIN_FRAME(54) BABYC_LIN_FRAME(55) BABYC_LIN_FRAME(56)
+      | ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame54’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9945:21: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9945 | BABYC_LIN_FRAME(53) BABYC_LIN_FRAME(54) BABYC_LIN_FRAME(55) BABYC_LIN_FRAME(56)
+      |                     ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame55’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9945:41: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9945 | BABYC_LIN_FRAME(53) BABYC_LIN_FRAME(54) BABYC_LIN_FRAME(55) BABYC_LIN_FRAME(56)
+      |                                         ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame56’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9945:61: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9945 | BABYC_LIN_FRAME(53) BABYC_LIN_FRAME(54) BABYC_LIN_FRAME(55) BABYC_LIN_FRAME(56)
+      |                                                             ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame57’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9946:1: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9946 | BABYC_LIN_FRAME(57) BABYC_LIN_FRAME(58) BABYC_LIN_FRAME(59) BABYC_LIN_FRAME(60)
+      | ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame58’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9946:21: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9946 | BABYC_LIN_FRAME(57) BABYC_LIN_FRAME(58) BABYC_LIN_FRAME(59) BABYC_LIN_FRAME(60)
+      |                     ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame59’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9946:41: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9946 | BABYC_LIN_FRAME(57) BABYC_LIN_FRAME(58) BABYC_LIN_FRAME(59) BABYC_LIN_FRAME(60)
+      |                                         ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame60’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9946:61: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9946 | BABYC_LIN_FRAME(57) BABYC_LIN_FRAME(58) BABYC_LIN_FRAME(59) BABYC_LIN_FRAME(60)
+      |                                                             ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame61’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9947:1: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9947 | BABYC_LIN_FRAME(61) BABYC_LIN_FRAME(62) BABYC_LIN_FRAME(63) BABYC_LIN_FRAME(64)
+      | ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame62’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9947:21: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9947 | BABYC_LIN_FRAME(61) BABYC_LIN_FRAME(62) BABYC_LIN_FRAME(63) BABYC_LIN_FRAME(64)
+      |                     ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame63’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9947:41: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9947 | BABYC_LIN_FRAME(61) BABYC_LIN_FRAME(62) BABYC_LIN_FRAME(63) BABYC_LIN_FRAME(64)
+      |                                         ^~~~~~~~~~~~~~~
+ir_lin_exec.c:9928:35: error: invalid storage class for function ‘IrExecLinFrame64’
+ 9928 |     static BABYC_LIN_NOINLINE int IrExecLinFrame##NREG( \
+      |                                   ^~~~~~~~~~~~~~
+ir_lin_exec.c:9947:61: note: in expansion of macro ‘BABYC_LIN_FRAME’
+ 9947 | BABYC_LIN_FRAME(61) BABYC_LIN_FRAME(62) BABYC_LIN_FRAME(63) BABYC_LIN_FRAME(64)
+      |                                                             ^~~~~~~~~~~~~~~
+ir_lin_exec.c:10041:1: error: expected declaration or statement at end of input
+10041 | }
+      | ^
+ir_lin_exec.c:10041:1: error: expected declaration or statement at end of input
+make: *** [<builtin>: ir_lin_exec.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: Leaving directory '/home/runner/work/FloppyCert-A/FloppyCert-A/work/parent'
