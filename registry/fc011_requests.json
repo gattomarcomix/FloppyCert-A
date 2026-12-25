@@ -1626,7 +1626,7 @@
         "timeout_seconds": 60,
         "expected": "Canonical exact SHA R3 SAN PERF; preserve all gates and 1770 checker."
       },
-      "hold_reason": "owner_poll_required"
+      "hold_reason": "source_head_mismatch"
     },
     {
       "id": "LINE2-2601-GUARD-PLAN-0f18d98e-R12",
