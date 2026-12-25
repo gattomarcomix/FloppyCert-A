@@ -1194,8 +1194,8 @@
       "sha": "ce8bd8af983600f297eef931042be972f867dcff",
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
-      "state": "PENDING",
-      "classification": "DISPATCH_ACCEPTED",
+      "state": "RUNNING",
+      "classification": "AWAITING_RESULTS",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
@@ -1213,7 +1213,21 @@
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "n=19 exact stdout oracle on OFF/ON. OFF: R23 VM inner profile records every yield and terminal exit, with checked-dispatch census. ON: R23 scalar executor exclusive/inclusive activation timing and recursion depth. Capture all R22/R23 records and preserve sanitizer stderr separately. Diagnostic only."
       },
-      "dispatched_at": "2026-12-25T05:04:44Z"
+      "dispatched_at": "2026-12-25T05:04:44Z",
+      "worker_workflow_sha": "2d42f4469daf1d4d23271a31e184b4ecf7dbc6fb",
+      "run_id": 51729054370,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51729054370,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51729054370",
+          "attempt": 1,
+          "status": "in_progress",
+          "conclusion": null,
+          "revision": "22a112d79f023ce721e8e64d572d81ae068dc433",
+          "worker_workflow_sha": "2d42f4469daf1d4d23271a31e184b4ecf7dbc6fb"
+        }
+      ]
     },
     {
       "id": "LINE2-2601-INNER-PROFILE-ec8c0136-R5",
