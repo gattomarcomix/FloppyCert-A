@@ -1,8 +1,91 @@
 {
   "schema_version": 1,
   "source": "https://github.com/gattomarcomix/FloppyCert/blob/main/registry/fc011_requests.json",
-  "services": ["DEV_TEST", "CERT"],
-  "states": ["PENDING", "RUNNING", "PASS", "FAIL", "INFRA_FAIL", "CANCELLED"],
+  "services": [
+    "DEV_TEST",
+    "CERT"
+  ],
+  "states": [
+    "PENDING",
+    "RUNNING",
+    "PASS",
+    "FAIL",
+    "INFRA_FAIL",
+    "CANCELLED"
+  ],
   "group": "A",
-  "requests": []
+  "requests": [
+    {
+      "id": "LINE2-2358-SAN-20261225T0234",
+      "request_id": "LINE2-2358-SAN-20261225T0234",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "b0547b40177cdec67beb7a0f84fbffbbfbe48cab",
+      "service": "DEV_TEST",
+      "test": "2358_vm_mono_wide_fibonacci",
+      "state": "PENDING",
+      "classification": "DISPATCH_REQUIRED",
+      "suite": "single-test SAN diagnostic",
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2358_vm_mono_wide_fibonacci"
+        ],
+        "expected": "termination and output match; per-test elapsed time, instruction/call counters and diagnostic trace"
+      },
+      "artifacts": [
+        "build.log",
+        "suite.log",
+        "cases.jsonl",
+        "result.json"
+      ],
+      "notes": "Do not change .expect or timeout. FC011-A worker currently advertises only smoke/build; LINE-0 intake/enablement required for this SAN request."
+    },
+    {
+      "id": "LINE2-2387-SAN-20261225T0234",
+      "request_id": "LINE2-2387-SAN-20261225T0234",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "b0547b40177cdec67beb7a0f84fbffbbfbe48cab",
+      "service": "DEV_TEST",
+      "test": "2387_expr_relational",
+      "state": "PENDING",
+      "classification": "DISPATCH_REQUIRED",
+      "suite": "single-test SAN diagnostic",
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2387_expr_relational"
+        ],
+        "expected": "termination and output match; per-test elapsed time, instruction/call counters and diagnostic trace"
+      },
+      "artifacts": [
+        "build.log",
+        "suite.log",
+        "cases.jsonl",
+        "result.json"
+      ],
+      "notes": "Secondary diagnostic after 2358; do not change .expect or timeout. FC011-A worker currently advertises only smoke/build; LINE-0 intake/enablement required."
+    }
+  ]
 }
