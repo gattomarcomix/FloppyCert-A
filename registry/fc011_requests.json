@@ -1391,6 +1391,38 @@
           "worker_workflow_sha": "953c1b7a0f12e00606463575f2aa166bc45edff6"
         }
       ]
+    },
+    {
+      "id": "LINE2-2601-GUARD-CORRECTIVE-ac75738d-R9",
+      "request_id": "LINE2-2601-GUARD-CORRECTIVE-ac75738d-R9",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "ac75738d4cc9055e7956321dbe39b5a9b33d3063",
+      "service": "DEV_TEST",
+      "test": "2601_vm_recursive_profile",
+      "state": "PENDING",
+      "classification": "DISPATCH_REQUIRED",
+      "supersedes": [
+        "LINE2-2601-INNER-PROFILE-039b6ee4-R8-RETRY"
+      ],
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2601_vm_recursive_profile"
+        ],
+        "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
+        "expected": "n=19 exact stdout oracle (6765) on OFF/ON. Verify relational early guard completes base cases, precommit miss skips scalar interpreter on pure recurrence branch, OFF VM dispatch count drops; preserve debug/step/transaction gates and sanitizer stderr."
+      }
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
