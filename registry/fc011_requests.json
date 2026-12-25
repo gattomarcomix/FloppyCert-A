@@ -1569,7 +1569,8 @@
         ],
         "timeout_seconds": 60,
         "expected": "Canonical exact SHA R3 SAN PERF; preserve all gates and 1770 checker."
-      }
+      },
+      "hold_reason": "owner_token_required"
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
