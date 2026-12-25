@@ -54,7 +54,7 @@ class FC011Test(unittest.TestCase):
         self.assertIn("UBSan", workflow)
         self.assertIn("profile-result.json", workflow)
         self.assertIn("stdout_oracle_match", workflow)
-        self.assertIn("profile-accel", workflow)
+        self.assertIn("profile-{accel}.stderr.raw", workflow)
         self.assertIn("inputs.test != '2601_vm_recursive_profile'", workflow)
 
 
