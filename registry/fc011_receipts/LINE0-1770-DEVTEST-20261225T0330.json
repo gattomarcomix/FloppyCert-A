@@ -1,0 +1,21 @@
+{
+  "service": "DEV_TEST",
+  "sha": "c19377d1d758acd74798ada8edb3f2564b7d3475",
+  "requester": "LINE-0",
+  "run_id": 51709123028,
+  "evidence": [
+    {
+      "gate": "DEV_TEST",
+      "run_id": 51709123028,
+      "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51709123028",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "revision": "d0a3a86153479ceed6f97d164bce54e452cac605"
+    }
+  ],
+  "request_id": "LINE0-1770-DEVTEST-20261225T0330",
+  "state": "FAIL",
+  "test": "1770_vm_cfg_proof_reuse",
+  "branch": "line/4-linear"
+}
