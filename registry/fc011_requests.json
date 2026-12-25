@@ -1746,6 +1746,40 @@
         "expected": "Original oracle unchanged; both modes within 60 seconds"
       },
       "dispatched_at": "2026-12-25T06:25:19Z"
+    },
+    {
+      "id": "PLAN001B-REPEAT-25af906e",
+      "request_id": "PLAN001B-REPEAT-25af906e",
+      "requester": "PLAN-001-B",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "plan/001-b-jsonb100",
+      "sha": "25af906ebf1b7a3d2dd11265cc7cae3b8c8c59be",
+      "service": "DEV_TEST",
+      "test": "abi_ffi_b009_repeat_gate",
+      "state": "PENDING",
+      "execution": {
+        "tests": [
+          "abi_ffi_b009_repeat_gate"
+        ],
+        "expected": "Run exact SHA repeat gate unittest suite; no substitution of HEAD"
+      }
+    },
+    {
+      "id": "PLAN001B-REPEAT-f304d59f",
+      "request_id": "PLAN001B-REPEAT-f304d59f",
+      "requester": "PLAN-001-B",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "plan/001-b-jsonb100",
+      "sha": "f304d59f662372befb99951dd954e05fa1721a65",
+      "service": "DEV_TEST",
+      "test": "abi_ffi_b009_repeat_gate",
+      "state": "PENDING",
+      "execution": {
+        "tests": [
+          "abi_ffi_b009_repeat_gate"
+        ],
+        "expected": "Run exact SHA repeat gate unittest suite; no substitution of HEAD"
+      }
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
