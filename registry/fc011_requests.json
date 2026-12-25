@@ -780,7 +780,7 @@
       "sha": "adb639aca5dd7a60649852456ff8ab2019f57ffb",
       "service": "DEV_TEST",
       "test": "1770_vm_cfg_proof_reuse",
-      "state": "RUNNING",
+      "state": "PASS",
       "created_at": "2026-12-25T04:49:00Z",
       "suite": "1770 static init-map fail-closed regression plus runtime",
       "execution": {
@@ -804,7 +804,7 @@
         "suite-status.txt"
       ],
       "notes": "Authorized CI001-122 Group A intake. Exact source branch HEAD verified at adb639aca5dd7a60649852456ff8ab2019f57ffb; this is the atomic Group A candidate, not LINE4 SHA 1a8a059e. No PASS transfer.",
-      "classification": "AWAITING_RESULTS",
+      "classification": "RECEIPT_VERIFIED",
       "dispatched_at": "2026-12-25T03:51:34Z",
       "worker_workflow_sha": "b1c85f1b2d64bc9656188e7c63f6e288a259bfe9",
       "run_id": 51720028586,
@@ -814,8 +814,8 @@
           "run_id": 51720028586,
           "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51720028586",
           "attempt": 1,
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "revision": "35fa54483c1dcdbaf964d967fe8ecb70926ee583",
           "worker_workflow_sha": "b1c85f1b2d64bc9656188e7c63f6e288a259bfe9"
         }
