@@ -606,7 +606,9 @@
           "1770_vm_cfg_proof_reuse"
         ],
         "expected": "run static checker and runtime test in both accel states; preserve both results even if one fails"
-      }
+      },
+      "classification": "DISPATCHED_UNCONFIRMED",
+      "dispatched_at": "2026-12-25T02:47:39Z"
     },
     {
       "id": "LINE2-SAN-d4dbb193-20261225T0445-R2",
