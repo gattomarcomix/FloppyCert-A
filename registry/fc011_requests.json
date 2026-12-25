@@ -1658,7 +1658,8 @@
       ],
       "state": "PENDING",
       "classification": "USE_FC008",
-      "created_at": "2026-12-25T06:16:00Z"
+      "created_at": "2026-12-25T06:16:00Z",
+      "hold_reason": "owner_token_required"
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
