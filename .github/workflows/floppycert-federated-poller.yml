@@ -48,6 +48,9 @@ jobs:
           FC_QUARANTINE_DAYS: "3"
           FC_PURGE_DAYS: "7"
         run: python3 tools/fc_retention.py
+      - name: Validate FC011 request worker contract
+        if: always()
+        run: python3 -m unittest discover -s tools -p 'test_fc011_*.py' -v
       - name: FC011 process pending remote execution requests
         if: always()
         env:
