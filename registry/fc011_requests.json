@@ -803,7 +803,9 @@
         "result.json",
         "suite-status.txt"
       ],
-      "notes": "Authorized CI001-122 Group A intake. Exact source branch HEAD verified at adb639aca5dd7a60649852456ff8ab2019f57ffb; this is the atomic Group A candidate, not LINE4 SHA 1a8a059e. No PASS transfer."
+      "notes": "Authorized CI001-122 Group A intake. Exact source branch HEAD verified at adb639aca5dd7a60649852456ff8ab2019f57ffb; this is the atomic Group A candidate, not LINE4 SHA 1a8a059e. No PASS transfer.",
+      "classification": "DISPATCHED_UNCONFIRMED",
+      "dispatched_at": "2026-12-25T03:51:34Z"
     },
     {
       "id": "LINE2-SAN-2358-2387-83b5a905",
