@@ -951,7 +951,9 @@
         "stderr-1.nonprofile.raw",
         "profile-result.json"
       ],
-      "notes": "Diagnostic-only request, distinct from and not substituting for original 2358/2387 SAN request LINE2-SAN-2358-2387-83b5a905 (run 51720040519). Exact candidate source commit. Profile compile flag is opt-in only for this selector."
+      "notes": "Diagnostic-only request, distinct from and not substituting for original 2358/2387 SAN request LINE2-SAN-2358-2387-83b5a905 (run 51720040519). Exact candidate source commit. Profile compile flag is opt-in only for this selector.",
+      "classification": "DISPATCHED_UNCONFIRMED",
+      "dispatched_at": "2026-12-25T04:21:05Z"
     }
   ],
   "updated_at": "2026-12-25T05:20:00Z"
