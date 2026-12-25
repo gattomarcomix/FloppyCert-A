@@ -62,7 +62,7 @@
       "service": "DEV_TEST",
       "test": "2387_expr_relational",
       "state": "PENDING",
-      "classification": "DISPATCHED_UNCONFIRMED",
+      "classification": "DISPATCH_ACCEPTED",
       "suite": "single-test SAN diagnostic",
       "execution": {
         "executor": "BYTECODE",
