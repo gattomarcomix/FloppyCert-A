@@ -101,12 +101,12 @@ jobs:
           expected_count = None
           if test in ("abi_ffi_b009_repeat_gate", "fc013_aggregate_cells"):
               expected_count = (r.get("execution") or {}).get("expected_test_count")
-              if not isinstance(expected_count, int) or expected_count < 1:
+              if type(expected_count) is not int or expected_count < 1:
                   raise SystemExit("missing_or_invalid_expected_test_count")
           if test == "app110_linear_member_extent":
               ex = r.get("execution") or {}
               expected_count = ex.get("expected_test_count")
-              if (not isinstance(expected_count, int) or expected_count != 3
+              if (type(expected_count) is not int or expected_count != 3
                   or ex.get("command") != "python3 -m unittest -v verification/abi_ffi_b005/test_app110_linear_member_extent.py"
                   or ex.get("timeout_seconds") != 60 or ex.get("tests") != [test]):
                   raise SystemExit("invalid_APP110_execution_contract")
