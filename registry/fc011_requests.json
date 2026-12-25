@@ -1368,8 +1368,8 @@
       "sha": "039b6ee4a05c0db49d548b25dbab411198d0213a",
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
-      "state": "PENDING",
-      "classification": "DISPATCHED_UNCONFIRMED",
+      "state": "CANCELLED",
+      "classification": "SUPERSEDED_UNCONFIRMED",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
@@ -1387,7 +1387,8 @@
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "n=19 exact stdout oracle on OFF/ON. OFF: VM inner setup/dispatch attribution on both yield and terminal exits. ON: generic early/late carrier route timing, plus expression/scalar/recursive path-specific profiles when used. Capture first samples and periodic totals; preserve sanitizer stderr separately."
       },
-      "dispatched_at": "2026-12-25T05:12:47Z"
+      "dispatched_at": "2026-12-25T05:12:47Z",
+      "superseded_by": "LINE2-2601-INNER-PROFILE-039b6ee4-R8-RETRY"
     },
     {
       "id": "LINE2-2601-INNER-PROFILE-039b6ee4-R8-RETRY",
