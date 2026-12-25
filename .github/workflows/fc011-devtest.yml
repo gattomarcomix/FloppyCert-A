@@ -141,10 +141,16 @@ jobs:
             export ASAN_OPTIONS="detect_leaks=1:halt_on_error=1:abort_on_error=1"
             export UBSAN_OPTIONS="halt_on_error=1:print_stacktrace=1:abort_on_error=1"
           fi
+          static_rc=0
           if [ "$STATIC" = 1 ]; then
+            set +e
             python3 tests/1770_linear_initmap_allocation_fail_closed.py > "$RUNNER_TEMP/static-check.log" 2>&1
+            static_rc=$?
+            set -e
           fi
+          export STATIC_RC="$static_rc"
           rc_all=0
+          [ "$static_rc" -eq 0 ] || rc_all=1
           for accel in ${ACCELS//,/ }; do
             set +e
             python3 tools/run_suite_configured.py --babyc "$GITHUB_WORKSPACE/candidate/babyc" \
@@ -186,8 +192,11 @@ jobs:
                   "mode":os.environ["MODE"],"timeout_seconds":int(os.environ["TIMEOUT_SECONDS"]),
                   "sanitizers":["ASan","UBSan"] if os.environ["SAN"]=="1" else [],
                   "runs":runs,"cases":raw,
-                  "static_check":"PASS" if os.environ["STATIC"]=="1" else "NOT_APPLICABLE",
-                  "overall_status":"PASS" if all(x["status"]=="PASS" for x in runs) else "FAIL"}
+                  "static_check":("NOT_APPLICABLE" if os.environ["STATIC"]!="1" else
+                                  "PASS" if os.environ["STATIC_RC"]=="0" else "FAIL"),
+                  "static_returncode":int(os.environ["STATIC_RC"]),
+                  "overall_status":"PASS" if all(x["status"]=="PASS" for x in runs)
+                                   and os.environ["STATIC_RC"]=="0" else "FAIL"}
           (root/"result.json").write_text(json.dumps(result,indent=2)+"\n")
           PY
           test "$rc_all" -eq 0
