@@ -2,8 +2,9 @@
 """Contract tests for the FC011 DEV_TEST workflow selectors and evidence behavior."""
 from pathlib import Path
 import unittest
+from test_fc011_remote_exec import expanded_workflow
 
-SOURCE = (Path(__file__).parents[1] / ".github" / "workflows" / "fc011-devtest.yml").read_text()
+SOURCE = expanded_workflow((Path(__file__).parents[1] / ".github" / "workflows" / "fc011-devtest.yml").read_text())
 
 
 class FC011WorkflowTests(unittest.TestCase):
