@@ -1795,7 +1795,8 @@
         ],
         "expected": "Run exact SHA repeat gate unittest suite; no substitution of HEAD"
       },
-      "hold_reason": "source_head_mismatch"
+      "classification": "DISPATCHED_UNCONFIRMED",
+      "dispatched_at": "2026-12-25T07:44:07Z"
     },
     {
       "id": "PLAN001B-REPEAT-f304d59f",
