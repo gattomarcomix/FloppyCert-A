@@ -1790,7 +1790,8 @@
           "abi_ffi_b009_repeat_gate"
         ],
         "expected": "Run exact SHA repeat gate unittest suite; no substitution of HEAD"
-      }
+      },
+      "hold_reason": "source_head_mismatch"
     },
     {
       "id": "PLAN001B-REPEAT-f304d59f",
