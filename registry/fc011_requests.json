@@ -1914,7 +1914,7 @@
       "state": "PENDING",
       "classification": "USE_FC008",
       "created_at": "2026-12-25T07:41:00Z",
-      "hold_reason": "source_head_mismatch"
+      "hold_reason": "owner_poll_required"
     },
     {
       "id": "PLAN001A-APP110-80b93e84",
