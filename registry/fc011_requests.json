@@ -768,7 +768,8 @@
           "abi_ffi_b009_repeat_gate"
         ],
         "expected": "Execute PYTHONPATH=verification/abi_ffi_b009 python3 -m unittest discover -s verification/abi_ffi_b009 -p test_repeats.py; require all eight tests PASS, including boolean OFF/ON rejection. If selector unsupported report infrastructure failure, not PASS."
-      }
+      },
+      "hold_reason": "unsupported_test"
     }
   ],
   "updated_at": "2026-12-25T04:45:00Z"
