@@ -62,7 +62,7 @@
       "service": "DEV_TEST",
       "test": "2387_expr_relational",
       "state": "PENDING",
-      "classification": "DISPATCH_REQUIRED",
+      "classification": "DISPATCHED_UNCONFIRMED",
       "suite": "single-test SAN diagnostic",
       "execution": {
         "executor": "BYTECODE",
@@ -87,7 +87,7 @@
         "result.json"
       ],
       "notes": "Secondary diagnostic after 2358; do not change .expect or timeout. FC011-A worker currently advertises only smoke/build; LINE-0 intake/enablement required.",
-      "hold_reason": "unsupported_test"
+      "dispatched_at": "2026-12-25T02:25:06Z"
     },
     {
       "id": "LINE0-1770-DEVTEST-20261225T0330",
