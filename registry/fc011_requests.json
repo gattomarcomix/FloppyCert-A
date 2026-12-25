@@ -1522,7 +1522,7 @@
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
       "state": "PENDING",
-      "classification": "DISPATCH_REQUIRED",
+      "classification": "DISPATCHED_UNCONFIRMED",
       "supersedes": [
         "LINE2-2601-GUARD-SHORT-BODY-df3eb7f8-R10"
       ],
@@ -1542,7 +1542,8 @@
         ],
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "n=19 exact stdout oracle (6765) OFF/ON. Inspect guard compile admission record (param/op/constant/return/precommit); verify scalar miss attempts fall and OFF VM dispatch reduction."
-      }
+      },
+      "dispatched_at": "2026-12-25T05:41:07Z"
     },
     {
       "id": "GROUPA-BO137-4D8624DF",
