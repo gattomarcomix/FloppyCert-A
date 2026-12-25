@@ -1106,8 +1106,8 @@
       "sha": "398c0deb57b26dd817ddaef97560285c65f7a343",
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
-      "state": "PENDING",
-      "classification": "DISPATCH_ACCEPTED",
+      "state": "FAIL",
+      "classification": "RECEIPT_VERIFIED",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
@@ -1125,7 +1125,21 @@
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "n=19, exact stdout byte-match with unchanged .expect for both acceleration states; OFF emits strict VM inner setup/loop/dispatch attribution, ON emits actual LIGHT carrier/recursive attribution; preserve raw profile lines separately from sanitizer diagnostics."
       },
-      "dispatched_at": "2026-12-25T04:53:29Z"
+      "dispatched_at": "2026-12-25T04:53:29Z",
+      "worker_workflow_sha": "2fced2f2b3f52a82e5155c68d8eb0a8b35e0c85f",
+      "run_id": 51727685855,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51727685855,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51727685855",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "failure",
+          "revision": "5b0ebe434e9c1c1f9f9c8cc3132f2be0f31aeefb",
+          "worker_workflow_sha": "2fced2f2b3f52a82e5155c68d8eb0a8b35e0c85f"
+        }
+      ]
     },
     {
       "id": "LINE2-2601-INNER-PROFILE-469cdadc-R3",
