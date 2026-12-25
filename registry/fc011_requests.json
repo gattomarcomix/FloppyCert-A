@@ -1827,6 +1827,40 @@
           "worker_workflow_sha": "5e841a5519858d6f0a45cd88b3ea8a013feeea5b"
         }
       ]
+    },
+    {
+      "id": "LINE1-CERT-6389b6fe",
+      "request_id": "LINE1-CERT-6389b6fe",
+      "requester": "LINE-1",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/1-core",
+      "sha": "6389b6fe5f8cbe187b64b5a058acedc46226a3af",
+      "service": "CERT",
+      "gates": [
+        "R3",
+        "SAN",
+        "PERF"
+      ],
+      "state": "PENDING",
+      "classification": "USE_FC008",
+      "created_at": "2026-12-25T07:41:00Z"
+    },
+    {
+      "id": "LINE1-CERT-c477be65",
+      "request_id": "LINE1-CERT-c477be65",
+      "requester": "LINE-1",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/1-core",
+      "sha": "c477be6561f26792cd0d2a17bd7704132d0b7546",
+      "service": "CERT",
+      "gates": [
+        "R3",
+        "SAN",
+        "PERF"
+      ],
+      "state": "PENDING",
+      "classification": "USE_FC008",
+      "created_at": "2026-12-25T07:41:00Z"
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
