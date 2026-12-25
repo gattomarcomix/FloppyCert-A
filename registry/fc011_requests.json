@@ -545,8 +545,8 @@
       "sha": "d4dbb193e0a833198471f15780fed2d6c0e4aa94",
       "service": "DEV_TEST",
       "test": "2358_vm_mono_wide_fibonacci",
-      "state": "PENDING",
-      "classification": "DISPATCH_ACCEPTED",
+      "state": "FAIL",
+      "classification": "RECEIPT_VERIFIED",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
@@ -567,7 +567,21 @@
         "result.json",
         "cases.jsonl"
       ],
-      "dispatched_at": "2026-12-25T02:41:35Z"
+      "dispatched_at": "2026-12-25T02:41:35Z",
+      "worker_workflow_sha": "d0beb8569cc2dddaf8bfac71c3516deb09f53b75",
+      "run_id": 51711216214,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51711216214,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51711216214",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "failure",
+          "revision": "6a850223204af4f750dc35cc3faf2ad2175b33ac",
+          "worker_workflow_sha": "d0beb8569cc2dddaf8bfac71c3516deb09f53b75"
+        }
+      ]
     },
     {
       "id": "LINE0-1770-DEVTEST-20261225T0430-R3",
