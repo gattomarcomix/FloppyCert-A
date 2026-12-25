@@ -639,7 +639,7 @@
         ],
         "expected": "run both selected SAN regressions under both acceleration states, preserving per-case result and timeout at 60s"
       },
-      "classification": "DISPATCHED_UNCONFIRMED",
+      "classification": "DISPATCH_ACCEPTED",
       "dispatched_at": "2026-12-25T02:47:47Z"
     }
   ],
