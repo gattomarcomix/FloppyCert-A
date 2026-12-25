@@ -111,7 +111,9 @@
           "1770_vm_cfg_proof_reuse"
         ],
         "expected": "runtime output match plus static init-map fail-closed regression checker"
-      }
+      },
+      "classification": "DISPATCHED_UNCONFIRMED",
+      "dispatched_at": "2026-12-25T02:25:11Z"
     },
     {
       "id": "LINE0-2522-INI-20261225T0330",
