@@ -1195,7 +1195,7 @@
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
       "state": "PENDING",
-      "classification": "DISPATCHED_UNCONFIRMED",
+      "classification": "DISPATCH_ACCEPTED",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
