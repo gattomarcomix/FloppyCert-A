@@ -1108,7 +1108,7 @@
       "sha": "6ec04af0d8bc36ba826ad1d4af4515469da56516",
       "service": "DEV_TEST",
       "test": "fc013_aggregate_cells",
-      "state": "PENDING",
+      "state": "RUNNING",
       "execution": {
         "tests": [
           "fc013_aggregate_cells"
@@ -1120,8 +1120,22 @@
         "result.json",
         "test.log"
       ],
-      "classification": "DISPATCH_ACCEPTED",
-      "dispatched_at": "2026-12-25T07:43:58Z"
+      "classification": "AWAITING_RESULTS",
+      "dispatched_at": "2026-12-25T07:43:58Z",
+      "worker_workflow_sha": "23445e041be4c700e83443ef22ac585fb17c4381",
+      "run_id": 51749567268,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51749567268,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51749567268",
+          "attempt": 1,
+          "status": "in_progress",
+          "conclusion": null,
+          "revision": "b1c12f56f74692735a752c9c155c9a8b9d2ca3e0",
+          "worker_workflow_sha": "23445e041be4c700e83443ef22ac585fb17c4381"
+        }
+      ]
     },
     {
       "id": "LINE2-2601-INNER-PROFILE-398c0deb-R2",
