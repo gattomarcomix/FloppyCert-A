@@ -1170,6 +1170,35 @@
         "expected": "n=19, exact stdout byte-match on OFF/ON. OFF: VM setup/dispatch-loop timing with per-checked-entry opcode census; ON: actual recursive LIGHT carrier body/control timing. Capture all PERF106 R22/R23 records; preserve sanitizer stderr separately. Diagnostic only; original SAN gate remains separate."
       },
       "dispatched_at": "2026-12-25T04:58:53Z"
+    },
+    {
+      "id": "LINE2-2601-INNER-PROFILE-ce8bd8af-R4",
+      "request_id": "LINE2-2601-INNER-PROFILE-ce8bd8af-R4",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "ce8bd8af983600f297eef931042be972f867dcff",
+      "service": "DEV_TEST",
+      "test": "2601_vm_recursive_profile",
+      "state": "PENDING",
+      "classification": "DISPATCH_REQUIRED",
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2601_vm_recursive_profile"
+        ],
+        "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
+        "expected": "n=19 exact stdout oracle on OFF/ON. OFF: R23 VM inner profile records every yield and terminal exit, with checked-dispatch census. ON: R23 scalar executor exclusive/inclusive activation timing and recursion depth. Capture all R22/R23 records and preserve sanitizer stderr separately. Diagnostic only."
+      }
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
