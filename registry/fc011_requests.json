@@ -1808,7 +1808,9 @@
           "abi_ffi_b009_repeat_gate"
         ],
         "expected": "Run exact SHA repeat gate unittest suite; no substitution of HEAD"
-      }
+      },
+      "classification": "DISPATCHED_UNCONFIRMED",
+      "dispatched_at": "2026-12-25T06:48:02Z"
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
