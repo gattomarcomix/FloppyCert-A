@@ -1346,6 +1346,36 @@
         "expected": "n=19 exact stdout oracle on OFF/ON. OFF: VM inner setup/dispatch attribution on both yield and terminal exits. ON: generic early/late carrier route timing, plus expression/scalar/recursive path-specific profiles when used. Capture first samples and periodic totals; preserve sanitizer stderr separately."
       },
       "dispatched_at": "2026-12-25T05:12:47Z"
+    },
+    {
+      "id": "LINE2-2601-INNER-PROFILE-039b6ee4-R8-RETRY",
+      "request_id": "LINE2-2601-INNER-PROFILE-039b6ee4-R8-RETRY",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "039b6ee4a05c0db49d548b25dbab411198d0213a",
+      "service": "DEV_TEST",
+      "test": "2601_vm_recursive_profile",
+      "state": "PENDING",
+      "classification": "DISPATCH_REQUIRED",
+      "retry_of": "LINE2-2601-INNER-PROFILE-039b6ee4-R7",
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2601_vm_recursive_profile"
+        ],
+        "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
+        "expected": "Retry after R7 dispatch was accepted but no workflow run appeared in Actions history. n=19 exact stdout oracle on OFF/ON. Measure early/late carrier routes and all available profile paths; preserve sanitizer stderr."
+      }
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
