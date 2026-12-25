@@ -38,6 +38,8 @@ GATES = {"R3": "floppyc-private-pilot.yml", "SAN": "floppyc-san-gate-experimenta
          "PERF": "floppyc-perf-gate-experimental.yml"}
 DEV = "fc011-devtest.yml"
 SOURCE = "gattomarcomix/FloppyC"
+DEV_TEST_SELECTORS = {"", "smoke", "build", "1770_vm_cfg_proof_reuse",
+                      "2358_vm_mono_wide_fibonacci", "2387_expr_relational"}
 
 
 def checked(response):
@@ -174,7 +176,7 @@ def process():
                        or len(r["gates"]) != 3 or sum(x.get("sha") == sha and x["service"] == "CERT"
                                                        for x in queue) != 1):
             r["hold_reason"] = "missing_gates_or_ambiguous_cert"
-        elif not cert and (r["service"] != "DEV_TEST" or r.get("test", "") not in ("", "smoke", "build")):
+        elif not cert and (r["service"] != "DEV_TEST" or r.get("test", "") not in DEV_TEST_SELECTORS):
             r["hold_reason"] = "unsupported_test"
         elif r.get("dispatched_at"):
             r.pop("hold_reason", None)
