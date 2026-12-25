@@ -86,7 +86,8 @@
         "cases.jsonl",
         "result.json"
       ],
-      "notes": "Secondary diagnostic after 2358; do not change .expect or timeout. FC011-A worker currently advertises only smoke/build; LINE-0 intake/enablement required."
+      "notes": "Secondary diagnostic after 2358; do not change .expect or timeout. FC011-A worker currently advertises only smoke/build; LINE-0 intake/enablement required.",
+      "hold_reason": "unsupported_test"
     }
   ]
 }
