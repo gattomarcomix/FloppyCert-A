@@ -244,7 +244,7 @@
       "sha": "b0547b40177cdec67beb7a0f84fbffbbfbe48cab",
       "service": "DEV_TEST",
       "test": "2387_expr_relational",
-      "state": "PENDING",
+      "state": "FAIL",
       "created_at": "2026-12-25T03:35:00Z",
       "retry_of": "LINE2-2387-SAN-20261225T0234",
       "execution": {
@@ -263,8 +263,22 @@
         ],
         "expected": "termination and output match; per-test elapsed time, instruction/call counters and diagnostic trace"
       },
-      "classification": "DISPATCH_ACCEPTED",
-      "dispatched_at": "2026-12-25T02:30:49Z"
+      "classification": "RECEIPT_VERIFIED",
+      "dispatched_at": "2026-12-25T02:30:49Z",
+      "worker_workflow_sha": "49975ad24f5e92aff85102be7e10aff30c459be3",
+      "run_id": 51709841717,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51709841717,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51709841717",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "failure",
+          "revision": "0ada3bd34f9bd6bb509b479bc1c52c6763fa8a5b",
+          "worker_workflow_sha": "49975ad24f5e92aff85102be7e10aff30c459be3"
+        }
+      ]
     },
     {
       "id": "LINE0-1770-DEVTEST-20261225T0335-R1",
