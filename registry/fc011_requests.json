@@ -767,7 +767,8 @@
         "tests": [
           "abi_ffi_b009_repeat_gate"
         ],
-        "expected": "Execute PYTHONPATH=verification/abi_ffi_b009 python3 -m unittest discover -s verification/abi_ffi_b009 -p test_repeats.py; require all eight tests PASS, including boolean OFF/ON rejection. If selector unsupported report infrastructure failure, not PASS."
+        "expected": "Execute PYTHONPATH=verification/abi_ffi_b009 python3 -m unittest discover -s verification/abi_ffi_b009 -p test_repeats.py; require all eight tests PASS, including boolean OFF/ON rejection. If selector unsupported report infrastructure failure, not PASS.",
+        "expected_test_count": 8
       },
       "classification": "RECEIPT_VERIFIED",
       "dispatched_at": "2026-12-25T07:43:51Z",
@@ -1114,7 +1115,8 @@
           "fc013_aggregate_cells"
         ],
         "timeout_seconds": 60,
-        "expected": "Execute python3 -m unittest discover -s tools/tests -p test_aggregate_fc013_cells.py; all 18 tests PASS; unsupported selector is infrastructure gap, not PASS"
+        "expected": "Execute python3 -m unittest discover -s tools/tests -p test_aggregate_fc013_cells.py; all 18 tests PASS; unsupported selector is infrastructure gap, not PASS",
+        "expected_test_count": 18
       },
       "artifacts": [
         "result.json",
@@ -1821,7 +1823,8 @@
         "tests": [
           "abi_ffi_b009_repeat_gate"
         ],
-        "expected": "Run exact SHA repeat gate unittest suite; no substitution of HEAD"
+        "expected": "Run exact SHA repeat gate unittest suite; no substitution of HEAD",
+        "expected_test_count": 8
       },
       "classification": "RECEIPT_VERIFIED",
       "dispatched_at": "2026-12-25T07:44:07Z",
@@ -1912,6 +1915,55 @@
       "classification": "USE_FC008",
       "created_at": "2026-12-25T07:41:00Z",
       "hold_reason": "owner_poll_required"
+    },
+    {
+      "id": "PLAN001A-APP110-80b93e84",
+      "request_id": "PLAN001A-APP110-80b93e84",
+      "requester": "PLAN-001.A",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "plan/001-a-linear",
+      "sha": "80b93e84274f773bda6df4473d3f3449d621c469",
+      "service": "DEV_TEST",
+      "test": "app110_linear_member_extent",
+      "state": "CANCELLED",
+      "execution": {
+        "tests": [
+          "app110_linear_member_extent"
+        ],
+        "command": "python3 -m unittest -v verification/abi_ffi_b005/test_app110_linear_member_extent.py",
+        "timeout_seconds": 60,
+        "expected_test_count": 2
+      },
+      "authorized_manifest": "inbox/LINE-0/20261225T061000Z-PLAN001A-APP110-FC011.json",
+      "classification": "INTAKE_SUPERSEDED",
+      "hold_reason": "branch_head policy: request SHA is not current authorized branch head; replaced by exact current head request"
+    },
+    {
+      "id": "PLAN001A-APP110-43d6f938",
+      "request_id": "PLAN001A-APP110-43d6f938",
+      "requester": "PLAN-001.A",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "plan/001-a-linear",
+      "sha": "43d6f9387cb16cd55f0bff417980508985536d10",
+      "service": "DEV_TEST",
+      "test": "app110_linear_member_extent",
+      "state": "PENDING",
+      "created_at": "2026-12-25T09:18:00Z",
+      "authorized_manifest": "inbox/LINE-0/20261225T080900Z-PLAN001A-APP110-selector.json",
+      "execution": {
+        "tests": [
+          "app110_linear_member_extent"
+        ],
+        "command": "python3 -m unittest -v verification/abi_ffi_b005/test_app110_linear_member_extent.py",
+        "timeout_seconds": 60,
+        "expected_test_count": 3,
+        "expected": "three unittest methods PASS on exact current branch head; include negative extent mutations; no functional PASS inferred"
+      },
+      "artifacts": [
+        "result.json",
+        "test.log"
+      ],
+      "note": "Exact branch-head intake; selector and catalogue enabled. Dispatch only through owner event."
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
