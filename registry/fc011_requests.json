@@ -1096,6 +1096,35 @@
         "test.log"
       ],
       "hold_reason": "unsupported_test"
+    },
+    {
+      "id": "LINE2-2601-INNER-PROFILE-398c0deb-R2",
+      "request_id": "LINE2-2601-INNER-PROFILE-398c0deb-R2",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "398c0deb57b26dd817ddaef97560285c65f7a343",
+      "service": "DEV_TEST",
+      "test": "2601_vm_recursive_profile",
+      "state": "PENDING",
+      "classification": "DISPATCH_REQUIRED",
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2601_vm_recursive_profile"
+        ],
+        "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
+        "expected": "n=19, exact stdout byte-match with unchanged .expect for both acceleration states; OFF emits strict VM inner setup/loop/dispatch attribution, ON emits actual LIGHT carrier/recursive attribution; preserve raw profile lines separately from sanitizer diagnostics."
+      }
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
