@@ -24,8 +24,8 @@
       "sha": "b0547b40177cdec67beb7a0f84fbffbbfbe48cab",
       "service": "DEV_TEST",
       "test": "2358_vm_mono_wide_fibonacci",
-      "state": "PENDING",
-      "classification": "DISPATCH_ACCEPTED",
+      "state": "FAIL",
+      "classification": "RECEIPT_VERIFIED",
       "suite": "single-test SAN diagnostic",
       "execution": {
         "executor": "BYTECODE",
@@ -50,7 +50,19 @@
         "result.json"
       ],
       "notes": "Do not change .expect or timeout. FC011-A worker currently advertises only smoke/build; LINE-0 intake/enablement required for this SAN request.",
-      "dispatched_at": "2026-12-25T02:25:01Z"
+      "dispatched_at": "2026-12-25T02:25:01Z",
+      "run_id": 51709099220,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51709099220,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51709099220",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "failure",
+          "revision": "dbec009b554569c1c151ebe37d21943642227ad7"
+        }
+      ]
     },
     {
       "id": "LINE2-2387-SAN-20261225T0234",
