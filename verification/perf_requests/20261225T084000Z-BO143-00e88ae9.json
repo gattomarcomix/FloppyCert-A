@@ -1,0 +1,6 @@
+{
+  "candidate_sha": "00e88ae9e31fd9e0ed91700859f0270ba83f3568",
+  "parent_sha": "4d8624df91272d70e3ba5a2cf1681cd02efca6d6",
+  "tools_sha": "d573f6695bdf91c73e3c73c3f24ce0c423bcc12b",
+  "reason": "BO-143 retry paired PERF only after repeatability BLOCKED run 51739226708"
+}
