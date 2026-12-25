@@ -503,7 +503,7 @@
       "sha": "8e4b29995c878a140f7b3a720c92b5b1abc76f71",
       "service": "DEV_TEST",
       "test": "2522_ini_get_bytecopy_source",
-      "state": "PENDING",
+      "state": "PASS",
       "created_at": "2026-12-25T04:00:00Z",
       "retry_of": "LINE0-2522-INI-20261225T0335-R1",
       "execution": {
@@ -519,8 +519,22 @@
         "sanitizers": [],
         "expected": "INI guest API available with WITH_INIH=1; output matches canonical .expect"
       },
-      "classification": "DISPATCH_ACCEPTED",
-      "dispatched_at": "2026-12-25T02:38:38Z"
+      "classification": "RECEIPT_VERIFIED",
+      "dispatched_at": "2026-12-25T02:38:38Z",
+      "worker_workflow_sha": "d0beb8569cc2dddaf8bfac71c3516deb09f53b75",
+      "run_id": 51710846768,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51710846768,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51710846768",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "revision": "865ca0205dfbde25162d61717ec2af7691cd0df0",
+          "worker_workflow_sha": "d0beb8569cc2dddaf8bfac71c3516deb09f53b75"
+        }
+      ]
     },
     {
       "id": "LINE2-SAN-d4dbb193",
