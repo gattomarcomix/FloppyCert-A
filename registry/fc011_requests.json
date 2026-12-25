@@ -693,7 +693,7 @@
         ],
         "expected": "run static init-map fail-closed checker (all eight allocation sites and negative controls) and runtime regression under accel OFF and ON; preserve both results"
       },
-      "classification": "DISPATCHED_UNCONFIRMED",
+      "classification": "DISPATCH_ACCEPTED",
       "dispatched_at": "2026-12-25T02:50:40Z"
     }
   ],
