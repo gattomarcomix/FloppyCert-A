@@ -122,7 +122,7 @@
       "sha": "c19377d1d758acd74798ada8edb3f2564b7d3475",
       "service": "DEV_TEST",
       "test": "1770_vm_cfg_proof_reuse",
-      "state": "PENDING",
+      "state": "FAIL",
       "created_at": "2026-12-25T03:30:00Z",
       "execution": {
         "executor": "LINEAR",
@@ -136,8 +136,20 @@
         ],
         "expected": "runtime output match plus static init-map fail-closed regression checker"
       },
-      "classification": "DISPATCH_ACCEPTED",
-      "dispatched_at": "2026-12-25T02:25:11Z"
+      "classification": "RECEIPT_VERIFIED",
+      "dispatched_at": "2026-12-25T02:25:11Z",
+      "run_id": 51709123028,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51709123028,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51709123028",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "failure",
+          "revision": "d0a3a86153479ceed6f97d164bce54e452cac605"
+        }
+      ]
     },
     {
       "id": "LINE0-2522-INI-20261225T0330",
