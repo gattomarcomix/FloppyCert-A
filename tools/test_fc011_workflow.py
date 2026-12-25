@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Contract tests for the FC011 DEV_TEST workflow selectors and evidence behavior."""
+from pathlib import Path
+import unittest
+
+SOURCE = (Path(__file__).parents[1] / ".github" / "workflows" / "fc011-devtest.yml").read_text()
+
+
+class FC011WorkflowTests(unittest.TestCase):
+    def test_exact_targeted_selectors_are_explicit(self):
+        for selector in ("1770_vm_cfg_proof_reuse", "2358_vm_mono_wide_fibonacci",
+                         "2387_expr_relational", "2522_ini_get_bytecopy_source"):
+            self.assertIn(selector, SOURCE)
+
+    def test_targeted_cases_keep_sixty_second_timeout_and_requested_modes(self):
+        self.assertIn('ex.get("timeout_seconds") != 60', SOURCE)
+        self.assertIn('--timeout "$TIMEOUT_SECONDS"', SOURCE)
+        self.assertIn('["BYTECODE"], ["0", "1"], True, 60', SOURCE)
+
+    def test_1770_runtime_runs_even_if_static_checker_fails(self):
+        self.assertIn('static_rc=0', SOURCE)
+        self.assertIn('export STATIC_RC="$static_rc"', SOURCE)
+        self.assertIn('static_returncode', SOURCE)
+        self.assertIn('for accel in ${ACCELS//,/ }; do', SOURCE)
+
+
+if __name__ == "__main__":
+    unittest.main()
