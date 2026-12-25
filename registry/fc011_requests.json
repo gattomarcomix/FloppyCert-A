@@ -1595,8 +1595,8 @@
       "sha": "0f18d98ea17c6fdf6cdc9833add28626b9d1fd47",
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
-      "state": "PENDING",
-      "classification": "DISPATCH_ACCEPTED",
+      "state": "RUNNING",
+      "classification": "AWAITING_RESULTS",
       "supersedes": [
         "LINE2-2601-GUARD-SHORT-BODY-38c389bf-R11"
       ],
@@ -1617,7 +1617,21 @@
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "n=19 exact stdout oracle (6765) OFF/ON. Inspect guard-plan and guard-compile diagnostics; verify scalar misses skip after pure recurrence proof and OFF VM dispatch reduction."
       },
-      "dispatched_at": "2026-12-25T05:47:03Z"
+      "dispatched_at": "2026-12-25T05:47:03Z",
+      "worker_workflow_sha": "953c1b7a0f12e00606463575f2aa166bc45edff6",
+      "run_id": 51734401824,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51734401824,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51734401824",
+          "attempt": 1,
+          "status": "in_progress",
+          "conclusion": null,
+          "revision": "081a034fcc177fc88b1c0ab596f927cce03a7044",
+          "worker_workflow_sha": "953c1b7a0f12e00606463575f2aa166bc45edff6"
+        }
+      ]
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
