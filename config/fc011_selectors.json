@@ -10,5 +10,6 @@
     "2601_vm_recursive_profile",
     "abi_ffi_b009_repeat_gate"
   ],
-  "cert_dispatch_mode": "owner_poll"
+  "cert_dispatch_mode": "owner_poll",
+  "dev_source_policy": "branch_head"
 }
