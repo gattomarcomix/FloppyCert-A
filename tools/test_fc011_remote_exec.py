@@ -43,6 +43,20 @@ class FC011Test(unittest.TestCase):
         process = SRC.split("def process", 1)[1]
         self.assertLess(process.find("missing_or_invalid_sha"), process.find("dispatch(r)"))
 
+    def test_2601_profile_selector_is_explicitly_allowlisted(self):
+        self.assertIn('"2601_vm_recursive_profile"', SRC)
+
+    def test_2601_profile_contract_is_separate_from_original_san_tests(self):
+        workflow = (pathlib.Path(__file__).parents[1] / ".github" / "workflows" / "fc011-devtest.yml").read_text(encoding="utf-8")
+        self.assertIn("BABYC_PERF106_R18_PROFILE=1", workflow)
+        self.assertIn("invalid_2601_profile_execution_contract", workflow)
+        self.assertIn("ASan", workflow)
+        self.assertIn("UBSan", workflow)
+        self.assertIn("profile-result.json", workflow)
+        self.assertIn("stdout_oracle_match", workflow)
+        self.assertIn("profile-accel", workflow)
+        self.assertIn("inputs.test != '2601_vm_recursive_profile'", workflow)
+
 
 if __name__ == "__main__":
     unittest.main()
