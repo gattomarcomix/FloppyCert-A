@@ -1402,7 +1402,7 @@
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
       "state": "PENDING",
-      "classification": "DISPATCH_REQUIRED",
+      "classification": "DISPATCHED_UNCONFIRMED",
       "supersedes": [
         "LINE2-2601-INNER-PROFILE-039b6ee4-R8-RETRY"
       ],
@@ -1422,7 +1422,8 @@
         ],
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "n=19 exact stdout oracle (6765) on OFF/ON. Verify relational early guard completes base cases, precommit miss skips scalar interpreter on pure recurrence branch, OFF VM dispatch count drops; preserve debug/step/transaction gates and sanitizer stderr."
-      }
+      },
+      "dispatched_at": "2026-12-25T05:31:07Z"
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
