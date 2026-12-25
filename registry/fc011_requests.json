@@ -762,14 +762,14 @@
       "sha": "0985c785ae88e96db48c8cd128e8f0c6b97e16a2",
       "service": "DEV_TEST",
       "test": "abi_ffi_b009_repeat_gate",
-      "state": "RUNNING",
+      "state": "PASS",
       "execution": {
         "tests": [
           "abi_ffi_b009_repeat_gate"
         ],
         "expected": "Execute PYTHONPATH=verification/abi_ffi_b009 python3 -m unittest discover -s verification/abi_ffi_b009 -p test_repeats.py; require all eight tests PASS, including boolean OFF/ON rejection. If selector unsupported report infrastructure failure, not PASS."
       },
-      "classification": "AWAITING_RESULTS",
+      "classification": "RECEIPT_VERIFIED",
       "dispatched_at": "2026-12-25T07:43:51Z",
       "worker_workflow_sha": "23445e041be4c700e83443ef22ac585fb17c4381",
       "run_id": 51749551712,
@@ -779,8 +779,8 @@
           "run_id": 51749551712,
           "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51749551712",
           "attempt": 1,
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "revision": "08f8d4e37d4330a119d68ac315e5f0bb957d0e07",
           "worker_workflow_sha": "23445e041be4c700e83443ef22ac585fb17c4381"
         }
