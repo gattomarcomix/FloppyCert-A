@@ -1699,7 +1699,7 @@
       "service": "DEV_TEST",
       "test": "2358_vm_mono_wide_fibonacci",
       "state": "PENDING",
-      "classification": "DISPATCH_REQUIRED",
+      "classification": "DISPATCHED_UNCONFIRMED",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
@@ -1715,7 +1715,8 @@
           "2358_vm_mono_wide_fibonacci"
         ],
         "expected": "Original oracle unchanged; both modes within 60 seconds"
-      }
+      },
+      "dispatched_at": "2026-12-25T06:25:12Z"
     },
     {
       "id": "LINE2-BO138-2387-0f18d98e",
