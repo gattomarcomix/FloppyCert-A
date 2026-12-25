@@ -638,7 +638,9 @@
           "2387_expr_relational"
         ],
         "expected": "run both selected SAN regressions under both acceleration states, preserving per-case result and timeout at 60s"
-      }
+      },
+      "classification": "DISPATCHED_UNCONFIRMED",
+      "dispatched_at": "2026-12-25T02:47:47Z"
     }
   ],
   "updated_at": "2026-12-25T04:45:00Z"
