@@ -1595,8 +1595,8 @@
       "sha": "0f18d98ea17c6fdf6cdc9833add28626b9d1fd47",
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
-      "state": "RUNNING",
-      "classification": "AWAITING_RESULTS",
+      "state": "PASS",
+      "classification": "RECEIPT_VERIFIED",
       "supersedes": [
         "LINE2-2601-GUARD-SHORT-BODY-38c389bf-R11"
       ],
@@ -1626,8 +1626,8 @@
           "run_id": 51734401824,
           "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51734401824",
           "attempt": 1,
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "revision": "081a034fcc177fc88b1c0ab596f927cce03a7044",
           "worker_workflow_sha": "953c1b7a0f12e00606463575f2aa166bc45edff6"
         }
