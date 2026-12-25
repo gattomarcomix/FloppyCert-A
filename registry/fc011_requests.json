@@ -1585,6 +1585,38 @@
         "expected": "Canonical exact SHA R3 SAN PERF; preserve all gates and 1770 checker."
       },
       "hold_reason": "owner_token_required"
+    },
+    {
+      "id": "LINE2-2601-GUARD-PLAN-0f18d98e-R12",
+      "request_id": "LINE2-2601-GUARD-PLAN-0f18d98e-R12",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "0f18d98ea17c6fdf6cdc9833add28626b9d1fd47",
+      "service": "DEV_TEST",
+      "test": "2601_vm_recursive_profile",
+      "state": "PENDING",
+      "classification": "DISPATCH_REQUIRED",
+      "supersedes": [
+        "LINE2-2601-GUARD-SHORT-BODY-38c389bf-R11"
+      ],
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2601_vm_recursive_profile"
+        ],
+        "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
+        "expected": "n=19 exact stdout oracle (6765) OFF/ON. Inspect guard-plan and guard-compile diagnostics; verify scalar misses skip after pure recurrence proof and OFF VM dispatch reduction."
+      }
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
