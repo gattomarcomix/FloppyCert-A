@@ -390,7 +390,9 @@
           "2358_vm_mono_wide_fibonacci"
         ],
         "expected": "termination and output match; elapsed time and diagnostic trace"
-      }
+      },
+      "classification": "DISPATCHED_UNCONFIRMED",
+      "dispatched_at": "2026-12-25T02:38:19Z"
     },
     {
       "id": "LINE2-2387-SAN-20261225T0400-R2",
