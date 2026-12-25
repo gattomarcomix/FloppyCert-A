@@ -1552,7 +1552,7 @@
         "expected": "Canonical exact SHA R3/SAN/PERF, full applicable coverage, unchanged thresholds; no DEV_TEST repeat."
       },
       "notes": "BO-137; Group A owner PLAN-002.A, LINE-4 requester only; no source branch writes. PACK e90b919b. BO-140 adds PERF; historical request ID retained.",
-      "hold_reason": "owner_token_required"
+      "hold_reason": "owner_poll_required"
     },
     {
       "id": "LINE2-2601-GUARD-SHORT-BODY-38c389bf-R11",
