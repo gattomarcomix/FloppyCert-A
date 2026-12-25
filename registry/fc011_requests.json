@@ -1741,8 +1741,8 @@
       "sha": "0f18d98ea17c6fdf6cdc9833add28626b9d1fd47",
       "service": "DEV_TEST",
       "test": "2387_expr_relational",
-      "state": "PENDING",
-      "classification": "DISPATCH_ACCEPTED",
+      "state": "FAIL",
+      "classification": "RECEIPT_VERIFIED",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
@@ -1759,7 +1759,21 @@
         ],
         "expected": "Original oracle unchanged; both modes within 60 seconds"
       },
-      "dispatched_at": "2026-12-25T06:25:19Z"
+      "dispatched_at": "2026-12-25T06:25:19Z",
+      "worker_workflow_sha": "5e841a5519858d6f0a45cd88b3ea8a013feeea5b",
+      "run_id": 51739300415,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51739300415,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51739300415",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "failure",
+          "revision": "744929d1cac56131787bb8cc459a3683234fbf17",
+          "worker_workflow_sha": "5e841a5519858d6f0a45cd88b3ea8a013feeea5b"
+        }
+      ]
     },
     {
       "id": "PLAN001B-REPEAT-25af906e",
