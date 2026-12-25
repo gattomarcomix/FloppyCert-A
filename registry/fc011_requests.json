@@ -479,6 +479,38 @@
       },
       "classification": "DISPATCH_ACCEPTED",
       "dispatched_at": "2026-12-25T02:38:38Z"
+    },
+    {
+      "id": "LINE2-SAN-d4dbb193",
+      "request_id": "LINE2-SAN-d4dbb193",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "d4dbb193e0a833198471f15780fed2d6c0e4aa94",
+      "service": "DEV_TEST",
+      "test": "2358_vm_mono_wide_fibonacci",
+      "state": "PENDING",
+      "classification": "DISPATCH_REQUIRED",
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2358_vm_mono_wide_fibonacci",
+          "2387_expr_relational"
+        ]
+      },
+      "artifacts": [
+        "result.json",
+        "cases.jsonl"
+      ]
     }
   ],
   "updated_at": "2026-12-25T04:00:00Z"
