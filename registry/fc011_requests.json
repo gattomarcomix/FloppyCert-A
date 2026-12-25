@@ -875,7 +875,7 @@
       "service": "DEV_TEST",
       "test": "1770_vm_cfg_proof_reuse",
       "state": "PENDING",
-      "classification": "INTAKE_REGISTERED",
+      "classification": "DISPATCHED_UNCONFIRMED",
       "created_at": "2026-12-25T03:55:00Z",
       "execution": {
         "executor": "LINEAR",
@@ -896,7 +896,8 @@
         "result.json"
       ],
       "intake_source": "FloppyChat commit f9d7755b428b6faa3706dbb8ee66adfd9aace686; inbox/LINE-0/20261225T033500Z-PLAN001A-1770-FC011-INTAKE.json",
-      "notes": "Exact PLAN001A owner intake. Branch HEAD verified as 2d7a08ad9487b4ff14fbf7b1cea8978eb705357a. No gate transfer from LINE4."
+      "notes": "Exact PLAN001A owner intake. Branch HEAD verified as 2d7a08ad9487b4ff14fbf7b1cea8978eb705357a. No gate transfer from LINE4.",
+      "dispatched_at": "2026-12-25T03:54:15Z"
     }
   ],
   "updated_at": "2026-12-25T03:55:00Z"
