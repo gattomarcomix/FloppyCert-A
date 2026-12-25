@@ -14,6 +14,8 @@ class FC011WorkflowTests(unittest.TestCase):
 
     def test_targeted_cases_keep_sixty_second_timeout_and_requested_modes(self):
         self.assertIn('ex.get("timeout_seconds") != 60', SOURCE)
+        self.assertIn('not set(tests).issubset(allowed_tests)', SOURCE)
+        self.assertIn('",".join(item.split("_", 1)[0] for item in tests)', SOURCE)
         self.assertIn('--timeout "$TIMEOUT_SECONDS"', SOURCE)
         self.assertIn('["BYTECODE"], ["0", "1"], True, 60', SOURCE)
 
