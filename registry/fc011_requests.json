@@ -1356,8 +1356,8 @@
       "sha": "039b6ee4a05c0db49d548b25dbab411198d0213a",
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
-      "state": "PENDING",
-      "classification": "DISPATCH_ACCEPTED",
+      "state": "PASS",
+      "classification": "RECEIPT_VERIFIED",
       "retry_of": "LINE2-2601-INNER-PROFILE-039b6ee4-R7",
       "execution": {
         "executor": "BYTECODE",
@@ -1376,7 +1376,21 @@
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "Retry after R7 dispatch was accepted but no workflow run appeared in Actions history. n=19 exact stdout oracle on OFF/ON. Measure early/late carrier routes and all available profile paths; preserve sanitizer stderr."
       },
-      "dispatched_at": "2026-12-25T05:19:50Z"
+      "dispatched_at": "2026-12-25T05:19:50Z",
+      "worker_workflow_sha": "953c1b7a0f12e00606463575f2aa166bc45edff6",
+      "run_id": 51730983906,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51730983906,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51730983906",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "revision": "debb21396d8de075053ccd64c833eff4dcbd07c2",
+          "worker_workflow_sha": "953c1b7a0f12e00606463575f2aa166bc45edff6"
+        }
+      ]
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
