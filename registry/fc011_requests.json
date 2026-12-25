@@ -1816,14 +1816,14 @@
       "sha": "25af906ebf1b7a3d2dd11265cc7cae3b8c8c59be",
       "service": "DEV_TEST",
       "test": "abi_ffi_b009_repeat_gate",
-      "state": "RUNNING",
+      "state": "PASS",
       "execution": {
         "tests": [
           "abi_ffi_b009_repeat_gate"
         ],
         "expected": "Run exact SHA repeat gate unittest suite; no substitution of HEAD"
       },
-      "classification": "AWAITING_RESULTS",
+      "classification": "RECEIPT_VERIFIED",
       "dispatched_at": "2026-12-25T07:44:07Z",
       "worker_workflow_sha": "23445e041be4c700e83443ef22ac585fb17c4381",
       "run_id": 51749585668,
@@ -1833,8 +1833,8 @@
           "run_id": 51749585668,
           "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51749585668",
           "attempt": 1,
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "revision": "8dd37808088249e5a4088a73471f97e4e1dd3c37",
           "worker_workflow_sha": "23445e041be4c700e83443ef22ac585fb17c4381"
         }
