@@ -1963,7 +1963,9 @@
         "result.json",
         "test.log"
       ],
-      "note": "Exact branch-head intake; selector and catalogue enabled. Dispatch only through owner event."
+      "note": "Exact branch-head intake; selector and catalogue enabled. Dispatch only through owner event.",
+      "classification": "DISPATCHED_UNCONFIRMED",
+      "dispatched_at": "2026-12-25T08:25:14Z"
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
