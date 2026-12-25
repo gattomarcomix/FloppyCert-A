@@ -38,9 +38,18 @@ GATES = {"R3": "floppyc-private-pilot.yml", "SAN": "floppyc-san-gate-experimenta
          "PERF": "floppyc-perf-gate-experimental.yml"}
 DEV = "fc011-devtest.yml"
 SOURCE = "gattomarcomix/FloppyC"
-DEV_TEST_SELECTORS = {"", "smoke", "build", "1770_vm_cfg_proof_reuse",
-                      "2358_vm_mono_wide_fibonacci", "2387_expr_relational",
-                      "2522_ini_get_bytecopy_source", "2601_vm_recursive_profile", "abi_ffi_b009_repeat_gate"}
+from pathlib import Path
+
+SELECTOR_CONFIG = "config/fc011_selectors.json"
+
+def load_selectors():
+    data = json.loads((Path(__file__).resolve().parent.parent / SELECTOR_CONFIG).read_text(encoding="utf-8"))
+    values = data["dev_test_selectors"]
+    if not isinstance(values, list) or any(not isinstance(v, str) for v in values) or len(values) != len(set(values)):
+        raise RuntimeError("FC011 invalid selector configuration")
+    return set(values)
+
+DEV_TEST_SELECTORS = load_selectors()
 
 
 def checked(response):
@@ -63,7 +72,7 @@ def write(path, data, version):
         # Receipt and queue commits advance HEAD. Only allow identical worker code.
         if head["name"] != "main":
             raise RuntimeError("BG001")
-        for file in ("tools/fc011_remote_exec.py", ".github/workflows/fc011-devtest.yml"):
+        for file in ("tools/fc011_remote_exec.py", ".github/workflows/fc011-devtest.yml", SELECTOR_CONFIG):
             item = checked(api("GET", root + "/contents/" + file + "?ref=" + head["commit"]["sha"], token))
             with open(file, "rb") as f:
                 if base64.b64decode(item["content"]) != f.read():
