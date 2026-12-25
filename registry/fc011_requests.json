@@ -1066,7 +1066,7 @@
         "SAN",
         "PERF"
       ],
-      "hold_reason": "owner_poll_required"
+      "hold_reason": "source_head_mismatch"
     },
     {
       "id": "LINE1-CERT-6ec04af0",
