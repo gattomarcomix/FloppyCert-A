@@ -1448,8 +1448,8 @@
       "sha": "df3eb7f8e2c07ecea496a4500b53c544a4390a22",
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
-      "state": "PENDING",
-      "classification": "DISPATCH_ACCEPTED",
+      "state": "FAIL",
+      "classification": "RECEIPT_VERIFIED",
       "supersedes": [
         "LINE2-2601-GUARD-CORRECTIVE-ac75738d-R9"
       ],
@@ -1470,7 +1470,21 @@
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "n=19 exact stdout oracle (6765) OFF/ON. Inspect perf106-r23-guard-compile admission record; verify early guard compiles for short function body and scalar miss attempts fall; verify OFF VM dispatch reduction."
       },
-      "dispatched_at": "2026-12-25T05:36:53Z"
+      "dispatched_at": "2026-12-25T05:36:53Z",
+      "worker_workflow_sha": "953c1b7a0f12e00606463575f2aa166bc45edff6",
+      "run_id": 51733141372,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51733141372,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51733141372",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "failure",
+          "revision": "e0ece591a9829eeea9dbc5262f0fa6cb9485d42a",
+          "worker_workflow_sha": "953c1b7a0f12e00606463575f2aa166bc45edff6"
+        }
+      ]
     },
     {
       "id": "GROUPA-1770-CERT-ADB639AC-R3-SAN",
