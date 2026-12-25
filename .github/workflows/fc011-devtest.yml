@@ -291,7 +291,7 @@ jobs:
         run: |
           set -euo pipefail
           PYTHONPATH=verification/abi_ffi_b009 timeout 60 python3 -m unittest discover -s verification/abi_ffi_b009 -p test_repeats.py -v 2>&1 | tee "$RUNNER_TEMP/suite-repeat.log"
-          grep -Eq '^Ran 8 tests? in ' "$RUNNER_TEMP/suite-repeat.log"
+          grep -Eq '^Ran 9 tests? in ' "$RUNNER_TEMP/suite-repeat.log"
           grep -Fxq OK "$RUNNER_TEMP/suite-repeat.log"
       - name: Execute FC013 aggregate cells gate
         if: inputs.test == 'fc013_aggregate_cells'
@@ -299,7 +299,7 @@ jobs:
         run: |
           set -euo pipefail
           timeout 60 python3 -m unittest discover -s tools/tests -p test_aggregate_fc013_cells.py -v 2>&1 | tee "$RUNNER_TEMP/suite-fc013.log"
-          grep -Eq '^Ran 18 tests? in ' "$RUNNER_TEMP/suite-fc013.log"
+          grep -Eq '^Ran 23 tests? in ' "$RUNNER_TEMP/suite-fc013.log"
           grep -Fxq OK "$RUNNER_TEMP/suite-fc013.log"
       - name: Stage build and sanitized evidence
         if: always()
