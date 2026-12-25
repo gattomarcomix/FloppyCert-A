@@ -12,7 +12,7 @@ on:
         required: true
         type: string
       test:
-        description: 'Specific test to run (optional; empty = smoke)'
+        description: 'Authorized selector: smoke/build or exact numbered test'
         required: false
         type: string
         default: ''
@@ -21,7 +21,7 @@ permissions:
 jobs:
   dev-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     if: github.ref == 'refs/heads/main' && github.repository == 'gattomarcomix/FloppyCert-A'
     env:
       RID: ${{ inputs.request_id }}
@@ -31,7 +31,8 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - name: Validate authorized request
+      - id: request
+        name: Validate authorized FC011 request and resolve selector
         env:
           MARKER: ${{ secrets.FLOPPYC }}
         run: |
@@ -39,12 +40,49 @@ jobs:
           test "$MARKER" = FLOPPYC
           [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
           [[ "$RID" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$ ]]
-          case "$TEST" in ""|smoke|build) ;; *) exit 2 ;; esac
-          jq -e --arg id "$RID" --arg sha "$SHA" --arg test "$TEST" '
-            [.requests[] | select(.id == $id)] |
-            length == 1 and (.[0] | .service == "DEV_TEST" and .sha == $sha
-            and (.test // "") == $test and .state == "PENDING" and .dispatched_at != null)
-          ' registry/fc011_requests.json >/dev/null
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          rid, sha, test = os.environ["RID"], os.environ["SHA"], os.environ["TEST"]
+          allowed = {"", "smoke", "build", "1770_vm_cfg_proof_reuse",
+                     "2358_vm_mono_wide_fibonacci", "2387_expr_relational"}
+          if test not in allowed:
+              raise SystemExit("unsupported_test_selector")
+          doc = json.loads(Path("registry/fc011_requests.json").read_text())
+          rows = [r for r in doc["requests"] if r.get("id", r.get("request_id")) == rid]
+          if len(rows) != 1:
+              raise SystemExit("request_identity_not_unique")
+          r = rows[0]
+          if not (r.get("service") == "DEV_TEST" and r.get("sha") == sha
+                  and (r.get("test") or "") == test and r.get("state") == "PENDING"
+                  and r.get("dispatched_at")):
+              raise SystemExit("request_not_authorized_or_not_dispatched")
+          mode, accels, san, timeout, test_id, static = "LINEAR", ["1"], False, 60, "", False
+          if test in ("2358_vm_mono_wide_fibonacci", "2387_expr_relational"):
+              ex = r.get("execution") or {}
+              if (ex.get("executor") != "BYTECODE" or ex.get("accel") != ["0", "1"]
+                  or ex.get("sanitizers") is None
+                  or not {"ASan", "UBSan"}.issubset(set(ex.get("sanitizers", [])))
+                  or ex.get("timeout_seconds") != 60 or ex.get("tests") != [test]):
+                  raise SystemExit("invalid_line2_san_execution_contract")
+              mode, accels, san, timeout, test_id = "BYTECODE", ["0", "1"], True, 60, test.split("_", 1)[0]
+          elif test == "1770_vm_cfg_proof_reuse":
+              ex = r.get("execution") or {}
+              if (ex.get("executor") != "LINEAR" or ex.get("accel") != ["0", "1"]
+                  or ex.get("timeout_seconds") != 60 or ex.get("tests") != [test]):
+                  raise SystemExit("invalid_1770_execution_contract")
+              mode, accels, san, timeout, test_id, static = "LINEAR", ["0", "1"], False, 60, "1770", True
+          elif test in ("", "smoke", "build"):
+              if r.get("execution"):
+                  raise SystemExit("legacy_selector_must_not_override_execution")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write("mode=%s\n" % mode)
+              out.write("accels=%s\n" % ",".join(accels))
+              out.write("san=%s\n" % ("1" if san else "0"))
+              out.write("timeout=%d\n" % timeout)
+              out.write("test_id=%s\n" % test_id)
+              out.write("static=%s\n" % ("1" if static else "0"))
+          PY
       - uses: actions/checkout@v5
         with:
           repository: gattomarcomix/FloppyC
@@ -52,19 +90,109 @@ jobs:
           token: ${{ secrets.FLOPPYC_REPO_TOKEN }}
           path: candidate
           persist-credentials: false
-      - name: Verify SHA and build
+      - name: Verify exact SHA and build selected configuration
         working-directory: candidate
+        env:
+          SAN: ${{ steps.request.outputs.san }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$SHA"
-          make clean >/dev/null 2>&1
-          make -j2 all WITH_SQLITE=0 WITH_INIH=1 GCC_OPT=-O2 >/dev/null 2>&1
+          if [ "$SAN" = 1 ]; then
+            gcc_opt="-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer"
+            cc="gcc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all"
+          else
+            gcc_opt="-O2"
+            cc="gcc"
+          fi
+          make clean WITH_SQLITE=0 WITH_INIH=1 CC="$cc" GCC_OPT="$gcc_opt" > "$RUNNER_TEMP/build.log" 2>&1
+          make -j2 all WITH_SQLITE=0 WITH_INIH=1 CC="$cc" GCC_OPT="$gcc_opt" >> "$RUNNER_TEMP/build.log" 2>&1
           test -x babyc
-      - name: Execute smoke
-        if: inputs.test != 'build'
+      - name: Execute authorized smoke
+        if: inputs.test == '' || inputs.test == 'smoke'
         working-directory: candidate
         run: |
           set -euo pipefail
-          printf '%s\n' '#include <stdio.h>' 'int main(void) { printf("FC011_OK\n"); return 0; }' > fc011_smoke.c
+          printf '%s\n' '#include <stdio.h>' 'int main(void) { printf("FC011_OK\\n"); return 0; }' > fc011_smoke.c
           timeout 60 ./babyc fc011_smoke.c > "$RUNNER_TEMP/smoke" 2>&1
           grep -Fxq FC011_OK "$RUNNER_TEMP/smoke"
+      - name: Execute authorized numbered regression and persist sanitized evidence
+        if: inputs.test != '' && inputs.test != 'smoke' && inputs.test != 'build'
+        working-directory: candidate
+        env:
+          MODE: ${{ steps.request.outputs.mode }}
+          ACCELS: ${{ steps.request.outputs.accels }}
+          SAN: ${{ steps.request.outputs.san }}
+          TIMEOUT_SECONDS: ${{ steps.request.outputs.timeout }}
+          TEST_ID: ${{ steps.request.outputs.test_id }}
+          STATIC: ${{ steps.request.outputs.static }}
+        run: |
+          set -euo pipefail
+          if [ "$SAN" = 1 ]; then
+            export ASAN_OPTIONS="detect_leaks=1:halt_on_error=1:abort_on_error=1"
+            export UBSAN_OPTIONS="halt_on_error=1:print_stacktrace=1:abort_on_error=1"
+          fi
+          if [ "$STATIC" = 1 ]; then
+            python3 tests/1770_linear_initmap_allocation_fail_closed.py > "$RUNNER_TEMP/static-check.log" 2>&1
+          fi
+          rc_all=0
+          for accel in ${ACCELS//,/ }; do
+            set +e
+            python3 tools/run_suite_configured.py --babyc "$GITHUB_WORKSPACE/candidate/babyc" \
+              --tests "$GITHUB_WORKSPACE/candidate/tests" --mode "$MODE" --only-ids "$TEST_ID" \
+              --timeout "$TIMEOUT_SECONDS" --batch-size 1 --accel "$accel" \
+              --capture "$RUNNER_TEMP/capture-$accel.jsonl" --capture-ids "$TEST_ID" \
+              > "$RUNNER_TEMP/suite-$accel.log" 2>&1
+            rc=$?
+            set -e
+            echo "ACCEL_$accel_RC=$rc" >> "$RUNNER_TEMP/suite-status.txt"
+            [ "$rc" -eq 0 ] || rc_all=1
+          done
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          runs=[]
+          for accel in os.environ["ACCELS"].split(","):
+              log=(root/f"suite-{accel}.log").read_text(errors="replace")
+              m=re.search(r"SUMMARY PASS=(\d+) FAIL=(\d+) TIMEOUT=(\d+) TOTAL=(\d+)",log)
+              if not m: raise SystemExit("missing_runner_summary")
+              p,f,t,total=map(int,m.groups())
+              runs.append({"accel":accel,"pass":p,"fail":f,"timeout":t,"total":total,
+                           "status":"PASS" if f==0 and t==0 and p==total else "FAIL"})
+          raw=[]
+          for accel in os.environ["ACCELS"].split(","):
+              p=root/f"capture-{accel}.jsonl"
+              if p.exists():
+                  for line in p.read_text(errors="replace").splitlines():
+                      x=json.loads(line)
+                      stderr=x.get("stderr") or ""
+                      raw.append({"test":x.get("test"),"mode":x.get("mode"),"accel":x.get("accel"),
+                                  "returncode":x.get("returncode"),"timed_out":x.get("timed_out"),
+                                  "matched":x.get("matched"),
+                                  "sanitizer_diagnostic":bool(re.search(
+                                      r"AddressSanitizer|LeakSanitizer|UndefinedBehaviorSanitizer|runtime error:",stderr))})
+          result={"schema":"fc011-devtest-evidence/v1","request_id":os.environ["RID"],
+                  "source_sha":os.environ["SHA"],"test":os.environ["TEST"],
+                  "mode":os.environ["MODE"],"timeout_seconds":int(os.environ["TIMEOUT_SECONDS"]),
+                  "sanitizers":["ASan","UBSan"] if os.environ["SAN"]=="1" else [],
+                  "runs":runs,"cases":raw,
+                  "static_check":"PASS" if os.environ["STATIC"]=="1" else "NOT_APPLICABLE",
+                  "overall_status":"PASS" if all(x["status"]=="PASS" for x in runs) else "FAIL"}
+          (root/"result.json").write_text(json.dumps(result,indent=2)+"\n")
+          PY
+          test "$rc_all" -eq 0
+      - name: Stage build and sanitized evidence
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/fc011-evidence"
+          cp "$RUNNER_TEMP/build.log" "$RUNNER_TEMP/fc011-evidence/" 2>/dev/null || true
+          cp "$RUNNER_TEMP/suite-"*.log "$RUNNER_TEMP/fc011-evidence/" 2>/dev/null || true
+          cp "$RUNNER_TEMP/static-check.log" "$RUNNER_TEMP/fc011-evidence/" 2>/dev/null || true
+          cp "$RUNNER_TEMP/result.json" "$RUNNER_TEMP/fc011-evidence/" 2>/dev/null || true
+          cp "$RUNNER_TEMP/suite-status.txt" "$RUNNER_TEMP/fc011-evidence/" 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 'fc011-${{ inputs.request_id }}'
+          path: ${{ runner.temp }}/fc011-evidence/
+          if-no-files-found: warn
