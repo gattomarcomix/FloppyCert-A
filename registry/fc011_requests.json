@@ -1282,8 +1282,8 @@
       "sha": "c083933ee8ada683f73997da737dca77c02ce6ee",
       "service": "DEV_TEST",
       "test": "2601_vm_recursive_profile",
-      "state": "PENDING",
-      "classification": "DISPATCH_ACCEPTED",
+      "state": "PASS",
+      "classification": "RECEIPT_VERIFIED",
       "execution": {
         "executor": "BYTECODE",
         "accel": [
@@ -1301,7 +1301,21 @@
         "profile_make_variable": "BABYC_PERF106_R18_PROFILE=1 BABYC_PERF106_R23_PROFILE=1",
         "expected": "n=19 exact stdout oracle on OFF/ON. OFF: VM inner setup/dispatch attribution on both yield and terminal exits. ON: actual IrAccelExprTryRunProfiled attribution, including first-call output, self/inclusive time, recurrence iteration count and depth. Preserve sanitizer stderr separately."
       },
-      "dispatched_at": "2026-12-25T05:09:06Z"
+      "dispatched_at": "2026-12-25T05:09:06Z",
+      "worker_workflow_sha": "0de63affd771425f3cf0a80330debfd5d7208575",
+      "run_id": 51729607224,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51729607224,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51729607224",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "revision": "344b296c5d7c2eb9226fbb1969009fc0f7857aa2",
+          "worker_workflow_sha": "0de63affd771425f3cf0a80330debfd5d7208575"
+        }
+      ]
     },
     {
       "id": "LINE2-2601-INNER-PROFILE-039b6ee4-R7",
