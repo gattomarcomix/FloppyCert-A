@@ -137,13 +137,12 @@
     "app110_linear_member_extent": {
       "lifecycle": "temporary",
       "owner": "PLAN 001.A",
-      "purpose": "APP110 Linear member extent proof before pointer arithmetic",
+      "purpose": "APP110 Linear member extent proof before pointer arithmetic; expected test count is bound to authorized request execution.expected_test_count",
       "contract": {
         "workflow": ".github/workflows/fc011-devtest.yml",
         "selector": "app110_linear_member_extent",
         "source_identity": "exact_sha",
-        "scope": "declared_selector_only",
-        "expected_test_count": "authorized request execution.expected_test_count"
+        "scope": "declared_selector_only"
       },
       "status": "active"
     }
