@@ -679,7 +679,7 @@
       "sha": "1a8a059e311e1b25e65f981d6f072c5bcdd6348b",
       "service": "DEV_TEST",
       "test": "1770_vm_cfg_proof_reuse",
-      "state": "PENDING",
+      "state": "RUNNING",
       "created_at": "2026-12-25T02:48:00Z",
       "execution": {
         "executor": "LINEAR",
@@ -693,8 +693,22 @@
         ],
         "expected": "run static init-map fail-closed checker (all eight allocation sites and negative controls) and runtime regression under accel OFF and ON; preserve both results"
       },
-      "classification": "DISPATCH_ACCEPTED",
-      "dispatched_at": "2026-12-25T02:50:40Z"
+      "classification": "AWAITING_RESULTS",
+      "dispatched_at": "2026-12-25T02:50:40Z",
+      "worker_workflow_sha": "b1c85f1b2d64bc9656188e7c63f6e288a259bfe9",
+      "run_id": 51712360196,
+      "evidence": [
+        {
+          "gate": "DEV_TEST",
+          "run_id": 51712360196,
+          "url": "https://github.com/gattomarcomix/FloppyCert-A/actions/runs/51712360196",
+          "attempt": 1,
+          "status": "in_progress",
+          "conclusion": null,
+          "revision": "dfe9fc3abb2a0c7c7232bb20aeed0fbe119a260d",
+          "worker_workflow_sha": "b1c85f1b2d64bc9656188e7c63f6e288a259bfe9"
+        }
+      ]
     }
   ],
   "updated_at": "2026-12-25T04:45:00Z"
