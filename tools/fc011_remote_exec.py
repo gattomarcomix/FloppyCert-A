@@ -40,7 +40,7 @@ DEV = "fc011-devtest.yml"
 SOURCE = "gattomarcomix/FloppyC"
 DEV_TEST_SELECTORS = {"", "smoke", "build", "1770_vm_cfg_proof_reuse",
                       "2358_vm_mono_wide_fibonacci", "2387_expr_relational",
-                      "2522_ini_get_bytecopy_source", "2601_vm_recursive_profile"}
+                      "2522_ini_get_bytecopy_source", "2601_vm_recursive_profile", "abi_ffi_b009_repeat_gate"}
 
 
 def checked(response):
