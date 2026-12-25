@@ -1849,14 +1849,17 @@
       "sha": "f304d59f662372befb99951dd954e05fa1721a65",
       "service": "DEV_TEST",
       "test": "abi_ffi_b009_repeat_gate",
-      "state": "FAIL",
+      "state": "INFRA_FAIL",
       "execution": {
         "tests": [
           "abi_ffi_b009_repeat_gate"
         ],
-        "expected": "Run exact SHA repeat gate unittest suite; no substitution of HEAD"
+        "expected": "Run exact SHA repeat gate unittest suite; no substitution of HEAD",
+        "expected_test_count": 9,
+        "observed_test_count": 9,
+        "infrastructure_failure": "all nine unittest cases and OK passed; workflow grep expected eight"
       },
-      "classification": "RECEIPT_VERIFIED",
+      "classification": "INFRA_FAIL",
       "dispatched_at": "2026-12-25T06:48:02Z",
       "worker_workflow_sha": "5e841a5519858d6f0a45cd88b3ea8a013feeea5b",
       "run_id": 51742258382,
@@ -1871,7 +1874,8 @@
           "revision": "6e75fb2f3e9100c220164eb1d7bc8f08acab345b",
           "worker_workflow_sha": "5e841a5519858d6f0a45cd88b3ea8a013feeea5b"
         }
-      ]
+      ],
+      "hold_reason": "selector_expected_count_mismatch"
     },
     {
       "id": "LINE1-CERT-6389b6fe",
