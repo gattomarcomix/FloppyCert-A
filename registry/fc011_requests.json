@@ -248,7 +248,9 @@
           "2387_expr_relational"
         ],
         "expected": "termination and output match; per-test elapsed time, instruction/call counters and diagnostic trace"
-      }
+      },
+      "classification": "DISPATCHED_UNCONFIRMED",
+      "dispatched_at": "2026-12-25T02:30:49Z"
     },
     {
       "id": "LINE0-1770-DEVTEST-20261225T0335-R1",
