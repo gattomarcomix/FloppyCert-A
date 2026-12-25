@@ -16,7 +16,7 @@ class FC011Test(unittest.TestCase):
     def test_targeted_dev_test_selectors_are_explicitly_allowlisted(self):
         for selector in ("1770_vm_cfg_proof_reuse",
                          "2358_vm_mono_wide_fibonacci",
-                         "2387_expr_relational"):
+                         "2387_expr_relational", "2522_ini_get_bytecopy_source"):
             self.assertIn(repr(selector), SRC)
         self.assertIn("DEV_TEST_SELECTORS", SRC)
         self.assertIn("unsupported_test", SRC)
