@@ -362,7 +362,116 @@
           "worker_workflow_sha": "49975ad24f5e92aff85102be7e10aff30c459be3"
         }
       ]
+    },
+    {
+      "id": "LINE2-2358-SAN-20261225T0400-R2",
+      "request_id": "LINE2-2358-SAN-20261225T0400-R2",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "b0547b40177cdec67beb7a0f84fbffbbfbe48cab",
+      "service": "DEV_TEST",
+      "test": "2358_vm_mono_wide_fibonacci",
+      "state": "PENDING",
+      "created_at": "2026-12-25T04:00:00Z",
+      "retry_of": "LINE2-2358-SAN-20261225T0335-R1",
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2358_vm_mono_wide_fibonacci"
+        ],
+        "expected": "termination and output match; elapsed time and diagnostic trace"
+      }
+    },
+    {
+      "id": "LINE2-2387-SAN-20261225T0400-R2",
+      "request_id": "LINE2-2387-SAN-20261225T0400-R2",
+      "requester": "LINE-2",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/2-bytecode",
+      "sha": "b0547b40177cdec67beb7a0f84fbffbbfbe48cab",
+      "service": "DEV_TEST",
+      "test": "2387_expr_relational",
+      "state": "PENDING",
+      "created_at": "2026-12-25T04:00:00Z",
+      "retry_of": "LINE2-2387-SAN-20261225T0335-R1",
+      "execution": {
+        "executor": "BYTECODE",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2387_expr_relational"
+        ],
+        "expected": "termination and output match; elapsed time and diagnostic trace"
+      }
+    },
+    {
+      "id": "LINE0-1770-DEVTEST-20261225T0400-R2",
+      "request_id": "LINE0-1770-DEVTEST-20261225T0400-R2",
+      "requester": "LINE-0",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "line/4-linear",
+      "sha": "c19377d1d758acd74798ada8edb3f2564b7d3475",
+      "service": "DEV_TEST",
+      "test": "1770_vm_cfg_proof_reuse",
+      "state": "PENDING",
+      "created_at": "2026-12-25T04:00:00Z",
+      "retry_of": "LINE0-1770-DEVTEST-20261225T0335-R1",
+      "execution": {
+        "executor": "LINEAR",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "1770_vm_cfg_proof_reuse"
+        ],
+        "expected": "runtime output match plus static init-map fail-closed regression checker"
+      }
+    },
+    {
+      "id": "LINE0-2522-INI-20261225T0400-R2",
+      "request_id": "LINE0-2522-INI-20261225T0400-R2",
+      "requester": "LINE-0",
+      "repository": "gattomarcomix/FloppyC",
+      "branch": "plan/001-c-abi-ffi",
+      "sha": "8e4b29995c878a140f7b3a720c92b5b1abc76f71",
+      "service": "DEV_TEST",
+      "test": "2522_ini_get_bytecopy_source",
+      "state": "PENDING",
+      "created_at": "2026-12-25T04:00:00Z",
+      "retry_of": "LINE0-2522-INI-20261225T0335-R1",
+      "execution": {
+        "executor": "LINEAR",
+        "accel": [
+          "0",
+          "1"
+        ],
+        "timeout_seconds": 60,
+        "tests": [
+          "2522_ini_get_bytecopy_source"
+        ],
+        "sanitizers": [],
+        "expected": "INI guest API available with WITH_INIH=1; output matches canonical .expect"
+      }
     }
   ],
-  "updated_at": "2026-12-25T03:35:00Z"
+  "updated_at": "2026-12-25T04:00:00Z"
 }
