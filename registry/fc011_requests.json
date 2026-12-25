@@ -1094,7 +1094,8 @@
       "artifacts": [
         "result.json",
         "test.log"
-      ]
+      ],
+      "hold_reason": "unsupported_test"
     }
   ],
   "updated_at": "2026-12-25T04:41:00Z"
