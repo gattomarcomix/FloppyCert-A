@@ -33,7 +33,8 @@ def correlate_runs(work, lease, *, read_page, authority_verified=False):
     ids = set()
     matches = []
     while True:
-        rows, following = read_page(current["worker"], WORKFLOWS[work["gate"]], cursor)
+        workflow = "fc011-devtest.yml" if work["gate"] == "PATCH_EXEC" else WORKFLOWS[work["gate"]]
+        rows, following = read_page(current["worker"], workflow, cursor)
         if type(rows) is not list:
             raise ValueError("DISPATCH_SCAN_PAGE")
         for row in rows:

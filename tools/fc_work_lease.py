@@ -15,11 +15,12 @@ def validate_work(work):
         raise ValueError("INVALID_WORK_SCHEMA")
     if type(work["schema_version"]) is not int or work["schema_version"] != 1:
         raise ValueError("INVALID_WORK_VERSION")
-    if type(work["source"]) is not str or work["source"] != SOURCE:
+    expected_source = "gattomarcomix/FloppyCert" if work["gate"] == "PATCH_EXEC" else SOURCE
+    if type(work["source"]) is not str or work["source"] != expected_source:
         raise ValueError("INVALID_WORK_SOURCE")
     if type(work["source_sha"]) is not str or not SHA.fullmatch(work["source_sha"]):
         raise ValueError("INVALID_WORK_SHA")
-    if type(work["gate"]) is not str or work["gate"] not in GATES:
+    if type(work["gate"]) is not str or work["gate"] not in (*GATES, "PATCH_EXEC"):
         raise ValueError("INVALID_WORK_GATE")
     digest = work["config_digest"]
     if (type(digest) is not str or len(digest) != 64
@@ -43,6 +44,8 @@ def validate_lease(lease, work):
         raise ValueError("INVALID_LEASE_VERSION")
     if type(lease["work_id"]) is not str or lease["work_id"] != work_id(work):
         raise ValueError("INVALID_LEASE_WORK")
+    if work["gate"] == "PATCH_EXEC" and lease["worker"] != "gattomarcomix/FloppyCert":
+        raise ValueError("INVALID_PATCH_EXEC_WORKER")
     if not is_federated_worker(lease["worker"]):
         raise ValueError("INVALID_LEASE_WORKER")
     for key in ("epoch", "attempt", "expires_at"):
@@ -314,7 +317,7 @@ def persist_dispatch_reconciliation(work, lease, *, now, expected_head,
 def persist_attested_reconciliation(work, lease, *, now, expected_head,
                                     read, read_blob, execute, read_page,
                                     read_jobs, read_log, authorized_workflow_sha,
-                                    authority_verified=False):
+                                    authority_verified=False, validate_final=None, patch_request=None):
     """Opt-in reconciliation; never infer authority from a matching title.
 
     Caller must independently authorize workflow revision, dispatch authority,
@@ -332,16 +335,66 @@ def persist_attested_reconciliation(work, lease, *, now, expected_head,
             return ("HOLD_DISPATCH_EVIDENCE_ABSENT", None)
         if evidence["status"] != "completed":
             return ("HOLD_RUN_PENDING", None)
-        read_preflight_evidence(work, current, run_id=evidence["run_id"],
+        attestation = read_preflight_evidence(work, current, run_id=evidence["run_id"],
             authorized_workflow_sha=authorized_workflow_sha,
             read_jobs=read_jobs, read_log=read_log, authority_verified=True)
         if correlate_stable_runs(work, current, read_page=read_page,
                                  authority_verified=True) != evidence:
             return ("HOLD_DISPATCH_EVIDENCE_DRIFT", None)
+        if work["gate"] == "PATCH_EXEC":
+            if validate_final is None:
+                return ("HOLD_PATCH_FINAL_REQUIRED", None)
+            first = validate_final(work, current, evidence, attestation)
+            if (type(first) is not tuple or len(first) != 4
+                    or any(type(item) is not dict or not item for item in first)
+                    or first[0].get("run_id") != evidence["run_id"]
+                    or first[0].get("attempt") != 1):
+                return ("HOLD_PATCH_FINAL_UNVERIFIED", None)
+            again = read_preflight_evidence(work, current, run_id=evidence["run_id"],
+                authorized_workflow_sha=authorized_workflow_sha,
+                read_jobs=read_jobs, read_log=read_log, authority_verified=True)
+            if again != attestation or validate_final(work, current, evidence, again) != first:
+                return ("HOLD_PATCH_FINAL_DRIFT", None)
+            if correlate_stable_runs(work, current, read_page=read_page,
+                                     authority_verified=True) != evidence:
+                return ("HOLD_DISPATCH_EVIDENCE_DRIFT", None)
         candidate = reconcile_dispatch_evidence(
             work, current, evidence, now=now, evidence_authenticated=True)
+        if work['gate'] == 'PATCH_EXEC' and candidate['state'] == 'TERMINAL':
+            if (not patch_request or first[0]['request_id'] != patch_request['id']
+                    or first[0]['run_id'] != candidate['run_id']):
+                return ('HOLD_PATCH_FINAL_IDENTITY', None)
+            return _finish_patch(current, candidate, patch_request, expected_head,
+                                 read, read_blob, execute)
         return _persist_claim_update(current, candidate, expected_head, read,
                                      read_blob, execute, "Reconcile attested",
                                      candidate["state"], "RECONCILED")
     except Exception:
         return ("HOLD_ATTESTED_RECONCILIATION_UNVERIFIED", None)
+
+def _finish_patch(current, candidate, request, head, read, read_blob, execute):
+    """Commit both terminal states together after verified WESTA reconciliation."""
+    from fc_federated_identity import HUB
+    from fc_remote_cas import observe_remote_file, remote_files_transaction
+    from fc_blob_identity import git_blob_sha
+    path = 'registry/work_leases/' + current['work_id'] + '.json'
+    queue = 'registry/fc011_requests.json'
+    def canonical(value):
+        return (json.dumps(value, sort_keys=True, separators=(',', ':'))+'\n').encode()
+    observed, blob = observe_remote_file(HUB, 'main', queue, read)
+    if observed != head or not blob:
+        return ('HOLD_FINAL_QUEUE', None)
+    raw = read_blob(HUB, blob)
+    if git_blob_sha(raw) != blob:
+        return ('HOLD_FINAL_QUEUE', None)
+    document = json.loads(raw)
+    matches = [r for r in document['requests'] if r['id']==request['id']]
+    if matches != [request] or request['state']!='PENDING' or not request['dispatched_at']:
+        return ('HOLD_FINAL_QUEUE', None)
+    matches[0].update(state='PASS', run_id=candidate['run_id'], classification='RECEIPT_VERIFIED')
+    payload = (json.dumps(document, indent=2, allow_nan=False)+'\n').encode()
+    result, oid = remote_files_transaction(HUB, 'main', head,
+        {path:git_blob_sha(canonical(current)), queue:blob},
+        {path:canonical(candidate), queue:payload},
+        'FC011 reconcile verified alignment fixture', read, execute)
+    return ('RECONCILED', oid) if result=='COMMITTED' else (result, None)
